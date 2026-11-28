@@ -81,13 +81,13 @@ moi ──── brief ────────────► pilote (Claude Co
         périmètre, fusion)
 ```
 
-Le ■ marque les portes humaines. Tout le reste circule par des fichiers. Le premier test du pilote l'a montré, le 14 novembre à 11 h 31 : une session `pilotage` toute neuve, sans aucun contexte de conversation, reçoit « Fais-moi le point ». Deux minutes plus tard, elle a retrouvé les missions actives, leurs dernières versions vérifiables, les prochaines actions et cinq décisions en attente, **à partir des seuls fichiers**.
+Le ■ marque les portes humaines. Tout le reste circule par des fichiers. Le premier test du pilote l'a montré, le matin même de cette revue 4 : une session `pilotage` toute neuve, sans aucun contexte de conversation, reçoit « Fais-moi le point ». Deux minutes plus tard, elle a retrouvé les missions actives, leurs dernières versions vérifiables, les prochaines actions et cinq décisions en attente, **à partir des seuls fichiers**.
 
 ---
 
 ## Ce qui avance sans moi
 
-La mission s'appelle `2026-11-13-dynamic-workflows-labs` : trois nouveaux labs pour GitHub Action Labs, avec leurs validateurs, leurs preuves et une revue Codex. Parmi ses quinze critères d'acceptation, un seul compte pour la suite : AC12, qui dit comment la validation doit prouver ce qu'elle affirme. Les trois premières revues ont eu lieu le 13 novembre, avant que le pilote existe ; à partir de la revue 4, le 14, c'est lui qui a tout piloté.
+La mission s'appelle `2026-11-13-dynamic-workflows-labs` : trois nouveaux labs pour GitHub Action Labs, avec leurs validateurs, leurs preuves et une revue Codex. Parmi ses quinze critères d'acceptation, un seul compte pour la suite : AC12, qui dit comment la validation doit prouver ce qu'elle affirme. Les trois premières revues ont eu lieu la veille de la revue 4, avant que le pilote existe ; à partir de la revue 4, c'est lui qui a tout piloté.
 
 ### Un registre que le pilote relit
 
@@ -125,7 +125,7 @@ Un `echo` peut imprimer « 1 passed ». Il ne peut pas faire échouer pytest sur
 
 ### Un redémarrage absorbé
 
-Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. La reprise m'a quand même coûté une intervention, consignée à 15 h 53 et relayée par la session d'installation. La consigne précise, elle, vient du pilote, sans nouvelle autorisation de ma part : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Ce fichier interrompu est toujours dans les preuves de la mission.
+Puis l'ordinateur a redémarré en plein rejeu. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. La reprise m'a quand même coûté une intervention, d'une minute estimée, relayée par la session d'installation. La consigne précise, elle, vient du pilote, sans nouvelle autorisation de ma part : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Ce fichier interrompu est toujours dans les preuves de la mission.
 
 L'exécutant a ensuite enchaîné trois essais de bout en bout avec act. **A**, la variante aux deux `echo` : le validateur la rejette, en expliquant que le test d'intégration n'est pas réellement exécuté. **B**, l'assertion cassée dans le lab : le job échoue sur `AssertionError: assert 212.0 == 213`, le validateur rejette. **C**, tout restauré : code 0. Avec la non-régression des revues précédentes, 31 cas sur 31 conformes.
 
@@ -183,7 +183,7 @@ Restait la fusion. Je l'ai autorisée en local, sans remote ni push, avec cette 
 
 Le geste qui m'intéresse est simple : je reviens au terminal après une absence. Je veux retrouver la mission, lire son état, et savoir si une décision m'attend.
 
-En novembre, la mission tournait dans **Herdr 0.9.1**, en mode TUI ; aujourd'hui, j'utilise **Herdr App 0.1.18**. Ce que je vois à l'écran vient de trois sources :
+Pendant la mission, c'était **Herdr 0.9.1**, en mode TUI ; aujourd'hui, j'utilise **Herdr App 0.1.18**. Ce que je vois à l'écran vient de trois sources :
 
 | Source | Ce qu'elle apporte |
 | --- | --- |
@@ -234,7 +234,7 @@ Ces panneaux ont deux limites. Une mission close n'y apparaît jamais, et tant q
 
 Agent Mission Workflow a une cible de conception : que mon temps actif sur une mission reste sous **20 %** de ce qu'il serait sans lui. Je n'ai pas de mesure pour la vérifier : `bin/aw attention summary` affiche `ratio n/a`.
 
-Ce que j'ai, ce sont des interventions consignées. Sur cette mission, le 14 novembre, le pilote en a noté six : un point d'état, l'autorisation de la revue 4, celle de la revue 5, la reprise après le redémarrage (relayée par la session d'installation), le cycle sur le lab 3, et la fusion. Il les a estimées à une minute chacune, deux pour la fusion ; ce sont ses estimations, je ne les ai pas chronométrées.
+Ce que j'ai, ce sont des interventions consignées. Sur cette mission, le jour de la revue 4, le pilote en a noté six : un point d'état, l'autorisation de la revue 4, celle de la revue 5, la reprise après le redémarrage (relayée par la session d'installation), le cycle sur le lab 3, et la fusion. Il les a estimées à une minute chacune, deux pour la fusion ; ce sont ses estimations, je ne les ai pas chronométrées.
 
 Une friction reste : le relecteur n'a eu Docker ni en revue 4 ni en revue 5, donc l'exécution de bout en bout reposait sur l'exécutant, et la relecture sur ses preuves. Et les validateurs lisent la sortie des jobs : des journaux délibérément forgés restent hors de leur portée, et la mission l'écrit noir sur blanc.
 

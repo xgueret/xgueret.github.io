@@ -81,13 +81,13 @@ me ───── brief ────────────► pilot (Claude C
         scope, merge)
 ```
 
-The ■ marks the human gates. Everything else travels through files. The pilot's first test showed it, on 14 November at 11:31: a brand-new `pilotage` session, with no conversation context, receives "Fais-moi le point" (give me a status update). Two minutes later, it had found the active missions, their last verifiable versions, the next actions and five pending decisions, **from the files alone**.
+The ■ marks the human gates. Everything else travels through files. The pilot's first test showed it, on the morning of that same review 4: a brand-new `pilotage` session, with no conversation context, receives "Fais-moi le point" (give me a status update). Two minutes later, it had found the active missions, their last verifiable versions, the next actions and five pending decisions, **from the files alone**.
 
 ---
 
 ## What moves on without me
 
-The mission is called `2026-11-13-dynamic-workflows-labs`: three new labs for GitHub Action Labs, with their validators, their evidence and a Codex review. Of its fifteen acceptance criteria, only one matters here: AC12, which says how validation must prove what it claims. The first three reviews took place on 13 November, before the pilot existed; from review 4 on, on the 14th, the pilot ran everything.
+The mission is called `2026-11-13-dynamic-workflows-labs`: three new labs for GitHub Action Labs, with their validators, their evidence and a Codex review. Of its fifteen acceptance criteria, only one matters here: AC12, which says how validation must prove what it claims. The first three reviews took place the day before review 4, before the pilot existed; from review 4 on, the pilot ran everything.
 
 ### A registry the pilot rereads
 
@@ -125,7 +125,7 @@ An `echo` can print "1 passed". It cannot make pytest fail on `assert 212.0 == 2
 
 ### A reboot absorbed
 
-Then the computer rebooted, at 15:50, in the middle of the replay. Herdr restored the terminal panes, their labels and the agent names. The recovery still cost me one intervention, logged at 15:53 and relayed by the installation session. The precise instruction, though, came from the pilot, without a new authorisation from me: rerun the full replay, keep the partial one under an `-interrupted.txt` name, and remove only the two stopped act containers. That interrupted file is still in the mission's evidence.
+Then the computer rebooted in the middle of the replay. Herdr restored the terminal panes, their labels and the agent names. The recovery still cost me one intervention, an estimated minute, relayed by the installation session. The precise instruction, though, came from the pilot, without a new authorisation from me: rerun the full replay, keep the partial one under an `-interrupted.txt` name, and remove only the two stopped act containers. That interrupted file is still in the mission's evidence.
 
 The executor then ran three end-to-end trials with act. **A**, the two-`echo` variant: the validator rejects it, explaining that the integration test is not actually run. **B**, the broken assertion in the lab: the job fails on `AssertionError: assert 212.0 == 213`, the validator rejects. **C**, everything restored: exit code 0. With the regression checks from previous reviews, 31 cases out of 31 as expected.
 
@@ -183,7 +183,7 @@ That left the merge. I authorised it locally, no remote, no push, with this sent
 
 The gesture I care about is simple: I come back to the terminal after being away. I want to find the mission, read its state, and know whether a decision is waiting for me.
 
-In November, the mission ran in **Herdr 0.9.1**, in TUI mode; today, I use **Herdr App 0.1.18**. What I see on screen comes from three sources:
+During the mission, it was **Herdr 0.9.1**, in TUI mode; today, I use **Herdr App 0.1.18**. What I see on screen comes from three sources:
 
 | Source | What it brings |
 | --- | --- |
@@ -234,7 +234,7 @@ These panels have two limits. A closed mission never shows up, and until the pil
 
 Agent Mission Workflow has a design target: that my active time on a mission stays under **20 %** of what it would be without it. I have no measurement to check it: `bin/aw attention summary` prints `ratio n/a`.
 
-What I have are recorded interventions. On this mission, on 14 November, the pilot logged six: a status update, the authorisation of review 4, that of review 5, the restart after the reboot (relayed by the installation session), the lab 3 cycle, and the merge. It estimated them at one minute each, two for the merge; these are its estimates, I didn't time them.
+What I have are recorded interventions. On this mission, on the day of review 4, the pilot logged six: a status update, the authorisation of review 4, that of review 5, the restart after the reboot (relayed by the installation session), the lab 3 cycle, and the merge. It estimated them at one minute each, two for the merge; these are its estimates, I didn't time them.
 
 One friction remains: the reviewer had Docker neither in review 4 nor in review 5, so end-to-end execution relied on the executor, and the review on its evidence. And the validators read the jobs' output: deliberately forged logs stay out of their reach, and the mission says so in black and white.
 
