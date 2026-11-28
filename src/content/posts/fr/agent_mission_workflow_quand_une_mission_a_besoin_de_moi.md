@@ -2,7 +2,7 @@
 title: "Agent Mission Workflow : à quel moment une mission a-t-elle vraiment besoin de moi ?"
 date: "2026-11-28"
 author: "Xavier GUERET"
-description: "Premier épisode de la série « Agent Mission Workflow » : une vraie mission, deux echo qui validaient un lab à tort, et ce qui a permis aux agents d'avancer sans moi jusqu'aux décisions qui me revenaient."
+description: "Premier épisode de la série « Agent Mission Workflow » : deux echo qui validaient un lab à tort, ce qui a avancé sans moi, et les trois moments où la mission a vraiment eu besoin de moi."
 tags:
   - "claude-code"
   - "Codex"
@@ -15,7 +15,7 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi.png"
-imageAlt: "Recadrage de Herdr App pendant la mission de cet article : la décision PUBLISH en attente et les critères de réussite"
+imageAlt: "Recadrage de Herdr App pendant la mission de cet article : l'équipe à gauche, la décision PUBLISH en attente au-dessus du terminal"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
@@ -26,7 +26,7 @@ seriesOrder: 1
 
 ## Deux echo qui validaient un lab
 
-Le 14 novembre 2026, **Codex** rend sa quatrième revue sur une mission de **GitHub Action Labs**, mon environnement de formation local aux GitHub Actions. Verdict : `CHANGES_REQUESTED`, sur le commit `555a230`. Un seul problème majeur, F1 :
+Le 14 novembre 2026, **Codex** rend sa quatrième revue sur une mission de **GitHub Action Labs**, mon environnement de formation local aux GitHub Actions. Verdict : `CHANGES_REQUESTED`. Un seul problème majeur, F1 :
 
 > Printed messages are accepted as proof of a real integration test against Redis.
 
@@ -52,32 +52,46 @@ Aucun pytest, aucun client Redis. Les contrôles de configuration acceptaient ce
 
 Codex ne pouvait pas lancer Docker dans son bac à sable. Il ne l'a pas caché. Il a appelé la fonction de validation, sans la modifier, sur une sortie synthétique : `OK`. En retirant les deux `echo` de la même entrée : échec. Et il précise lui-même : « an end-to-end act exit 0 was not observed ».
 
-Ce n'est pas moi qui ai trouvé le trou, ni moi qui l'ai vérifié en premier. Le pilote l'a recoupé dans le code, puis m'a posé une question avec une recommandation, une alternative et leurs conséquences. Ma part, c'était la décision. C'est tout le sujet de cet article : comment une mission arrive à ce point-là sans moi, et ce qui se passe quand elle y arrive.
+Ce n'est pas moi qui ai trouvé le trou, ni moi qui l'ai vérifié en premier. Le pilote l'a recoupé dans le code, puis m'a posé une question avec une recommandation, une alternative et leurs conséquences. Ma part, c'était la décision.
+
+Je vous donne la réponse tout de suite : sur cette mission, j'ai été nécessaire à trois sortes de moments, et jamais pour trouver ou corriger le bug. La suite montre lesquels, et ce qui a avancé sans moi entre deux.
 
 ---
 
-## Le cadre : une mission, quatre rôles
+## Agent Mission Workflow en une minute
 
-La mission s'appelle `2026-11-13-dynamic-workflows-labs`. Le brief du 13 novembre : ajouter trois labs à GitHub Action Labs (« Piloter la CI », « Tester sur plusieurs environnements », « Réutiliser la configuration »), deux guides, `gh` dans l'image, des validateurs, des preuves, une revue Codex et une PR en brouillon. Quinze critères d'acceptation, AC1 à AC15. AC12 dit comment la validation doit prouver ce qu'elle affirme.
+<!-- À CONFIRMER (Xavier) : une ou deux phrases sur ce qui était pénible avant (ce que tu répétais, ce que tu surveillais) ; aucune trace ne le dit -->
 
-Quatre rôles se partagent le travail :
+Agent Mission Workflow, c'est un dépôt de fichiers simples : deux registres en TOML (projets et missions), des artefacts Markdown par mission (brief, rapport, revue), un script `bin/aw` qui valide et résume, et des mods pour Herdr App. Quatre rôles s'y partagent le travail :
 
 - **moi**, le propriétaire : le brief et les décisions réservées ;
-- **le pilote**, une session **Claude Code** nommée `pilotage` : il tient le registre, écrit les briefs, dispatche, recoupe les constats et me prépare les décisions ;
-- **l'exécutant**, une autre session Claude Code (agent `exec-gal`), qui travaille dans le dépôt du projet ;
-- **le relecteur**, Codex (agent `review`), réseau coupé, qui relit de façon contradictoire.
+- **le pilote**, une session **Claude Code** nommée `pilotage` : il tient le registre, écrit les briefs, dispatche, recoupe et me prépare les décisions ;
+- **l'exécutant**, une autre session Claude Code, qui travaille dans le dépôt du projet ;
+- **le relecteur**, **Codex**, réseau coupé, qui relit de façon contradictoire.
 
-Un détail de chronologie compte : cette mission a traversé la naissance du pilote. Les revues 1 à 3 ont eu lieu le 13 novembre, avant que le poste de pilotage existe. C'était alors l'exécutant qui lançait le relecteur Codex, selon la procédure de mon dépôt `laptop-bootstrap`. Le poste a été installé le matin du 14, et les rôles ont été revus en cours d'installation : d'abord Codex comme pilote, puis Claude Code `pilotage` aux commandes et Codex en relecture. Tout ce que je raconte à partir de la revue 4 a été piloté par cette session.
+```text
+moi ──── brief ────────────► pilote (Claude Code « pilotage »)
+ ▲                             │  registres TOML, bin/aw
+ │                             ├── brief ──► exécutant (Claude Code)
+ │                             │                └─► commit + report.md
+ │                             └── brief ──► relecteur (Codex, réseau coupé)
+ │                                              └─► review-N.md
+ └── ■ décision réservée ◄──── question, recommandation,
+       (revue en plus,          alternative, conséquences
+        périmètre, fusion)
+```
 
-Premier test du pilote, à 11 h 31 : une session `pilotage` toute neuve, sans aucun contexte de conversation, reçoit « Fais-moi le point ». Deux minutes plus tard, elle a retrouvé les missions actives, les dernières versions vérifiables (`555a230` pour celle-ci), les prochaines actions et cinq décisions en attente, **à partir des seuls fichiers**.
+Le ■ marque les portes humaines. Tout le reste circule par des fichiers. Le premier test du pilote l'a montré, le 14 novembre à 11 h 31 : une session `pilotage` toute neuve, sans aucun contexte de conversation, reçoit « Fais-moi le point ». Deux minutes plus tard, elle a retrouvé les missions actives, leurs dernières versions vérifiables, les prochaines actions et cinq décisions en attente, **à partir des seuls fichiers**.
 
 ---
 
-## Embarquer un dépôt existant
+## Ce qui avance sans moi
 
-Le pilote ne devine rien. Il lit deux registres en TOML : un pour les projets, un pour les missions. `bin/aw check` valide leur cohérence, `bin/aw point` donne l'état en lecture seule.
+La mission s'appelle `2026-11-13-dynamic-workflows-labs` : trois nouveaux labs pour GitHub Action Labs, avec leurs validateurs, leurs preuves et une revue Codex. Parmi ses quinze critères d'acceptation, un seul compte pour la suite : AC12, qui dit comment la validation doit prouver ce qu'elle affirme. Les trois premières revues ont eu lieu le 13 novembre, avant que le pilote existe ; à partir de la revue 4, le 14, c'est lui qui a tout piloté.
 
-GitHub Action Labs a été inscrit à la main par la session d'installation, le 14 novembre, comme unique projet désigné. Les dépôts suivants, dont ce blog le 20 novembre, sont passés par `project-init onboard`, à partir d'un contrôle en lecture seule. Voici l'entrée du projet, chemins anonymisés :
+### Un registre que le pilote relit
+
+Le pilote ne devine rien. Il lit l'entrée du projet dans le registre. Voici celle de GitHub Action Labs, chemins anonymisés :
 
 ```toml
 [[projects]]
@@ -85,37 +99,21 @@ id = "github-action-labs"
 path = "<workspace>/github-action-labs"
 missions_dir = "docs/missions"
 family = "course"
-workflow_doc = "<workspace>/laptop-bootstrap/docs/agent-workflow.md"
-artifact_convention = "laptop-bootstrap-v1"
 max_reviews = 3                   # = 2 correction cycles; a 4th needs Xavier's explicit authorization
 notes = [
   "Owner lab session: Compose project github-action-labs on 127.0.0.1:8380/8381, volume github-action-labs_home — never touch it from an agent.",
 ]
 ```
 
-Le critère de vérification du projet est déjà dans le dépôt : chaque lab livre son `tools/validate.py`, des contrôles statiques puis des scénarios rejoués avec **act**. Le pilote n'a pas à l'inventer, il le reprend.
+Deux lignes me servent tous les jours. `max_reviews = 3` dit combien de revues les agents peuvent enchaîner seuls, et qui lève la limite. La note interdit à tout agent de toucher à ma session de lab en cours. Je les ai écrites une fois ; je ne les répète plus dans chaque brief.
 
-Si je ne devais garder qu'une ligne, ce serait `max_reviews = 3`, avec son commentaire. C'est l'information que je n'ai plus à répéter à chaque mission : combien de revues les agents peuvent enchaîner seuls, et qui lève la limite. Le plafond était atteint après la revue 3. Les revues 4, 5 et 6 sont donc toutes passées par moi, sous les noms D3, D4 et D5. La note sur ma session de lab en cours joue le même rôle : une règle « ne jamais toucher » écrite une fois, pas rappelée dans chaque brief.
+Le critère de vérification, lui, était déjà dans le dépôt : chaque lab livre son `tools/validate.py`, des contrôles statiques puis des scénarios rejoués avec **act**. Le pilote le reprend tel quel. Ce projet a été inscrit à la main ; ceux qui ont suivi sont passés par une commande d'embarquement, `project-init onboard`, qui aura son propre épisode.
 
----
+### Un constat recoupé, une correction renvoyée
 
-## Le passage de relais entre Claude Code et Codex
+Le pilote n'a pas transmis F1 tel quel : il a relu `validate.py` et confirmé le trou à la ligne indiquée par Codex. Une fois ma réponse obtenue (j'y viens plus bas), il a écrit un brief de correction et l'a envoyé à **la même session d'exécutant**, reprise avec tout son contexte. L'envoi passe par Herdr, avec `herdr agent prompt`, et le registre garde la trace de l'envoi : l'étape porte `dispatched_at`, l'heure, et `dispatched_to`, l'agent et la session reprise.
 
-Je suis une seule décision, F1, du constat jusqu'à la preuve qui l'a fermé.
-
-### La demande de décision
-
-Avec D3, j'avais autorisé la quatrième revue. Sur F1, le pilote ne s'est pas contenté de transmettre : il a recoupé le constat dans `validate.py`, puis m'a présenté la décision D4 sous une forme fixe. La question : autoriser un cycle de correction et une cinquième revue. La recommandation : « F1 is a real AC12 hole […] Fix is small and named by the reviewer ». L'alternative : « accept 555a230 with F1 as a documented limitation ». Les conséquences : un tour d'exécutant et une revue, « ~1 min of Xavier ». Et le chemin de la preuve, `review-4.md#findings`.
-
-Ma réponse, telle qu'elle est consignée dans la mission :
-
-> « D4 oui. J’autorise un cycle de correction de F1 sur AC12 par le même exécutant, puis une cinquième revue Codex du commit corrigé. Je veux les preuves des deux essais de bout en bout avec act : échec attendu sur l’assertion d’intégration et rejet par le validateur, puis réussite après restauration. Si Codex ne peut pas lancer Docker, fais produire les preuves dans l’environnement de test autorisé et demande-lui de vérifier le diff et ces preuves. Précise qui a exécuté chaque essai et fais mettre report.md à jour par l’exécutant. La fusion reste à ma décision. »
-
-### La correction
-
-Le pilote a écrit un brief de correction et l'a envoyé à **la même session d'exécutant**, reprise avec tout son contexte. La correction suit ce que Codex avait proposé : casser l'assertion de référence du test d'intégration dans une copie fraîche, relancer act, et exiger que le job d'intégration échoue **sur cette assertion-là**. Codex l'avait dit clairement : « Merely adding another fixed log marker leaves the same defect. »
-
-Le commit `de6073b` ajoute `check_integration_really_runs()`. Le cœur du changement :
+La correction suit l'idée de Codex : ajouter un marqueur de plus dans les journaux ne changerait rien. Il faut casser l'assertion de référence du test d'intégration dans une copie fraîche, relancer act, et exiger que le job échoue **sur cette assertion-là**. Le commit de correction ajoute `check_integration_really_runs()`, construit autour de trois constantes :
 
 ```python
 INTEGRATION_ASSERT = "    assert float(client.get(KEY)) == 212\n"
@@ -123,63 +121,77 @@ INTEGRATION_BROKEN = "    assert float(client.get(KEY)) == 213\n"
 INTEGRATION_EVIDENCE = "assert 212.0 == 213"
 ```
 
-```python
-        result.check(
-            outcome == "failure"
-            and INTEGRATION_EVIDENCE in output
-            and INTEGRATION_NODE in output,
-```
-
 Un `echo` peut imprimer « 1 passed ». Il ne peut pas faire échouer pytest sur `assert 212.0 == 213`.
 
-### Les trois essais
+### Un redémarrage absorbé
 
-Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. J'y reviens plus bas. Le rejeu complet a été relancé et l'exécutant a enchaîné trois essais de bout en bout avec act :
+Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. Le pilote a relancé l'exécutant sans me redemander, avec une consigne précise : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Ce fichier interrompu est toujours dans les preuves de la mission.
 
-- **A**, la variante avec les deux `echo` : le validateur sort en code 1. Extrait exact de son diagnostic :
+L'exécutant a ensuite enchaîné trois essais de bout en bout avec act. **A**, la variante aux deux `echo` : le validateur la rejette, en expliquant que le test d'intégration n'est pas réellement exécuté. **B**, l'assertion cassée dans le lab : le job échoue sur `AssertionError: assert 212.0 == 213`, le validateur rejette. **C**, tout restauré : code 0. Avec la non-régression des revues précédentes, 31 cas sur 31 conformes.
 
-  ```text
-  job success sans `assert 212.0 == 213` sur integration/test_redis_store.py::test_conversion_round_trip_through_redis : le test d'intégration n'est pas réellement exécuté
-  ```
+### Une relecture indépendante
 
-- **B**, l'assertion cassée dans le lab : le job d'intégration échoue sur `AssertionError: assert 212.0 == 213`, le validateur rejette ;
-- **C**, tout restauré : code 0.
+Pourquoi Codex en relecture ? Parce que ce n'est ni le modèle qui a écrit le code, ni celui qui pilote. Ses consignes lui demandent d'être contradictoire : ne pas croire le rapport de l'exécutant, et revérifier ce qui compte sur la version nommée. Il démarre avec l'accès réseau coupé (`network_access=false` dans ses arguments de lancement) et n'écrit que son fichier de revue.
 
-Avec la non-régression des revues précédentes : 31 cas sur 31 conformes.
+Ce qui avance sans moi tient donc en cinq mécanismes :
 
-### La revue qui ferme, et celle qui ouvre
-
-Codex n'avait toujours pas Docker. Comme demandé dans D4, il a vérifié le diff, les résultats statiques et l'interprétation des journaux archivés, sans lancer act. Sa revue 5 attribue chaque essai à l'exécutant Claude Code, horodatage UTC à l'appui, et conclut : « The original echo-only false positive is closed. »
-
-Verdict `PASS_WITH_RESERVATIONS`. Mais la même revue ouvre une réserve, O1 : le lab 3 a le même trou dans son job sur runner, constaté à la lecture du code, hors du périmètre de D4. Codex ne s'en sert pas pour demander des changements : il le signale pour que je décide du périmètre. J'ai répondu D5 : un cycle ciblé sur O1 et deux constats mineurs, puis une sixième revue. Correction `5a208e7`, 36 cas sur 36 conformes, revue 6 sans nouveau constat.
+- un registre qui porte les règles du projet, écrites une fois ;
+- un critère de vérification que le dépôt fournit déjà ;
+- un pilote qui recoupe chaque constat avant de le faire remonter ;
+- des briefs envoyés à la même session, avec la trace de l'envoi dans le registre ;
+- un relecteur indépendant, sans réseau, qui ne croit pas le rapport.
 
 ---
 
-## Ce que Herdr m'a évité de construire
+## Quand la mission a besoin de moi
 
-Le geste qui m'intéresse ici est simple : je reviens au terminal après une absence. Je veux retrouver la mission, lire son état, et savoir si une décision m'attend.
+### Une limite que j'ai écrite
 
-Pendant la mission de novembre, j'utilisais **Herdr 0.9.1**, en mode TUI. Aujourd'hui, le poste tourne dans **Herdr App 0.1.18**. Il faut séparer trois contributions.
+Le plafond de trois revues était atteint après la revue 3. Chaque revue de plus est donc passée par moi : j'avais autorisé la quatrième, celle qui a trouvé F1. Pour la cinquième, le pilote m'a présenté sa demande sous une forme fixe, consignée telle quelle dans le registre des missions :
 
-**Ce que Herdr fournit nativement :**
+```toml
+[[missions.decisions]]
+id = "D4"
+question = "Authorize a correction cycle for review-4 F1 plus a fifth Codex review of the fix (authorized budget 4/4 used)?"
+recommendation = "Yes: F1 is a real AC12 hole […] Give the fifth reviewer Docker access so act runs end to end (review 4 could not)."
+alternative = "No: accept 555a230 with F1 as a documented limitation in report.md and the README, then decide the merge."
+consequences = "Yes: one executor turn + one review (~30-45 min agent time, ~1 min of Xavier, plus approving Docker access for the reviewer). No: lab 4 can be validated without running the integration test; AC12 stays failed."
+evidence = "docs/missions/2026-11-13-dynamic-workflows-labs/review-4.md#findings"
+```
 
-- des terminaux et des agents nommés, pilotés en ligne de commande (`herdr agent start`, `prompt`, `read`, `get`) ;
-- après le redémarrage du 14 novembre, les volets de terminal, leurs étiquettes et les noms d'agents restaurés ;
-- dans Herdr App, des layouts en JSON avec des blocs intégrés (`spaces`, `tabs`, `pane`, `workspace-status`) et des mods JavaScript rechargés à chaud.
+Une question, une recommandation, une alternative, les conséquences de chaque option, et le chemin de la preuve. C'est le modèle le plus réutilisable du workflow : je peux décider sans rouvrir la revue, et je sais où regarder si je veux le faire. Ma réponse est ensuite recopiée mot pour mot dans le champ `status` de la décision et dans la mission.
 
-**Ce que j'ai configuré :**
+### Une recommandation à corriger
 
-- le layout `tipunch-mission` : une barre latérale de 232 px (01 — Équipe), une colonne centrale, une colonne de 320 px (03 — Validation) ;
-- le bloc 02 — Mission, fixé à 168 px, placé **au-dessus** des onglets et du terminal actif ;
-- le thème et les polices : Space Grotesk pour l'interface, JetBrains Mono 14 pour les terminaux.
+Relisez la recommandation : donner à Codex l'accès à Docker, pour que la cinquième revue lance act elle-même. Elle ne disait pas quoi faire si cet accès n'aboutissait pas. Ma réponse a ajouté ce cas :
 
-**Ce que fait le code d'Agent Mission Workflow :**
+> « Si Codex ne peut pas lancer Docker, fais produire les preuves dans l’environnement de test autorisé et demande-lui de vérifier le diff et ces preuves. Précise qui a exécuté chaque essai et fais mettre report.md à jour par l’exécutant. La fusion reste à ma décision. »
 
-- `bin/aw herdr` écrit des étiquettes sur les terminaux : `amw.role`, `amw.name`, `amw.mission` ;
-- `bin/aw` publie `.amw-herdr.json` à partir du registre des missions ;
-- quatre mods se partagent l'écran : `tp-brand` affiche la barre du haut, statique ; `tp-team` compose l'équipe à partir des étiquettes des terminaux ; `tp-decision` et `tp-evidence` chargent `.amw-herdr.json` et le journal de la mission via `shared/amw.js`. Aucun ne devine un rôle.
+Codex n'a finalement pas eu Docker, et c'est ce repli qui a servi. Il a vérifié le diff, les résultats statiques et les journaux archivés de l'exécutant, sans lancer act. Sa cinquième revue attribue chaque essai à l'exécutant Claude Code, horodatage UTC à l'appui, et conclut que le faux positif des deux `echo` est fermé.
 
-Un seul choix de mise en page répond à ma question « une décision m'attend-elle ? » : le bloc des décisions est au-dessus du terminal, à hauteur fixe. Quand je reviens, la décision en attente est au-dessus de ce que fait l'agent, pas dans son défilement.
+Ici, je n'ai pas seulement ouvert une porte. J'ai complété un plan.
+
+### Un périmètre ou une fusion
+
+La même revue 5 a rendu `PASS_WITH_RESERVATIONS` et ouvert une réserve : le lab 3 avait le même trou dans son job sur runner, constaté à la lecture du code. C'était hors du périmètre que j'avais autorisé. Codex ne s'en est pas servi pour demander des changements ; il l'a signalé pour que je décide. J'ai autorisé un cycle ciblé sur ce point et deux constats mineurs, puis une sixième revue. Après la correction, 36 cas sur 36 conformes, et la revue 6 n'a rien trouvé de nouveau.
+
+Restait la fusion. Je l'ai autorisée en local, sans remote ni push, avec cette phrase : « la fusion ne transforme pas les parcours non vérifiés en parcours validés ». Le verdict global de la mission reste `PARTIAL`, avec dix points ouverts. Intégrer le code et déclarer le travail validé sont deux décisions différentes, et je n'ai signé que la première.
+
+---
+
+## Revenir au terminal : ce que Herdr me montre
+
+Le geste qui m'intéresse est simple : je reviens au terminal après une absence. Je veux retrouver la mission, lire son état, et savoir si une décision m'attend.
+
+En novembre, la mission tournait dans **Herdr 0.9.1**, en mode TUI ; aujourd'hui, j'utilise **Herdr App 0.1.18**. Ce que je vois à l'écran vient de trois sources :
+
+| Source | Ce qu'elle apporte |
+| --- | --- |
+| Herdr, nativement | des terminaux et des agents nommés, pilotés en ligne de commande ; des layouts JSON avec des blocs intégrés ; des mods JavaScript |
+| Mon layout `tipunch-mission` | trois colonnes : équipe, mission, validation ; le bloc des décisions fixé **au-dessus** du terminal |
+| Le code d'Agent Mission Workflow | les étiquettes des terminaux posées par `bin/aw herdr`, le fichier `.amw-herdr.json` publié depuis le registre, et quatre mods qui lisent ces données |
+
+Un seul choix de mise en page répond à « une décision m'attend-elle ? ». Le bloc des décisions a une hauteur fixe et il est placé avant les onglets et le terminal :
 
 ```json
 {
@@ -194,58 +206,43 @@ Un seul choix de mise en page répond à ma question « une décision m'attend-e
 }
 ```
 
-Côté code, un critère suit un chemin précis jusqu'à l'écran. Le pilote l'écrit dans le registre (`[[missions.criteria]]`), la fonction `herdr_payload()` de `bin/aw` le recopie dans `.amw-herdr.json` à chaque `bin/aw check` (ou `ack`, ou `herdr publish`), et le mod `tp-evidence` l'affiche avec ✓, ○ ou ×. Herdr ne sait rien de mes missions. Tout ce qui est « mission » vient des fichiers du workflow.
+Quand je reviens, la décision en attente est au-dessus de ce que fait l'agent, pas noyée dans son défilement.
 
-### Ce que les panneaux ne montrent pas
+La colonne de validation suit un chemin aussi direct. Le pilote écrit les critères dans le registre, par exemple celui-ci, tiré de la mission qui a produit cet article :
 
-Il faut être honnête sur les limites observées le 28 novembre.
+```toml
+[[missions.criteria]]
+id = "AC1"
+label = "Article FR + EN, frontmatter conforme, épisode 1"
+status = "pending"
+evidence = "scripts/check-articles.py"
+```
 
-La première : `herdr_payload()` ignore les missions au statut `done`. Une mission close n'apparaît jamais. Quand le pilote est positionné sur une mission close, la colonne 02 affiche « Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish). » et la colonne 03 « Aucune mission active. »
+`bin/aw` les recopie dans `.amw-herdr.json`, et le mod `tp-evidence` les affiche avec ✓, ○ ou ×. Herdr ne sait rien de mes missions : tout ce qui est « mission » vient des fichiers du workflow.
 
-La seconde : il faut que les critères soient publiés. Ce jour-là, aucune des huit missions publiées n'en avait. La colonne 03 aurait affiché « Aucun critère publié : le pilote les ajoute au registre ([[missions.criteria]]) puis lance bin/aw check. »
-
-Une troisième limite est apparue en préparant cette capture. Après un changement de mission affichée, les colonnes 02 et 03 sont restées plus de trente minutes sur « Lecture de la mission… » et « Lecture du dossier de mission… », pendant que la colonne 01 continuait de se mettre à jour. Recharger le même layout n'a rien changé ; passer à un autre layout puis revenir à `tipunch-mission` a débloqué les panneaux. La cause n'est pas établie.
-
-La mission de GitHub Action Labs cumule les deux : elle est close, elle n'a pas de critères, et elle a tourné dans la TUI. Elle ne peut pas apparaître dans ces panneaux. La capture ci-dessous montre donc autre chose, en direct : **la mission qui a produit cet article**, inscrite au registre avec ses critères.
+Ces panneaux ont deux limites. Une mission close n'y apparaît jamais, et la colonne de validation reste vide tant que le pilote n'a pas publié de critères. La mission de GitHub Action Labs est close et n'avait pas de critères ; la capture montre donc la mission de cet article, en direct. En la préparant, les colonnes de mission et de validation sont aussi restées figées plus de trente minutes après un changement de mission ; passer à un autre layout puis revenir les a débloquées, et la cause n'est pas établie.
 
 ![Herdr App avec le layout tipunch-mission : à gauche l'équipe (pilote et exécutant), au centre la mission de cet article et sa décision PUBLISH en attente, à droite ses huit critères et le journal ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*La mission qui a produit cet article, en direct dans Herdr App 0.1.18. Colonne 01 — Équipe : le pilote et l'exécutant de l'article, marqué « Terminé ». Colonne 02 : le titre de la mission et la décision ouverte PUBLISH. Colonne 03 : les huit critères, tous en attente, puis le journal. Le terminal du pilote est masqué. Ce n'est pas la mission de GitHub Action Labs, close et donc absente des panneaux.*
+*La mission qui a produit cet article, dans Herdr App 0.1.18 : la décision de publication attend au-dessus du terminal du pilote, masqué ici.*
 
 ![Détail de la colonne 02 : la mission de l'article et la décision attendue PUBLISH, « Publier l'article (push, PR, merge = mise en ligne) ? », avec sa recommandation](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-mission.png)
 
-![Détail de la colonne 03 : les huit critères de réussite de la mission de l'article (AC1 à AC6, AC8, AC9), chacun en attente avec sa preuve attendue, puis le début du journal](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-validation.png)
-
-*Les deux détails sont des recadrages de la même capture, sans autre retouche, pour que le texte des colonnes 02 et 03 reste lisible.*
-
 ---
 
-## Calibrer mes interventions
+## Calibrer, sans prétendre mesurer
 
-Le poste a une cible : que mon temps actif sur une mission reste sous **20 %** de ce qu'il serait sans le workflow. C'est une cible de conception, pas un résultat. Je n'ai pas de mesure : `bin/aw attention summary` affiche `ratio n/a`, et la référence elle-même est une estimation, faute de chiffre de ma part.
+Agent Mission Workflow a une cible de conception : que mon temps actif sur une mission reste sous **20 %** de ce qu'il serait sans lui. Je n'ai pas de mesure pour la vérifier : `bin/aw attention summary` affiche `ratio n/a`.
 
-Ce que j'ai, ce sont des interventions attestées. Sur cette mission, le 14 novembre, le pilote en a consigné six : un point d'état, D3, D4, la reprise après le redémarrage, D5, et la fusion. Il les a estimées à une minute chacune, deux pour la dernière. Ce sont des estimations du pilote, pas des minutes chronométrées.
+Ce que j'ai, ce sont des interventions consignées. Sur cette mission, le 14 novembre, le pilote en a noté six : un point d'état, l'autorisation de la revue 4, celle de la revue 5, la reprise après le redémarrage, le cycle sur le lab 3, et la fusion. Il les a estimées à une minute chacune, deux pour la fusion ; ce sont ses estimations, je ne les ai pas chronométrées.
 
-### Une décision prise seul
-
-Le redémarrage de 15 h 50 a tué le rejeu en cours. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. Le pilote a ensuite relancé l'exécutant avec une consigne précise : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Rien d'autre. De mon côté, la reprise a compté pour une intervention, relayée par la session d'installation ; la consigne, elle, vient du pilote, et les règles du poste lui permettent de renvoyer du travail au même exécutant sans me redemander. Le fichier `replay-review4-de6073b-interrupted.txt` est toujours dans les preuves de la mission.
-
-### Un moment qui demandait mon jugement
-
-Dans sa demande D4, le pilote recommandait de donner à Codex l'accès à Docker, pour que la cinquième revue lance act elle-même. Ma réponse a ajouté ce que la recommandation ne prévoyait pas : si Codex ne peut pas lancer Docker, l'exécutant produit les preuves dans l'environnement de test autorisé, Codex vérifie le diff et ces preuves, et on précise qui a exécuté chaque essai. Codex n'a finalement pas eu Docker, et c'est ce repli qui a servi. C'est pour ça que la revue 5 attribue chaque essai à son exécutant.
-<!-- À CONFIRMER (Xavier) : pourquoi as-tu préféré ce protocole à l'accès Docker pour Codex ? -->
-
-Même chose à la clôture. J'ai autorisé une fusion locale, sans remote ni push, avec cette phrase : « la fusion ne transforme pas les parcours non vérifiés en parcours validés ». Le verdict global de la mission reste `PARTIAL`, avec dix points ouverts.
-
-### Une friction qui reste
-
-Le relecteur n'a eu Docker ni en revue 4 ni en revue 5. Sur la revue 4, ça veut dire que Codex a établi le défaut par inspection et par un appel isolé, sans exécution act de bout en bout. La solution passe par une division du travail (l'exécutant exécute, le relecteur recoupe), pas par une preuve unique et complète. Et une limite reste écrite noir sur blanc : les validateurs lisent la sortie des jobs, des journaux délibérément forgés restent hors périmètre.
+Une friction reste : le relecteur n'a eu Docker ni en revue 4 ni en revue 5, donc l'exécution de bout en bout reposait sur l'exécutant, et la relecture sur ses preuves. Et les validateurs lisent la sortie des jobs : des journaux délibérément forgés restent hors de leur portée, et la mission l'écrit noir sur blanc.
 
 ---
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est lui-même construit avec des agents : au 28 novembre 2026, 17 des 19 commits du dépôt portent la signature d'un modèle Claude. Le poste est fait de fichiers simples (registres TOML, artefacts Markdown, un script `bin/aw`, des mods Herdr App), justement pour qu'un agent redémarré, ou un autre agent, reprenne là où le précédent s'est arrêté.
+Agent Mission Workflow est lui-même construit avec des agents : au 28 novembre 2026, 17 des 19 commits du dépôt portent la signature d'un modèle Claude. Il est fait de fichiers simples justement pour qu'un agent redémarré, ou un autre agent, reprenne là où le précédent s'est arrêté.
 
 Cet article suit le même chemin. Le pilote a choisi la mission et rassemblé les traces, un exécutant Claude Code a rédigé à partir de ces seules traces, et Codex relit avant que je décide de la publication. Ce que les agents ne font pas ici, comme dans GitHub Action Labs : décider d'une revue en plus, d'une fusion ou d'une publication.
 
@@ -253,8 +250,14 @@ Cet article suit le même chemin. Le pilote a choisi la mission et rassemblé le
 
 ## Alors, à quel moment ?
 
-Une mission a besoin de moi quand elle touche une limite que j'ai écrite moi-même : une revue de plus que prévu, un périmètre à élargir, une fusion. Le reste, constat, recoupement, correction, preuve, peut avancer sans moi, à condition que tout soit dans des fichiers que le pilote sait relire.
+Sur cette mission, j'ai été nécessaire à trois sortes de moments :
 
-Ce qui reste ouvert : la cible des 20 % n'est pas mesurée, et la mission racontée ici est close sur un verdict `PARTIAL`. Les prochains épisodes iront plus loin dans le poste.
+- quand une limite que j'avais écrite était atteinte : une revue de plus que prévu ;
+- quand la recommandation du pilote ne couvrait pas tous les cas : le repli si Codex n'avait pas Docker ;
+- quand il fallait décider d'un périmètre ou d'une fusion : le lab 3, puis l'intégration locale sur un verdict `PARTIAL`.
 
-Le code est ouvert, sous licence MIT : [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow).
+Le reste, constat, recoupement, correction, preuve et reprise après un redémarrage, a avancé sans moi, parce que tout était dans des fichiers que le pilote sait relire.
+
+Ce qui reste ouvert : la cible des 20 % n'est pas mesurée, et la mission racontée ici est close sur un verdict `PARTIAL`. Les deux prochains épisodes sont plus concrets : embarquer un dépôt existant avec `project-init`, puis reproduire le layout Herdr App de cet article.
+
+Le code est ouvert, sous licence MIT : [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Si vous faites travailler plusieurs agents sur un même dépôt, je suis curieux de voir où vous placez vos propres portes : écrivez-moi, on compare nos installations.
