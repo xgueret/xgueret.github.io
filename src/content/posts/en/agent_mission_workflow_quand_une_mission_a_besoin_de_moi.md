@@ -153,13 +153,25 @@ Verdict `PASS_WITH_RESERVATIONS`. But the same review opens a reservation, O1: l
 
 The gesture I care about here is simple: I come back to the terminal after being away. I want to find the mission, read its state, and know whether a decision is waiting for me.
 
-During the November mission I used **Herdr 0.9.1**, as a TUI. Today the station runs in **Herdr App 0.1.18**. Three contributions need to be kept apart:
+During the November mission I used **Herdr 0.9.1**, as a TUI. Today the station runs in **Herdr App 0.1.18**. Three contributions need to be kept apart.
 
-| Herdr, natively | My configuration | Agent Mission Workflow's code |
-|---|---|---|
-| Named terminals and agents, driven from the command line (`herdr agent start`, `prompt`, `read`, `get`) | The `tipunch-mission` layout: a 232 px sidebar (01 — Équipe), a centre column, a 320 px column (03 — Validation) | `bin/aw herdr` writes labels on the terminals: `amw.role`, `amw.name`, `amw.mission` |
-| After the 14 November reboot, terminal panes, their labels and agent names restored | Block 02 — Mission, fixed at 168 px, placed **above** the tabs and the active terminal | `bin/aw` publishes `.amw-herdr.json` from the mission registry |
-| In Herdr App: JSON layouts with built-in blocks (`spaces`, `tabs`, `pane`, `workspace-status`) and hot-reloaded JavaScript mods | Theme and fonts: Space Grotesk for the UI, JetBrains Mono 14 for the terminals | Four mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) that read those labels and that file, never guessing a role |
+**What Herdr provides natively:**
+
+- named terminals and agents, driven from the command line (`herdr agent start`, `prompt`, `read`, `get`);
+- after the 14 November reboot, terminal panes, their labels and agent names restored;
+- in Herdr App, JSON layouts with built-in blocks (`spaces`, `tabs`, `pane`, `workspace-status`) and hot-reloaded JavaScript mods.
+
+**What I configured:**
+
+- the `tipunch-mission` layout: a 232 px sidebar (01 — Équipe), a centre column, a 320 px column (03 — Validation);
+- block 02 — Mission, fixed at 168 px, placed **above** the tabs and the active terminal;
+- theme and fonts: Space Grotesk for the UI, JetBrains Mono 14 for the terminals.
+
+**What Agent Mission Workflow's code does:**
+
+- `bin/aw herdr` writes labels on the terminals: `amw.role`, `amw.name`, `amw.mission`;
+- `bin/aw` publishes `.amw-herdr.json` from the mission registry;
+- four mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) read those labels and that file, never guessing a role.
 
 A single layout choice answers my question "is a decision waiting for me?": the decision block sits above the terminal, at a fixed height. When I come back, the pending decision is above what the agent is doing, not somewhere in its scrollback.
 
@@ -180,20 +192,25 @@ On the code side, a criterion follows a precise path to the screen. The pilot wr
 
 ### What the panels don't show
 
-I have to be honest about two limits, observed on 28 November.
+I have to be honest about the limits observed on 28 November.
 
 First: `herdr_payload()` skips missions whose status is `done`. A closed mission never shows up. When the pilot is focused on a closed mission, column 02 reads "Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish)" (missing: closed or not published) and column 03 "Aucune mission active." (no active mission).
 
 Second: criteria must be published. That day, none of the eight published missions had any. Column 03 would have read "Aucun critère publié : le pilote les ajoute au registre ([[missions.criteria]]) puis lance bin/aw check." (no criteria published).
 
+A third limit showed up while preparing this screenshot. After switching the mission on display, columns 02 and 03 stayed on "Lecture de la mission…" and "Lecture du dossier de mission…" (loading) for more than thirty minutes, while column 01 kept updating. Reloading the same layout changed nothing; switching to another layout and back to `tipunch-mission` unblocked the panels. The cause is not established.
+
 The GitHub Action Labs mission hits both: it's closed, it has no criteria, and it ran in the TUI. It cannot appear in these panels. So the screenshot below shows something else, live: **the mission that produced this article**, registered with its criteria.
 
-<!-- À CONFIRMER (pilote) : la capture anonymisée evidence/herdr-live-public.png n'était pas encore disponible ; à copier vers /images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png puis à décommenter la figure ci-dessous. -->
-<!--
-![Herdr App with the tipunch-mission layout: the agent team on the left, this article's mission and its decisions in the centre, its success criteria on the right](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
+![Herdr App with the tipunch-mission layout: the team on the left (pilot and executor), this article's mission and its pending PUBLISH decision in the centre, its eight criteria and the journal on the right; the pilot's terminal is masked](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*Herdr App, `tipunch-mission` layout, while this article was being written: the mission on screen is the article's own, not the GitHub Action Labs one, which is closed and therefore invisible in the panels.*
--->
+*The mission that produced this article, live in Herdr App 0.1.18. Column 01 — Équipe: the pilot and the article's executor, shown as "Terminé" (done). Column 02: the mission title and the open PUBLISH decision. Column 03: the eight criteria, all pending, then the journal. The pilot's terminal is masked. This is not the GitHub Action Labs mission, which is closed and therefore absent from the panels.*
+
+![Close-up of column 02: the article's mission and the pending PUBLISH decision, "Publier l'article (push, PR, merge = mise en ligne) ?", with its recommendation](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-mission.png)
+
+![Close-up of column 03: the eight success criteria of the article's mission (AC1 to AC6, AC8, AC9), each pending with its expected evidence, then the start of the journal](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-validation.png)
+
+*Both close-ups are crops of the same screenshot, with no other edit, so that the text of columns 02 and 03 stays readable.*
 
 ---
 

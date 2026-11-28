@@ -153,13 +153,25 @@ Verdict `PASS_WITH_RESERVATIONS`. Mais la même revue ouvre une réserve, O1 : l
 
 Le geste qui m'intéresse ici est simple : je reviens au terminal après une absence. Je veux retrouver la mission, lire son état, et savoir si une décision m'attend.
 
-Pendant la mission de novembre, j'utilisais **Herdr 0.9.1**, en mode TUI. Aujourd'hui, le poste tourne dans **Herdr App 0.1.18**. Il faut séparer trois contributions :
+Pendant la mission de novembre, j'utilisais **Herdr 0.9.1**, en mode TUI. Aujourd'hui, le poste tourne dans **Herdr App 0.1.18**. Il faut séparer trois contributions.
 
-| Herdr, nativement | Ma configuration | Le code d'Agent Mission Workflow |
-|---|---|---|
-| Des terminaux et des agents nommés, pilotés en ligne de commande (`herdr agent start`, `prompt`, `read`, `get`) | Le layout `tipunch-mission` : une barre latérale de 232 px (01 — Équipe), une colonne centrale, une colonne de 320 px (03 — Validation) | `bin/aw herdr` écrit des étiquettes sur les terminaux : `amw.role`, `amw.name`, `amw.mission` |
-| Après le redémarrage du 14 novembre, les volets de terminal, leurs étiquettes et les noms d'agents restaurés | Le bloc 02 — Mission, fixé à 168 px, placé **au-dessus** des onglets et du terminal actif | `bin/aw` publie `.amw-herdr.json` à partir du registre des missions |
-| Dans Herdr App : des layouts en JSON avec des blocs intégrés (`spaces`, `tabs`, `pane`, `workspace-status`) et des mods JavaScript rechargés à chaud | Le thème et les polices : Space Grotesk pour l'interface, JetBrains Mono 14 pour les terminaux | Quatre mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) qui lisent ces étiquettes et ce fichier, sans jamais deviner un rôle |
+**Ce que Herdr fournit nativement :**
+
+- des terminaux et des agents nommés, pilotés en ligne de commande (`herdr agent start`, `prompt`, `read`, `get`) ;
+- après le redémarrage du 14 novembre, les volets de terminal, leurs étiquettes et les noms d'agents restaurés ;
+- dans Herdr App, des layouts en JSON avec des blocs intégrés (`spaces`, `tabs`, `pane`, `workspace-status`) et des mods JavaScript rechargés à chaud.
+
+**Ce que j'ai configuré :**
+
+- le layout `tipunch-mission` : une barre latérale de 232 px (01 — Équipe), une colonne centrale, une colonne de 320 px (03 — Validation) ;
+- le bloc 02 — Mission, fixé à 168 px, placé **au-dessus** des onglets et du terminal actif ;
+- le thème et les polices : Space Grotesk pour l'interface, JetBrains Mono 14 pour les terminaux.
+
+**Ce que fait le code d'Agent Mission Workflow :**
+
+- `bin/aw herdr` écrit des étiquettes sur les terminaux : `amw.role`, `amw.name`, `amw.mission` ;
+- `bin/aw` publie `.amw-herdr.json` à partir du registre des missions ;
+- quatre mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) lisent ces étiquettes et ce fichier, sans jamais deviner un rôle.
 
 Un seul choix de mise en page répond à ma question « une décision m'attend-elle ? » : le bloc des décisions est au-dessus du terminal, à hauteur fixe. Quand je reviens, la décision en attente est au-dessus de ce que fait l'agent, pas dans son défilement.
 
@@ -180,20 +192,25 @@ Côté code, un critère suit un chemin précis jusqu'à l'écran. Le pilote l'�
 
 ### Ce que les panneaux ne montrent pas
 
-Il faut être honnête sur deux limites, observées le 28 novembre.
+Il faut être honnête sur les limites observées le 28 novembre.
 
 La première : `herdr_payload()` ignore les missions au statut `done`. Une mission close n'apparaît jamais. Quand le pilote est positionné sur une mission close, la colonne 02 affiche « Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish) » et la colonne 03 « Aucune mission active. »
 
 La seconde : il faut que les critères soient publiés. Ce jour-là, aucune des huit missions publiées n'en avait. La colonne 03 aurait affiché « Aucun critère publié : le pilote les ajoute au registre ([[missions.criteria]]) puis lance bin/aw check. »
 
+Une troisième limite est apparue en préparant cette capture. Après un changement de mission affichée, les colonnes 02 et 03 sont restées plus de trente minutes sur « Lecture de la mission… » et « Lecture du dossier de mission… », pendant que la colonne 01 continuait de se mettre à jour. Recharger le même layout n'a rien changé ; passer à un autre layout puis revenir à `tipunch-mission` a débloqué les panneaux. La cause n'est pas établie.
+
 La mission de GitHub Action Labs cumule les deux : elle est close, elle n'a pas de critères, et elle a tourné dans la TUI. Elle ne peut pas apparaître dans ces panneaux. La capture ci-dessous montre donc autre chose, en direct : **la mission qui a produit cet article**, inscrite au registre avec ses critères.
 
-<!-- À CONFIRMER (pilote) : la capture anonymisée evidence/herdr-live-public.png n'était pas encore disponible ; à copier vers /images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png puis à décommenter la figure ci-dessous. -->
-<!--
-![Herdr App avec le layout tipunch-mission : à gauche l'équipe d'agents, au centre la mission de cet article et ses décisions, à droite ses critères de réussite](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
+![Herdr App avec le layout tipunch-mission : à gauche l'équipe (pilote et exécutant), au centre la mission de cet article et sa décision PUBLISH en attente, à droite ses huit critères et le journal ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*Herdr App, layout `tipunch-mission`, pendant la rédaction de cet article : c'est la mission de l'article qui est affichée, pas celle de GitHub Action Labs, close et donc invisible dans les panneaux.*
--->
+*La mission qui a produit cet article, en direct dans Herdr App 0.1.18. Colonne 01 — Équipe : le pilote et l'exécutant de l'article, marqué « Terminé ». Colonne 02 : le titre de la mission et la décision ouverte PUBLISH. Colonne 03 : les huit critères, tous en attente, puis le journal. Le terminal du pilote est masqué. Ce n'est pas la mission de GitHub Action Labs, close et donc absente des panneaux.*
+
+![Détail de la colonne 02 : la mission de l'article et la décision attendue PUBLISH, « Publier l'article (push, PR, merge = mise en ligne) ? », avec sa recommandation](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-mission.png)
+
+![Détail de la colonne 03 : les huit critères de réussite de la mission de l'article (AC1 à AC6, AC8, AC9), chacun en attente avec sa preuve attendue, puis le début du journal](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr-validation.png)
+
+*Les deux détails sont des recadrages de la même capture, sans autre retouche, pour que le texte des colonnes 02 et 03 reste lisible.*
 
 ---
 
