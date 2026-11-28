@@ -15,12 +15,13 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi.png"
-imageAlt: "An agent control room: a pilot, an executor and a reviewer around a mission, and a decision waiting for the human"
+imageAlt: "Crop of Herdr App during this article's mission: the pending PUBLISH decision and the success criteria"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
 seriesOrder: 1
 ---
+<!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Episode 1 of the **"Agent Mission Workflow"** series — handing an idea to a pilot, letting agents work, and taking back control when a decision deserves my attention.*
 
 ## Two echo lines that validated a lab
@@ -135,7 +136,12 @@ An `echo` can print "1 passed". It can't make pytest fail on `assert 212.0 == 21
 
 Then the laptop rebooted, at 15:50, in the middle of the replay. More on that below. The full replay was restarted and the executor ran three end-to-end trials with act:
 
-- **A**, the variant with the two `echo` lines: the validator exits with code 1 and this message: `job success sans assert 212.0 == 213 sur integration/test_redis_store.py::test_conversion_round_trip_through_redis : le test d'intégration n'est pas réellement exécuté` (the integration test is not really run);
+- **A**, the variant with the two `echo` lines: the validator exits with code 1. Exact excerpt of its diagnostic (the integration test is not really run):
+
+  ```text
+  job success sans `assert 212.0 == 213` sur integration/test_redis_store.py::test_conversion_round_trip_through_redis : le test d'intégration n'est pas réellement exécuté
+  ```
+
 - **B**, the assertion broken in the lab: the integration job fails on `AssertionError: assert 212.0 == 213`, the validator rejects;
 - **C**, everything restored: code 0.
 
@@ -171,7 +177,7 @@ During the November mission I used **Herdr 0.9.1**, as a TUI. Today the station 
 
 - `bin/aw herdr` writes labels on the terminals: `amw.role`, `amw.name`, `amw.mission`;
 - `bin/aw` publishes `.amw-herdr.json` from the mission registry;
-- four mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) read those labels and that file, never guessing a role.
+- four mods share the screen: `tp-brand` draws the static top bar; `tp-team` builds the team from the terminal labels; `tp-decision` and `tp-evidence` load `.amw-herdr.json` and the mission journal through `shared/amw.js`. None of them guesses a role.
 
 A single layout choice answers my question "is a decision waiting for me?": the decision block sits above the terminal, at a fixed height. When I come back, the pending decision is above what the agent is doing, not somewhere in its scrollback.
 
@@ -194,7 +200,7 @@ On the code side, a criterion follows a precise path to the screen. The pilot wr
 
 I have to be honest about the limits observed on 28 November.
 
-First: `herdr_payload()` skips missions whose status is `done`. A closed mission never shows up. When the pilot is focused on a closed mission, column 02 reads "Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish)" (missing: closed or not published) and column 03 "Aucune mission active." (no active mission).
+First: `herdr_payload()` skips missions whose status is `done`. A closed mission never shows up. When the pilot is focused on a closed mission, column 02 reads "Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish)." (missing: closed or not published) and column 03 "Aucune mission active." (no active mission).
 
 Second: criteria must be published. That day, none of the eight published missions had any. Column 03 would have read "Aucun critère publié : le pilote les ajoute au registre ([[missions.criteria]]) puis lance bin/aw check." (no criteria published).
 

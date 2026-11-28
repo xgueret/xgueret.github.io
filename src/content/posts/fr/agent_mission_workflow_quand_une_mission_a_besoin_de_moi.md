@@ -15,12 +15,13 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi.png"
-imageAlt: "Un poste de pilotage d'agents : un pilote, un exécutant et un relecteur autour d'une mission, et une décision qui attend l'humain"
+imageAlt: "Recadrage de Herdr App pendant la mission de cet article : la décision PUBLISH en attente et les critères de réussite"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
 seriesOrder: 1
 ---
+<!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Épisode 1 de la série **« Agent Mission Workflow »** — confier une idée à un pilote, laisser les agents travailler, et reprendre la main quand une décision mérite mon attention.*
 
 ## Deux echo qui validaient un lab
@@ -108,7 +109,7 @@ Avec D3, j'avais autorisé la quatrième revue. Sur F1, le pilote ne s'est pas c
 
 Ma réponse, telle qu'elle est consignée dans la mission :
 
-> « D4 oui. J'autorise un cycle de correction de F1 sur AC12 par le même exécutant, puis une cinquième revue Codex du commit corrigé. Je veux les preuves des deux essais de bout en bout avec act : échec attendu sur l'assertion d'intégration et rejet par le validateur, puis réussite après restauration. Si Codex ne peut pas lancer Docker, fais produire les preuves dans l'environnement de test autorisé et demande-lui de vérifier le diff et ces preuves. Précise qui a exécuté chaque essai et fais mettre report.md à jour par l'exécutant. La fusion reste à ma décision. »
+> « D4 oui. J’autorise un cycle de correction de F1 sur AC12 par le même exécutant, puis une cinquième revue Codex du commit corrigé. Je veux les preuves des deux essais de bout en bout avec act : échec attendu sur l’assertion d’intégration et rejet par le validateur, puis réussite après restauration. Si Codex ne peut pas lancer Docker, fais produire les preuves dans l’environnement de test autorisé et demande-lui de vérifier le diff et ces preuves. Précise qui a exécuté chaque essai et fais mettre report.md à jour par l’exécutant. La fusion reste à ma décision. »
 
 ### La correction
 
@@ -135,7 +136,12 @@ Un `echo` peut imprimer « 1 passed ». Il ne peut pas faire échouer pytest sur
 
 Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. J'y reviens plus bas. Le rejeu complet a été relancé et l'exécutant a enchaîné trois essais de bout en bout avec act :
 
-- **A**, la variante avec les deux `echo` : le validateur sort en code 1, avec ce message : `job success sans assert 212.0 == 213 sur integration/test_redis_store.py::test_conversion_round_trip_through_redis : le test d'intégration n'est pas réellement exécuté` ;
+- **A**, la variante avec les deux `echo` : le validateur sort en code 1. Extrait exact de son diagnostic :
+
+  ```text
+  job success sans `assert 212.0 == 213` sur integration/test_redis_store.py::test_conversion_round_trip_through_redis : le test d'intégration n'est pas réellement exécuté
+  ```
+
 - **B**, l'assertion cassée dans le lab : le job d'intégration échoue sur `AssertionError: assert 212.0 == 213`, le validateur rejette ;
 - **C**, tout restauré : code 0.
 
@@ -171,7 +177,7 @@ Pendant la mission de novembre, j'utilisais **Herdr 0.9.1**, en mode TUI. Aujour
 
 - `bin/aw herdr` écrit des étiquettes sur les terminaux : `amw.role`, `amw.name`, `amw.mission` ;
 - `bin/aw` publie `.amw-herdr.json` à partir du registre des missions ;
-- quatre mods (`tp-brand`, `tp-team`, `tp-decision`, `tp-evidence`) lisent ces étiquettes et ce fichier, sans jamais deviner un rôle.
+- quatre mods se partagent l'écran : `tp-brand` affiche la barre du haut, statique ; `tp-team` compose l'équipe à partir des étiquettes des terminaux ; `tp-decision` et `tp-evidence` chargent `.amw-herdr.json` et le journal de la mission via `shared/amw.js`. Aucun ne devine un rôle.
 
 Un seul choix de mise en page répond à ma question « une décision m'attend-elle ? » : le bloc des décisions est au-dessus du terminal, à hauteur fixe. Quand je reviens, la décision en attente est au-dessus de ce que fait l'agent, pas dans son défilement.
 
@@ -194,7 +200,7 @@ Côté code, un critère suit un chemin précis jusqu'à l'écran. Le pilote l'�
 
 Il faut être honnête sur les limites observées le 28 novembre.
 
-La première : `herdr_payload()` ignore les missions au statut `done`. Une mission close n'apparaît jamais. Quand le pilote est positionné sur une mission close, la colonne 02 affiche « Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish) » et la colonne 03 « Aucune mission active. »
+La première : `herdr_payload()` ignore les missions au statut `done`. Une mission close n'apparaît jamais. Quand le pilote est positionné sur une mission close, la colonne 02 affiche « Mission absente de …/.amw-herdr.json (close ou non publiée : bin/aw herdr publish). » et la colonne 03 « Aucune mission active. »
 
 La seconde : il faut que les critères soient publiés. Ce jour-là, aucune des huit missions publiées n'en avait. La colonne 03 aurait affiché « Aucun critère publié : le pilote les ajoute au registre ([[missions.criteria]]) puis lance bin/aw check. »
 
