@@ -54,7 +54,7 @@ Codex could not run Docker in its sandbox. It didn't hide it. It called the vali
 
 I didn't find the hole, and I wasn't the first to check it. The pilot cross-checked it in the code, then asked me a question with a recommendation, an alternative and their consequences. My part was the decision.
 
-Here is the answer up front: on this mission, I was needed at three kinds of moments, and never to find or fix the bug. The rest of the article shows which ones, and what moved on without me in between.
+Here is the answer up front: on this mission, I had to decide at three kinds of moments, and never to find or fix the bug. The rest of the article shows which ones, and what moved on without me in between.
 
 ---
 
@@ -125,7 +125,7 @@ An `echo` can print "1 passed". It cannot make pytest fail on `assert 212.0 == 2
 
 ### A reboot absorbed
 
-Then the computer rebooted, at 15:50, in the middle of the replay. Herdr restored the terminal panes, their labels and the agent names. The pilot relaunched the executor without asking me again, with a precise instruction: rerun the full replay, keep the partial one under an `-interrupted.txt` name, and remove only the two stopped act containers. That interrupted file is still in the mission's evidence.
+Then the computer rebooted, at 15:50, in the middle of the replay. Herdr restored the terminal panes, their labels and the agent names. The recovery still cost me one intervention, logged at 15:53 and relayed by the installation session. The precise instruction, though, came from the pilot, without a new authorisation from me: rerun the full replay, keep the partial one under an `-interrupted.txt` name, and remove only the two stopped act containers. That interrupted file is still in the mission's evidence.
 
 The executor then ran three end-to-end trials with act. **A**, the two-`echo` variant: the validator rejects it, explaining that the integration test is not actually run. **B**, the broken assertion in the lab: the job fails on `AssertionError: assert 212.0 == 213`, the validator rejects. **C**, everything restored: exit code 0. With the regression checks from previous reviews, 31 cases out of 31 as expected.
 
@@ -189,7 +189,7 @@ In November, the mission ran in **Herdr 0.9.1**, in TUI mode; today, I use **Her
 | --- | --- |
 | Herdr, natively | named terminals and agents, driven from the command line; JSON layouts with built-in blocks; JavaScript mods |
 | My `tipunch-mission` layout | three columns: team, mission, validation; the decision block pinned **above** the terminal |
-| Agent Mission Workflow's code | terminal labels set by `bin/aw herdr`, the `.amw-herdr.json` file published from the registry, and four mods that read this data |
+| Agent Mission Workflow's code | terminal labels set by `bin/aw herdr`, the `.amw-herdr.json` file published from the registry, and four mods: `tp-brand` shows a static logo and text, `tp-team` reads the terminal labels, `tp-decision` and `tp-evidence` load `.amw-herdr.json` through `shared/amw.js` (plus the journal, for `tp-evidence` only) |
 
 A single layout choice answers "is a decision waiting for me?". The decision block has a fixed height and sits before the tabs and the terminal:
 
@@ -220,7 +220,7 @@ evidence = "scripts/check-articles.py"
 
 `bin/aw` copies them into `.amw-herdr.json`, and the `tp-evidence` mod displays them with ✓, ○ or ×. Herdr knows nothing about my missions: everything "mission" comes from the workflow's files.
 
-These panels have two limits. A closed mission never shows up, and the validation column stays empty until the pilot has published criteria. The GitHub Action Labs mission is closed and had no criteria; the screenshot therefore shows this article's mission, live. While preparing it, the mission and validation columns also stayed frozen for more than thirty minutes after a mission change; switching to another layout and back unfroze them, and the cause is not established.
+These panels have two limits. A closed mission never shows up, and until the pilot has published criteria, the validation column shows only its heading, the message "Aucun critère publié : …" (no criteria published) and the journal if there is one, with no criterion cards. The GitHub Action Labs mission is closed and had no criteria; the screenshot therefore shows this article's mission, live. While preparing it, the mission and validation columns also stayed frozen for more than thirty minutes after a mission change; switching to another layout and back unfroze them, and the cause is not established.
 
 ![Herdr App with the tipunch-mission layout: on the left the team (pilot and executor), in the middle this article's mission and its pending PUBLISH decision, on the right its eight criteria and the log; the pilot's terminal is masked](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
@@ -234,7 +234,7 @@ These panels have two limits. A closed mission never shows up, and the validatio
 
 Agent Mission Workflow has a design target: that my active time on a mission stays under **20 %** of what it would be without it. I have no measurement to check it: `bin/aw attention summary` prints `ratio n/a`.
 
-What I have are recorded interventions. On this mission, on 14 November, the pilot logged six: a status update, the authorisation of review 4, that of review 5, the restart after the reboot, the lab 3 cycle, and the merge. It estimated them at one minute each, two for the merge; these are its estimates, I didn't time them.
+What I have are recorded interventions. On this mission, on 14 November, the pilot logged six: a status update, the authorisation of review 4, that of review 5, the restart after the reboot (relayed by the installation session), the lab 3 cycle, and the merge. It estimated them at one minute each, two for the merge; these are its estimates, I didn't time them.
 
 One friction remains: the reviewer had Docker neither in review 4 nor in review 5, so end-to-end execution relied on the executor, and the review on its evidence. And the validators read the jobs' output: deliberately forged logs stay out of their reach, and the mission says so in black and white.
 
@@ -250,13 +250,13 @@ This article follows the same path. The pilot chose the mission and gathered the
 
 ## So, when?
 
-On this mission, I was needed at three kinds of moments:
+On this mission, I had to decide at three kinds of moments:
 
 - when a limit I had written was reached: one more review than planned;
 - when the pilot's recommendation didn't cover every case: the fallback if Codex had no Docker;
 - when a scope or a merge had to be decided: lab 3, then the local integration on a `PARTIAL` verdict.
 
-The rest, finding, cross-check, fix, evidence and recovery after a reboot, moved on without me, because everything was in files the pilot knows how to reread.
+The rest, finding, cross-check, fix and evidence, moved on without a decision from me, because everything was in files the pilot knows how to reread. These three kinds of moments are decisions, not my only interventions: the recovery after the reboot took a minute of mine, even though the instruction sent to the executor came from the pilot.
 
 What remains open: the 20 % target is not measured, and the mission told here closed on a `PARTIAL` verdict. The next two episodes are more hands-on: onboarding an existing repository with `project-init`, then reproducing this article's Herdr App layout.
 

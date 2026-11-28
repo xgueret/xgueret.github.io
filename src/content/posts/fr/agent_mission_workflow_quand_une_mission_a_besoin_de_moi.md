@@ -54,7 +54,7 @@ Codex ne pouvait pas lancer Docker dans son bac à sable. Il ne l'a pas caché. 
 
 Ce n'est pas moi qui ai trouvé le trou, ni moi qui l'ai vérifié en premier. Le pilote l'a recoupé dans le code, puis m'a posé une question avec une recommandation, une alternative et leurs conséquences. Ma part, c'était la décision.
 
-Je vous donne la réponse tout de suite : sur cette mission, j'ai été nécessaire à trois sortes de moments, et jamais pour trouver ou corriger le bug. La suite montre lesquels, et ce qui a avancé sans moi entre deux.
+Je vous donne la réponse tout de suite : sur cette mission, j'ai eu à décider à trois sortes de moments, et jamais pour trouver ou corriger le bug. La suite montre lesquels, et ce qui a avancé sans moi entre deux.
 
 ---
 
@@ -125,7 +125,7 @@ Un `echo` peut imprimer « 1 passed ». Il ne peut pas faire échouer pytest sur
 
 ### Un redémarrage absorbé
 
-Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. Le pilote a relancé l'exécutant sans me redemander, avec une consigne précise : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Ce fichier interrompu est toujours dans les preuves de la mission.
+Puis l'ordinateur a redémarré, à 15 h 50, en plein rejeu. Herdr a restauré les volets de terminal, leurs étiquettes et les noms d'agents. La reprise m'a quand même coûté une intervention, consignée à 15 h 53 et relayée par la session d'installation. La consigne précise, elle, vient du pilote, sans nouvelle autorisation de ma part : refaire le rejeu complet, garder le rejeu partiel sous un nom `-interrupted.txt`, et ne supprimer que les deux conteneurs act arrêtés. Ce fichier interrompu est toujours dans les preuves de la mission.
 
 L'exécutant a ensuite enchaîné trois essais de bout en bout avec act. **A**, la variante aux deux `echo` : le validateur la rejette, en expliquant que le test d'intégration n'est pas réellement exécuté. **B**, l'assertion cassée dans le lab : le job échoue sur `AssertionError: assert 212.0 == 213`, le validateur rejette. **C**, tout restauré : code 0. Avec la non-régression des revues précédentes, 31 cas sur 31 conformes.
 
@@ -189,7 +189,7 @@ En novembre, la mission tournait dans **Herdr 0.9.1**, en mode TUI ; aujourd'hui
 | --- | --- |
 | Herdr, nativement | des terminaux et des agents nommés, pilotés en ligne de commande ; des layouts JSON avec des blocs intégrés ; des mods JavaScript |
 | Mon layout `tipunch-mission` | trois colonnes : équipe, mission, validation ; le bloc des décisions fixé **au-dessus** du terminal |
-| Le code d'Agent Mission Workflow | les étiquettes des terminaux posées par `bin/aw herdr`, le fichier `.amw-herdr.json` publié depuis le registre, et quatre mods qui lisent ces données |
+| Le code d'Agent Mission Workflow | les étiquettes des terminaux posées par `bin/aw herdr`, le fichier `.amw-herdr.json` publié depuis le registre, et quatre mods : `tp-brand` affiche un logo et un texte statiques, `tp-team` lit les étiquettes des terminaux, `tp-decision` et `tp-evidence` chargent `.amw-herdr.json` via `shared/amw.js` (et le journal, pour `tp-evidence` seulement) |
 
 Un seul choix de mise en page répond à « une décision m'attend-elle ? ». Le bloc des décisions a une hauteur fixe et il est placé avant les onglets et le terminal :
 
@@ -220,7 +220,7 @@ evidence = "scripts/check-articles.py"
 
 `bin/aw` les recopie dans `.amw-herdr.json`, et le mod `tp-evidence` les affiche avec ✓, ○ ou ×. Herdr ne sait rien de mes missions : tout ce qui est « mission » vient des fichiers du workflow.
 
-Ces panneaux ont deux limites. Une mission close n'y apparaît jamais, et la colonne de validation reste vide tant que le pilote n'a pas publié de critères. La mission de GitHub Action Labs est close et n'avait pas de critères ; la capture montre donc la mission de cet article, en direct. En la préparant, les colonnes de mission et de validation sont aussi restées figées plus de trente minutes après un changement de mission ; passer à un autre layout puis revenir les a débloquées, et la cause n'est pas établie.
+Ces panneaux ont deux limites. Une mission close n'y apparaît jamais, et tant que le pilote n'a pas publié de critères, la colonne de validation n'affiche que son titre, le message « Aucun critère publié : … » et le journal s'il existe, sans aucune carte de critère. La mission de GitHub Action Labs est close et n'avait pas de critères ; la capture montre donc la mission de cet article, en direct. En la préparant, les colonnes de mission et de validation sont aussi restées figées plus de trente minutes après un changement de mission ; passer à un autre layout puis revenir les a débloquées, et la cause n'est pas établie.
 
 ![Herdr App avec le layout tipunch-mission : à gauche l'équipe (pilote et exécutant), au centre la mission de cet article et sa décision PUBLISH en attente, à droite ses huit critères et le journal ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
@@ -234,7 +234,7 @@ Ces panneaux ont deux limites. Une mission close n'y apparaît jamais, et la col
 
 Agent Mission Workflow a une cible de conception : que mon temps actif sur une mission reste sous **20 %** de ce qu'il serait sans lui. Je n'ai pas de mesure pour la vérifier : `bin/aw attention summary` affiche `ratio n/a`.
 
-Ce que j'ai, ce sont des interventions consignées. Sur cette mission, le 14 novembre, le pilote en a noté six : un point d'état, l'autorisation de la revue 4, celle de la revue 5, la reprise après le redémarrage, le cycle sur le lab 3, et la fusion. Il les a estimées à une minute chacune, deux pour la fusion ; ce sont ses estimations, je ne les ai pas chronométrées.
+Ce que j'ai, ce sont des interventions consignées. Sur cette mission, le 14 novembre, le pilote en a noté six : un point d'état, l'autorisation de la revue 4, celle de la revue 5, la reprise après le redémarrage (relayée par la session d'installation), le cycle sur le lab 3, et la fusion. Il les a estimées à une minute chacune, deux pour la fusion ; ce sont ses estimations, je ne les ai pas chronométrées.
 
 Une friction reste : le relecteur n'a eu Docker ni en revue 4 ni en revue 5, donc l'exécution de bout en bout reposait sur l'exécutant, et la relecture sur ses preuves. Et les validateurs lisent la sortie des jobs : des journaux délibérément forgés restent hors de leur portée, et la mission l'écrit noir sur blanc.
 
@@ -250,13 +250,13 @@ Cet article suit le même chemin. Le pilote a choisi la mission et rassemblé le
 
 ## Alors, à quel moment ?
 
-Sur cette mission, j'ai été nécessaire à trois sortes de moments :
+Sur cette mission, j'ai eu à décider à trois sortes de moments :
 
 - quand une limite que j'avais écrite était atteinte : une revue de plus que prévu ;
 - quand la recommandation du pilote ne couvrait pas tous les cas : le repli si Codex n'avait pas Docker ;
 - quand il fallait décider d'un périmètre ou d'une fusion : le lab 3, puis l'intégration locale sur un verdict `PARTIAL`.
 
-Le reste, constat, recoupement, correction, preuve et reprise après un redémarrage, a avancé sans moi, parce que tout était dans des fichiers que le pilote sait relire.
+Le reste, constat, recoupement, correction et preuve, a avancé sans décision de ma part, parce que tout était dans des fichiers que le pilote sait relire. Ces trois sortes de moments sont des décisions, pas mes seules interventions : la reprise après le redémarrage m'a demandé une minute, même si la consigne envoyée à l'exécutant venait du pilote.
 
 Ce qui reste ouvert : la cible des 20 % n'est pas mesurée, et la mission racontée ici est close sur un verdict `PARTIAL`. Les deux prochains épisodes sont plus concrets : embarquer un dépôt existant avec `project-init`, puis reproduire le layout Herdr App de cet article.
 
