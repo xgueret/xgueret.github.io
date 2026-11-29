@@ -78,7 +78,7 @@ As of 28 November 2026, the registry holds 9 projects and 44 missions, 34 of the
 
 ### Working in parallel without collisions
 
-On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to run in parallel only missions that don't touch the same files.
+On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to keep their changes apart: each mission works in its own worktree, isolated from the others.
 
 ### A status in one sentence
 
@@ -125,7 +125,7 @@ So, when does a project really need me? When it hits a limit I wrote, when a rec
 
 The code is open, under the MIT licence: [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Under the hood: TOML registries for projects and missions, Markdown files for each mission, and a `bin/aw` Python script, with no external dependency, that validates and summarises them.
 
-To try it, you need Linux and git, Python 3.11 or later, Claude Code for the pilot and executors, Codex CLI for the reviewer, and jq. Herdr is required: it is how the pilot starts the agents and talks to them, in Herdr App or in its terminal version. The [quick start guide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.md) goes from `git clone` to the first "Fais-moi le point". To understand the choices, the [architecture decision records](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.md) explain why Claude Code pilots and Codex reviews, why state lives in files, and what stays reserved to the owner.
+To try it, you need Linux and git, Python 3.11 or later, Claude Code for the pilot and executors, Codex CLI for the reviewer, and jq if you use Herdr's terminal-version commands. Herdr is required: it is how the pilot starts the agents and talks to them, in Herdr App or in its terminal version. The [quick start guide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.md) goes from `git clone` to the first "Fais-moi le point". To understand the choices, the [architecture decision records](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.md) explain why Claude Code pilots and Codex reviews, why state lives in files, and what stays reserved to the owner.
 
 The next episodes will go into detail: the two-`echo` mission end to end, onboarding an existing repository, then reproducing the Herdr layout. If you have several agents working on your projects, I'm curious to see where you place your own reserved decisions: write to me, and let's compare setups.
 

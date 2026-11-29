@@ -78,7 +78,7 @@ Au 28 novembre 2026, le registre compte 9 projets et 44 missions, dont 34 closes
 
 ### Travailler en parallèle sans collisions
 
-Le 28 novembre, trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de ne lancer en parallèle que des missions qui ne touchent pas aux mêmes fichiers.
+Le 28 novembre, trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de garder leurs modifications séparées : chaque mission travaille dans son propre worktree, isolée des autres.
 
 ### Un point en une phrase
 
@@ -125,7 +125,7 @@ Alors, à quel moment un projet a-t-il vraiment besoin de moi ? Quand il touche 
 
 Le code est ouvert, sous licence MIT : [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Sous le capot, des registres en TOML pour les projets et les missions, des fichiers Markdown pour chaque mission, et un script `bin/aw` en Python, sans dépendance externe, qui les valide et les résume.
 
-Pour essayer, il vous faut Linux et git, Python 3.11 ou plus, Claude Code pour le pilote et les exécutants, Codex CLI pour le relecteur, et jq. Herdr est indispensable : c'est par lui que le pilote démarre les agents et leur parle, dans Herdr App ou dans sa version terminal. Le [guide de démarrage rapide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.fr.md) va du `git clone` au premier « Fais-moi le point ». Pour comprendre les choix, les [décisions d'architecture](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.fr.md) expliquent pourquoi Claude Code pilote et Codex relit, pourquoi l'état vit dans des fichiers, et ce qui reste réservé au propriétaire.
+Pour essayer, il vous faut Linux et git, Python 3.11 ou plus, Claude Code pour le pilote et les exécutants, Codex CLI pour le relecteur, et jq si vous utilisez les commandes de Herdr en version terminal. Herdr est indispensable : c'est par lui que le pilote démarre les agents et leur parle, dans Herdr App ou dans sa version terminal. Le [guide de démarrage rapide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.fr.md) va du `git clone` au premier « Fais-moi le point ». Pour comprendre les choix, les [décisions d'architecture](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.fr.md) expliquent pourquoi Claude Code pilote et Codex relit, pourquoi l'état vit dans des fichiers, et ce qui reste réservé au propriétaire.
 
 Les prochains épisodes entreront dans le détail : la mission des deux `echo` de bout en bout, l'embarquement d'un dépôt existant, puis la reproduction de la mise en page Herdr. Si vous faites travailler plusieurs agents sur vos projets, je suis curieux de voir où vous placez vos propres décisions réservées : écrivez-moi, on compare nos installations.
 
