@@ -15,13 +15,12 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi.png"
-imageAlt: "Crop of Herdr App during this article's mission: the team on the left, the pending PUBLISH decision above the terminal"
+imageAlt: "Illustration: a relaxed person at their desk, above three project missions running in parallel, each a pilot, executor, reviewer loop; a single decision rises up to them"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
 seriesOrder: 1
 ---
-<!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Episode 1 of the **"Agent Mission Workflow"** series — handing an idea to a pilot, letting agents work, and taking back control when a decision deserves my attention.*
 
 A coding agent doesn't need me to find a bug. It needs me to decide what to do about it.
