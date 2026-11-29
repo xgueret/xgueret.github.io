@@ -54,7 +54,7 @@ Tout ce qu'il faut pour reprendre vit dans des fichiers. Un agent redémarré, o
 
 ## Une mission, vue de mon côté
 
-Le 14 novembre, une mission ajoutait trois labs à **GitHub Action Labs**, mon environnement de formation local aux GitHub Actions. Le relecteur Codex a montré que le validateur du lab 4, censé prouver un vrai test d'intégration contre Redis, acceptait une étape qui se contentait d'imprimer les deux lignes attendues :
+Le 14 novembre, une mission ajoutait trois labs à **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, mon environnement de formation local aux GitHub Actions. Le relecteur Codex a montré que le validateur du lab 4, censé prouver un vrai test d'intégration contre Redis, acceptait une étape qui se contentait d'imprimer les deux lignes attendues :
 
 ```yaml
 - name: Run the integration test
