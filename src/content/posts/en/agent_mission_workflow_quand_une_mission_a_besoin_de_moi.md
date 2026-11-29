@@ -26,11 +26,11 @@ seriesOrder: 1
 
 ## The problem: driving agents by hand
 
-Having one coding agent work on a project is fine. Several agents, on several projects, is another story: you copy prompts from one terminal to the next, reread long logs to find out where each one stands, and have to remember which agent is working on what.
+Having one coding agent work on a project is fine. I have several working, on several projects, and that's another story: copying prompts from one terminal to the next, rereading long logs to find out where each one stands, remembering which agent is working on what.
 
 <!-- À CONFIRMER (Xavier) : détail vécu proposé, à garder ou réécrire : « I spent more time carrying messages between my terminals than thinking about my projects. And every time I stepped away, I had to reread everything to know where things stood. » -->
 
-Agent Mission Workflow is my answer to that problem. It is an open source repository of plain files: TOML registries for projects and missions, Markdown artifacts for each mission, a `bin/aw` script that validates and summarises them, and a layout for Herdr, the tool that runs the agents' terminals. The question behind it fits on one line: **when does a project really need me?**
+So I built Agent Mission Workflow: an open source repository of plain files, with a small script and a layout for Herdr, the tool that runs the agents' terminals. The question behind it fits on one line: **when does a project really need me?**
 
 ---
 
@@ -45,7 +45,9 @@ me ─── idea, brief ──────► pilot (Claude Code)
        (scope, merge, publication, extra review)
 ```
 
-A **pilot** agent frames each mission, splits it into verifiable steps, hands them out and routes the reviews. Each step is done by a separate **executor**, in the project folder, or in its own git worktree when several steps touch the same repository. An independent **reviewer**, from another model, checks the result adversarially: Codex reviews what Claude Code wrote. And I, the owner, keep only the reserved decisions, marked ■: a change of scope, a merge, a publication, a review cycle beyond the cap. For everything else, I ask for a status in one sentence.
+A mission is a framed request: a goal, success criteria and a verdict at the end. A **pilot** agent frames each mission, splits it into verifiable steps, hands them out and routes the reviews. Each step is done by a separate **executor**, in the project folder. An independent **reviewer**, from another model, checks the result adversarially: Codex reviews what Claude Code wrote.
+
+And I, the owner, keep only the reserved decisions, marked ■: a change of scope, a merge, a publication, one more review than planned. For everything else, I ask for a status in one sentence.
 
 Everything needed to resume lives in files. A restarted agent, or a different one, picks up where the previous one stopped.
 
@@ -62,7 +64,7 @@ On 14 November, a mission was adding three labs to **GitHub Action Labs**, my lo
     echo '1 passed'
 ```
 
-No pytest, no Redis. The pilot checked the finding in the code, then asked me a question: authorise a fix and one more review, with its recommendation, the alternative and the consequences of each choice. I said yes, adding a case it hadn't planned for: if Codex couldn't run Docker, the executor would produce the evidence and Codex would check it. That's what happened. The executor deliberately broke the test's assertion in a copy of the lab, showed that the validator now rejected the two-`echo` variant, and the next review closed the problem.
+No pytest, no Redis. The pilot checked the finding in the code, then asked me a question: authorise a fix and one more review. It came with its recommendation, the alternative and their consequences. I said yes. The executor fixed the validator, and Codex's next review confirmed the problem was closed.
 
 I neither found nor fixed the bug. I decided.
 
@@ -72,27 +74,23 @@ I neither found nor fixed the bug. I decided.
 
 ### Several projects at once
 
-As of 28 November 2026, the registry holds 9 projects and 44 missions, 36 of them recorded since the pilot went live on 14 November, and 34 are closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
+As of 28 November 2026, the registry holds 9 projects and 44 missions, 34 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
 
 ### A status in one sentence
 
-"Fais-moi le point" (give me a status update) is enough. The pilot's first test showed it: a fresh session, with no conversation context, found in two minutes the active missions, their latest versions, the next actions and five pending decisions, from the files alone. When a decision is waiting for me, it always comes in the same shape: a question, a recommendation, an alternative, the consequences and the path to the evidence. I can decide without reopening the case.
+"Fais-moi le point" (give me a status update) is enough. The pilot's first test showed it: a fresh session, with no conversation context, found in two minutes where each mission stood and what was waiting for me, from the files alone. And when a decision is waiting for me, it always comes with a recommendation and an alternative: I can decide without reopening the case.
 
 ### Reviews that find real problems
 
-The two `echo` lines are the example. This article went through it too: its own review pointed out that I had presented a recovery as done without me, when it had cost me a minute. A reviewer from another model, one that doesn't trust the executor's report, sees what you no longer see.
+The two `echo` lines are the example. Codex doesn't take the executor's report at its word, and that's why it finds things.
 
 ### Resuming after a reboot
 
-During the GitHub Action Labs mission, the computer rebooted in the middle of a test replay. Herdr restored the terminals and the agents' names, and the pilot relaunched the executor with a precise instruction: rerun the full replay and keep the interrupted one as evidence. On my side, the recovery cost an estimated minute.
+During the GitHub Action Labs mission, the computer rebooted in the middle of the tests. Herdr restored the terminals, and the pilot relaunched the executor to rerun the tests; the recovery took me about a minute.
 
 ### Working in parallel without collisions
 
-On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). The third is still in progress.
-
-### My attention, as a target
-
-The workflow has a design target: that my active time on a mission stays under 20 % of what it would be without it. The pilot logs each of my interventions with an estimate in minutes; on the GitHub Action Labs mission, six interventions, estimated at one minute each and two for the merge. These are estimates, and no ratio has been measured yet.
+On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to run in parallel only missions that don't touch the same files.
 
 ---
 
@@ -108,10 +106,9 @@ When I come back to the terminal, Herdr App shows the agents and their terminals
 
 ## What it doesn't do (yet)
 
-- **Attention is not measured.** The 20 % target remains a target: `bin/aw attention summary` prints `ratio n/a`.
+- **My attention isn't measured yet.** The target: my active time on a mission stays under 20 % of what it would be without the workflow. The pilot logs my interventions in estimated minutes, but no ratio is measured so far.
 - **Reviews depend on the reviewer's environment.** On the GitHub Action Labs mission, Codex had no Docker: end-to-end execution relied on the executor, and the review on its evidence.
-- **The panels have blind spots.** A closed mission no longer shows up, and they once stayed frozen for more than thirty minutes, unfrozen by switching layouts; the cause is not established.
-- **Validators read logs.** Deliberately forged logs stay out of their reach.
+- **The panels only show work in progress.** A closed mission no longer shows up.
 - **Merging is not validating.** The GitHub Action Labs mission closed on a partial verdict, with ten open items: I authorised the merge while stating that it "ne transforme pas les parcours non vérifiés en parcours validés" (does not turn unverified paths into validated ones).
 
 ---
@@ -124,10 +121,11 @@ Agent Mission Workflow is built with agents: as of 28 November 2026, 20 of the r
 
 ## Going further
 
-So, when does a project really need me? When it hits a limit I wrote, when a recommendation doesn't cover every case, when a scope, a merge or a publication has to be decided. The rest moves on, and I find it in files.
-
+So, when does a project really need me? When it hits a limit I wrote, when a recommendation doesn't cover every case, when a scope, a merge or a publication has to be decided.
 <!-- À CONFIRMER (Xavier) : ressenti proposé, à garder ou réécrire : « Today I start a mission, do something else, and when I come back, one sentence tells me whether I'm needed. » -->
 
-The code is open, under the MIT licence: [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). To try it, the [quick start guide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.md) goes from `git clone` to the first "Fais-moi le point". To understand the choices, the [architecture decision records](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.md) explain why Claude Code pilots and Codex reviews, why state lives in files, and what stays reserved to the owner.
+The code is open, under the MIT licence: [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Under the hood: TOML registries for projects and missions, Markdown files for each mission, and a `bin/aw` Python script, with no external dependency, that validates and summarises them.
 
-The next episodes will go into detail: the two-`echo` mission end to end, onboarding an existing repository, then reproducing the Herdr layout. If you have several agents working on your projects, I'm curious to see where you put your own gates: write to me, and let's compare setups.
+To try it, you need Linux and git, Python 3.11 or later, Claude Code for the pilot and executors, Codex CLI for the reviewer, and jq. Herdr is required: it is how the pilot starts the agents and talks to them, in Herdr App or in its terminal version. The [quick start guide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.md) goes from `git clone` to the first "Fais-moi le point". To understand the choices, the [architecture decision records](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.md) explain why Claude Code pilots and Codex reviews, why state lives in files, and what stays reserved to the owner.
+
+The next episodes will go into detail: the two-`echo` mission end to end, onboarding an existing repository, then reproducing the Herdr layout. If you have several agents working on your projects, I'm curious to see where you place your own reserved decisions: write to me, and let's compare setups.
