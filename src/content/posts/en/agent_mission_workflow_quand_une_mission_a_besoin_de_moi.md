@@ -54,7 +54,7 @@ Everything needed to resume lives in files. A restarted agent, or a different on
 
 ## One mission, from my side
 
-On 14 November, a mission was adding three labs to **GitHub Action Labs**, my local training environment for GitHub Actions. The Codex reviewer showed that the validator of lab 4, meant to prove a real integration test against Redis, accepted a step that merely printed the two expected lines:
+On 14 November, a mission was adding three labs to **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, my local training environment for GitHub Actions. The Codex reviewer showed that the validator of lab 4, meant to prove a real integration test against Redis, accepted a step that merely printed the two expected lines:
 
 ```yaml
 - name: Run the integration test
