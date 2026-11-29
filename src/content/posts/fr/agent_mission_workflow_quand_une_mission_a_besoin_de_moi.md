@@ -73,7 +73,7 @@ Je n'ai ni trouvé ni corrigé le bug. J'ai décidé.
 
 ### Plusieurs projets en même temps
 
-Au 28 novembre 2026, le registre compte 9 projets et 44 missions, dont 34 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
+Au 28 novembre 2026, le registre compte 9 projets et 46 missions, dont 35 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
 
 ### Travailler en parallèle sans collisions
 

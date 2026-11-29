@@ -73,7 +73,7 @@ I neither found nor fixed the bug. I decided.
 
 ### Several projects at once
 
-As of 28 November 2026, the registry holds 9 projects and 44 missions, 34 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
+As of 28 November 2026, the registry holds 9 projects and 46 missions, 35 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
 
 ### Working in parallel without collisions
 
