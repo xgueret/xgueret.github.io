@@ -24,13 +24,11 @@ seriesOrder: 1
 <!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Episode 1 of the **"Agent Mission Workflow"** series — handing an idea to a pilot, letting agents work, and taking back control when a decision deserves my attention.*
 
-## The problem: driving agents by hand
+## What it is
 
-Having one coding agent work on a project is fine. I have several working, on several projects, and that's another story: copying prompts from one terminal to the next, rereading long logs to find out where each one stands, remembering which agent is working on what.
+Agent Mission Workflow is an open source project I use to have coding agents work on my projects. A pilot agent prepares and hands out the work, other agents carry it out, an agent from another model reviews it, and I keep only the decisions. It all fits in plain files, a small script and a layout for Herdr, the tool that runs the agents' terminals.
 
-<!-- À CONFIRMER (Xavier) : détail vécu proposé, à garder ou réécrire : « I spent more time carrying messages between my terminals than thinking about my projects. And every time I stepped away, I had to reread everything to know where things stood. » -->
-
-So I built Agent Mission Workflow: an open source repository of plain files, with a small script and a layout for Herdr, the tool that runs the agents' terminals. The question behind it fits on one line: **when does a project really need me?**
+It answers a concrete problem: driving several agents by hand means copying prompts from one terminal to the next, rereading long logs to find out where each one stands, and remembering who is working on what. The question behind it: **when does a project really need me?**
 
 ---
 

@@ -24,13 +24,11 @@ seriesOrder: 1
 <!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Épisode 1 de la série **« Agent Mission Workflow »** — confier une idée à un pilote, laisser les agents travailler, et reprendre la main quand une décision mérite mon attention.*
 
-## Le problème : piloter des agents à la main
+## Ce que c'est
 
-Faire travailler un agent de code sur un projet, ça va. Moi, j'en fais travailler plusieurs, sur plusieurs projets, et là c'est une autre histoire : copier des prompts d'un terminal à l'autre, relire de longs journaux pour savoir où en est chacun, me souvenir de quel agent travaille sur quoi.
+Agent Mission Workflow est un projet open source qui me sert à faire travailler des agents de code sur mes projets. Un agent pilote prépare et distribue le travail, d'autres agents l'exécutent, un agent d'un autre modèle le relit, et je ne garde que les décisions. L'ensemble tient dans des fichiers simples, un petit script et une mise en page pour Herdr, l'outil qui fait tourner les terminaux des agents.
 
-<!-- À CONFIRMER (Xavier) : détail vécu proposé, à garder ou réécrire : « Je passais plus de temps à faire le facteur entre mes terminaux qu'à réfléchir à mes projets. Et chaque fois que je m'absentais, il fallait tout relire pour savoir où on en était. » -->
-
-Alors j'ai construit Agent Mission Workflow : un dépôt open source de fichiers simples, avec un petit script et une mise en page pour Herdr, l'outil qui fait tourner les terminaux des agents. La question qui le guide tient en une ligne : **à quel moment un projet a-t-il vraiment besoin de moi ?**
+Il répond à un problème concret : piloter plusieurs agents à la main, c'est copier des prompts d'un terminal à l'autre, relire de longs journaux pour savoir où en est chacun, et se souvenir de qui travaille sur quoi. La question qui le guide : **à quel moment un projet a-t-il vraiment besoin de moi ?**
 
 ---
 
