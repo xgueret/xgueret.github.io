@@ -24,6 +24,8 @@ seriesOrder: 1
 <!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Episode 1 of the **"Agent Mission Workflow"** series — handing an idea to a pilot, letting agents work, and taking back control when a decision deserves my attention.*
 
+A coding agent doesn't need me to find a bug. It needs me to decide what to do about it.
+
 ## What it is
 
 Agent Mission Workflow is an open source project I use to have coding agents work on my projects. A pilot agent prepares and hands out the work, other agents carry it out, an agent from another model reviews it, and I keep only the decisions. It all fits in plain files, a small script and a layout for Herdr, the tool that runs the agents' terminals.
@@ -74,6 +76,10 @@ I neither found nor fixed the bug. I decided.
 
 As of 28 November 2026, the registry holds 9 projects and 44 missions, 34 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
 
+### Working in parallel without collisions
+
+On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to run in parallel only missions that don't touch the same files.
+
 ### A status in one sentence
 
 "Fais-moi le point" (give me a status update) is enough. The pilot's first test showed it: a fresh session, with no conversation context, found in two minutes where each mission stood and what was waiting for me, from the files alone. And when a decision is waiting for me, it always comes with a recommendation and an alternative: I can decide without reopening the case.
@@ -85,10 +91,6 @@ The two `echo` lines are the example. Codex doesn't take the executor's report a
 ### Resuming after a reboot
 
 During the GitHub Action Labs mission, the computer rebooted in the middle of the tests. Herdr restored the terminals, and the pilot relaunched the executor to rerun the tests; the recovery took me about a minute.
-
-### Working in parallel without collisions
-
-On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to run in parallel only missions that don't touch the same files.
 
 ---
 
@@ -120,10 +122,11 @@ Agent Mission Workflow is built with agents: as of 28 November 2026, 20 of the r
 ## Going further
 
 So, when does a project really need me? When it hits a limit I wrote, when a recommendation doesn't cover every case, when a scope, a merge or a publication has to be decided.
-<!-- À CONFIRMER (Xavier) : ressenti proposé, à garder ou réécrire : « Today I start a mission, do something else, and when I come back, one sentence tells me whether I'm needed. » -->
 
 The code is open, under the MIT licence: [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Under the hood: TOML registries for projects and missions, Markdown files for each mission, and a `bin/aw` Python script, with no external dependency, that validates and summarises them.
 
 To try it, you need Linux and git, Python 3.11 or later, Claude Code for the pilot and executors, Codex CLI for the reviewer, and jq. Herdr is required: it is how the pilot starts the agents and talks to them, in Herdr App or in its terminal version. The [quick start guide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.md) goes from `git clone` to the first "Fais-moi le point". To understand the choices, the [architecture decision records](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.md) explain why Claude Code pilots and Codex reviews, why state lives in files, and what stays reserved to the owner.
 
 The next episodes will go into detail: the two-`echo` mission end to end, onboarding an existing repository, then reproducing the Herdr layout. If you have several agents working on your projects, I'm curious to see where you place your own reserved decisions: write to me, and let's compare setups.
+
+In the end, the point is being able to manage several projects at the same time.

@@ -24,6 +24,8 @@ seriesOrder: 1
 <!-- À CONFIRMER (Xavier) : en-tête provisoire recadré depuis la capture Herdr ; à remplacer par l'image générée depuis le prompt si tu le souhaites -->
 *Épisode 1 de la série **« Agent Mission Workflow »** — confier une idée à un pilote, laisser les agents travailler, et reprendre la main quand une décision mérite mon attention.*
 
+Un agent de code n'a pas besoin de moi pour trouver un bug. Il a besoin de moi pour décider quoi en faire.
+
 ## Ce que c'est
 
 Agent Mission Workflow est un projet open source qui me sert à faire travailler des agents de code sur mes projets. Un agent pilote prépare et distribue le travail, d'autres agents l'exécutent, un agent d'un autre modèle le relit, et je ne garde que les décisions. L'ensemble tient dans des fichiers simples, un petit script et une mise en page pour Herdr, l'outil qui fait tourner les terminaux des agents.
@@ -74,6 +76,10 @@ Je n'ai ni trouvé ni corrigé le bug. J'ai décidé.
 
 Au 28 novembre 2026, le registre compte 9 projets et 44 missions, dont 34 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
 
+### Travailler en parallèle sans collisions
+
+Le 28 novembre, trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de ne lancer en parallèle que des missions qui ne touchent pas aux mêmes fichiers.
+
 ### Un point en une phrase
 
 « Fais-moi le point » suffit. Le premier test du pilote l'a montré : une session neuve, sans aucun contexte de conversation, a retrouvé en deux minutes où en était chaque mission et ce qui m'attendait, à partir des seuls fichiers. Et quand une décision m'attend, elle arrive toujours avec une recommandation et une alternative : je peux trancher sans rouvrir le dossier.
@@ -85,10 +91,6 @@ Les deux `echo` en sont l'exemple. Codex ne croit pas le rapport de l'exécutant
 ### Reprendre après un redémarrage
 
 Pendant la mission de GitHub Action Labs, l'ordinateur a redémarré en plein milieu des tests. Herdr a restauré les terminaux, et le pilote a relancé l'exécutant pour refaire les tests ; la reprise m'a pris à peu près une minute.
-
-### Travailler en parallèle sans collisions
-
-Le 28 novembre, trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de ne lancer en parallèle que des missions qui ne touchent pas aux mêmes fichiers.
 
 ---
 
@@ -120,10 +122,11 @@ Agent Mission Workflow est construit avec des agents : au 28 novembre 2026, 20 d
 ## Pour aller plus loin
 
 Alors, à quel moment un projet a-t-il vraiment besoin de moi ? Quand il touche une limite que j'ai écrite, quand une recommandation ne couvre pas tous les cas, quand il faut décider d'un périmètre, d'une fusion ou d'une publication.
-<!-- À CONFIRMER (Xavier) : ressenti proposé, à garder ou réécrire : « Aujourd'hui, je lance une mission, je fais autre chose, et quand je reviens, je sais en une phrase si on m'attend. » -->
 
 Le code est ouvert, sous licence MIT : [TiPunchLabs/agent-workflow](https://github.com/TiPunchLabs/agent-workflow). Sous le capot, des registres en TOML pour les projets et les missions, des fichiers Markdown pour chaque mission, et un script `bin/aw` en Python, sans dépendance externe, qui les valide et les résume.
 
 Pour essayer, il vous faut Linux et git, Python 3.11 ou plus, Claude Code pour le pilote et les exécutants, Codex CLI pour le relecteur, et jq. Herdr est indispensable : c'est par lui que le pilote démarre les agents et leur parle, dans Herdr App ou dans sa version terminal. Le [guide de démarrage rapide](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/quickstart.fr.md) va du `git clone` au premier « Fais-moi le point ». Pour comprendre les choix, les [décisions d'architecture](https://github.com/TiPunchLabs/agent-workflow/blob/main/docs/adr/README.fr.md) expliquent pourquoi Claude Code pilote et Codex relit, pourquoi l'état vit dans des fichiers, et ce qui reste réservé au propriétaire.
 
 Les prochains épisodes entreront dans le détail : la mission des deux `echo` de bout en bout, l'embarquement d'un dépôt existant, puis la reproduction de la mise en page Herdr. Si vous faites travailler plusieurs agents sur vos projets, je suis curieux de voir où vous placez vos propres décisions réservées : écrivez-moi, on compare nos installations.
+
+Au fond, l'intérêt, c'est de pouvoir gérer plusieurs projets en même temps.
