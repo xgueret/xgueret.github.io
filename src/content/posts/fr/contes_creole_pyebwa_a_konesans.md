@@ -32,7 +32,7 @@ En Guadeloupe, un conte commence par un appel et une réponse. Le conteur lance 
 
 Je voulais un endroit où un enfant puisse retrouver ce rituel sur un écran : entendre l'appel, choisir une histoire, la lire en créole, en français ou dans les deux. Pas une page de texte avec trois illustrations, mais un monde dans lequel on entre.
 
-Le résultat, c'est [Pyébwa a Konesans](https://contes-creoles.netlify.app/) — *l'arbre des connaissances*. Le code est ouvert, sous licence MIT : [TiPunchLabs/contes-creole](https://github.com/TiPunchLabs/contes-creole).
+Le résultat, c'est [Pyébwa a Konesans](https://contes-creoles.tipunchlabs.fr/) — *l'arbre des connaissances*. Le code est ouvert, sous licence MIT : [TiPunchLabs/contes-creole](https://github.com/TiPunchLabs/contes-creole).
 
 ---
 
@@ -177,7 +177,7 @@ Jusqu'à fin novembre, les textes kréyòl non relus par un créolophone portaie
 
 ## Les contes des classes
 
-La rubrique **En classe** porte une page à part : [Les contes des classes](https://contes-creoles.netlify.app/en-classe/), annoncée aussi par un bandeau en bas de l'accueil. C'est une invitation aux enseignants du primaire :
+La rubrique **En classe** porte une page à part : [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/), annoncée aussi par un bandeau en bas de l'accueil. C'est une invitation aux enseignants du primaire :
 
 > Vos élèves imaginent une histoire, en français, en créole guadeloupéen ou dans les deux langues. Contes Créoles peut lui donner vie dans le Pyébwa a Konesans, avec sa propre couverture, ses personnages et son univers.
 
@@ -203,4 +203,4 @@ Ce que les agents ne font pas : décider. Le merge, la mise en production, l'acc
 
 Deux autres livres attendent déjà dans le dépôt, avec leur manifeste mais sans monde. Ils ne sont pas affichés tant qu'ils ne sont pas prêts. Le lexique, lui, commence petit : trois mots et trois proverbes, dans des fichiers YAML que j'édite à la main. Le vrai prochain jalon, c'est un conte écrit par une classe.
 
-Le site est en ligne sur [contes-creoles.netlify.app](https://contes-creoles.netlify.app/) et le code sur [GitHub](https://github.com/TiPunchLabs/contes-creole). Si vous êtes enseignant en Guadeloupe, ou créolophone et prêt à relire du kréyòl, vous savez où frapper.
+Le site est en ligne sur [contes-creoles.tipunchlabs.fr](https://contes-creoles.tipunchlabs.fr/) et le code sur [GitHub](https://github.com/TiPunchLabs/contes-creole). Si vous êtes enseignant en Guadeloupe, ou créolophone et prêt à relire du kréyòl, vous savez où frapper.

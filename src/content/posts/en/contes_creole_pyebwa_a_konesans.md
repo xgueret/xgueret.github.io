@@ -32,7 +32,7 @@ In Guadeloupe, a tale starts with a call and a response. The storyteller calls "
 
 I wanted a place where a child could find that ritual on a screen: hear the call, pick a story, read it in Creole, in French, or in both. Not a page of text with three pictures, but a world you step into.
 
-The result is [Pyébwa a Konesans](https://contes-creoles.netlify.app/) — *the tree of knowledge*. The code is open, under the MIT license: [TiPunchLabs/contes-creole](https://github.com/TiPunchLabs/contes-creole).
+The result is [Pyébwa a Konesans](https://contes-creoles.tipunchlabs.fr/) — *the tree of knowledge*. The code is open, under the MIT license: [TiPunchLabs/contes-creole](https://github.com/TiPunchLabs/contes-creole).
 
 ---
 
@@ -179,7 +179,7 @@ Until late November, Kréyòl texts not yet reviewed by a Creole speaker carried
 
 ## Tales from the classroom
 
-The **In class** section has a page of its own: [Les contes des classes](https://contes-creoles.netlify.app/en-classe/) (tales from the classroom), also announced by a band at the bottom of the home page. It is an invitation to primary school teachers: their pupils imagine a story, in French, in Guadeloupean Creole or in both, and the project gives it a life in the Pyébwa a Konesans, with its own cover, characters and world.
+The **In class** section has a page of its own: [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/) (tales from the classroom), also announced by a band at the bottom of the home page. It is an invitation to primary school teachers: their pupils imagine a story, in French, in Guadeloupean Creole or in both, and the project gives it a life in the Pyébwa a Konesans, with its own cover, characters and world.
 
 The page spells out who does what: in class, pupils imagine and write their tale; Contes Créoles studies it with the teacher, then gives it its cover, illustrations and world, and adds it to the site. The architecture is ready for it: a class tale is a book folder like any other. The page collects nothing itself; it points to a contact form.
 
@@ -203,4 +203,4 @@ What the agents don't do: decide. Merging, going live, artistic sign-off and any
 
 Two more books are already waiting in the repository, with their manifest but no world. They stay hidden until they are ready. The lexicon starts small: three words and three proverbs, in YAML files I edit by hand. The real next milestone is a tale written by a class.
 
-The site is live at [contes-creoles.netlify.app](https://contes-creoles.netlify.app/) and the code is on [GitHub](https://github.com/TiPunchLabs/contes-creole). If you teach in Guadeloupe, or speak Creole and are willing to proofread some Kréyòl, you know where to knock.
+The site is live at [contes-creoles.tipunchlabs.fr](https://contes-creoles.tipunchlabs.fr/) and the code is on [GitHub](https://github.com/TiPunchLabs/contes-creole). If you teach in Guadeloupe, or speak Creole and are willing to proofread some Kréyòl, you know where to knock.
