@@ -48,7 +48,7 @@ Below it, a frame shows the flamboyant tree on its hill. On a computer, that is 
 
 Further down, the home page leads to the library, whose cards open each tale, and to the lexicon, then a band invites classrooms in. The menu and the footer give access to the sections, each with its own page:
 
-- the **Library** (`/contes/`): the tales as a list, with a search box, for anyone who would rather read without going through the 3D; each tale opens directly, or shows itself in the tree;
+- the **Library** (`/contes/`): the tales as a list, with a search box, to pick a tale without having to walk around the tree; **Lire le conte** (read the tale) opens the book in the tree, **Dans l'arbre** (in the tree) shows its card;
 - **Lexicon and proverbs** (`/lexique/`): the Kréyòl words met in the tales, and proverbs with their word-for-word translation and their moral;
 - **In class** (`/en-classe/`): the invitation to teachers, more on that below;
 - **About** (`/a-propos/`): the project, and how to report a correction or offer a contribution.

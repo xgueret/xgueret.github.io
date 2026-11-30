@@ -48,7 +48,7 @@ En dessous, un cadre montre le flamboyant sur son morne. Sur ordinateur, c'est d
 
 Plus bas, l'accueil mène à la bibliothèque, dont les cartes ouvrent chaque conte, et au lexique, puis un bandeau invite les classes. Le menu et le pied de page donnent accès aux rubriques, chacune avec sa propre page :
 
-- la **Bibliothèque** (`/contes/`) : les contes en liste, avec une recherche, pour qui préfère lire sans passer par la 3D ; chaque conte s'ouvre directement, ou se montre dans l'arbre ;
+- la **Bibliothèque** (`/contes/`) : les contes en liste, avec une recherche, pour choisir un conte sans avoir à tourner autour de l'arbre ; **Lire le conte** ouvre le livre dans l'arbre, **Dans l'arbre** montre sa carte ;
 - le **Lexique et proverbes** (`/lexique/`) : les mots kréyòl croisés dans les contes, et des proverbes avec leur traduction mot à mot et leur morale ;
 - **En classe** (`/en-classe/`) : l'invitation aux enseignants, j'y reviens plus bas ;
 - **À propos** (`/a-propos/`) : le projet, et comment signaler une correction ou proposer une contribution.
