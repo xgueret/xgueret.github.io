@@ -1,6 +1,6 @@
 ---
 title: "Pyébwa a Konesans"
-description: "Interactive 3D Guadeloupean Creole tales: go round a tree of tales, pick a book and dive into its world, page by page, in Kréyòl, French or both."
+description: "Interactive Guadeloupean Creole tales: a library and a lexicon in Kréyòl and French, and a 3D tree you go round to pick a book and dive into its world, page by page, in Kréyòl, French or both."
 category: "websites"
 tags: ["Three.js", "TypeScript", "Vite", "Kréyòl", "Netlify"]
 github: "https://github.com/TiPunchLabs/contes-creole"
