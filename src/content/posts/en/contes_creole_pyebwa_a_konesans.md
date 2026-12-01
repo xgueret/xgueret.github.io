@@ -24,7 +24,7 @@ seriesOrder: 1
 ---
 *Episode 1 of the **"Culture and AI"** series — what AI can do for a culture and a language, and above all what it must not do in their place.*
 
-*Updated on 30 November 2026: the site now has a home page, a library, a lexicon and a page for classrooms; the 3D tree has its own page, and a third tale is live.*
+*Updated on 30 November 2026: the 3D tree has its own page, a third tale is live, and the site now has a lexicon and a page for classrooms.*
 
 ## Yé krik! — Yé krak!
 
@@ -38,38 +38,17 @@ The result is [Pyébwa a Konesans](https://contes-creoles.tipunchlabs.fr/) — *
 
 ## A home page, then the tree
 
-The site opens on a home page. In large type, the project's motto:
+The site now opens on a home page, with the project's motto in large type:
 
 > **Chak fèy sé on kont.** — *Every leaf is a tale.*
 
-Below it, a frame shows the flamboyant tree on its hill. On a computer, that is already the 3D scene, turning slowly; on a phone, it is a still picture of the same scene, so the 3D isn't loaded before you ask for it. Click the frame or **Explorer l'arbre en 3D** (explore the tree in 3D), and the scene grows until it fills the screen: you are in the tree, at `/arbre/`.
+The tree has a page of its own, at `/arbre/`.
 
-![The Pyébwa a Konesans home page: the menu (Bibliothèque, Lexique, En classe) and the Kréyòl / Français switch, the motto "Chak fèy sé on kont." in large type with its translation, then the flamboyant tree in a frame and the "Explorer l'arbre en 3D" button](/images/posts/contes_creole_pyebwa_a_konesans-accueil.png)
-
-Further down, the home page leads to the library, whose cards open each tale, and to the lexicon, then a band invites classrooms in. The menu and the footer give access to the sections, each with its own page:
-
-- the **Library** (`/contes/`): the tales as a list, with a search box, to pick a tale without having to walk around the tree; **Lire le conte** (read the tale) opens the book in the tree, **Dans l'arbre** (in the tree) shows its card;
-- **Lexicon and proverbs** (`/lexique/`): the Kréyòl words met in the tales, and proverbs with their word-for-word translation and their moral;
-- **In class** (`/en-classe/`): the invitation to teachers, more on that below;
-- **About** (`/a-propos/`): the project, and how to report a correction or offer a contribution.
-
-A **Kréyòl / Français** switch at the top of every page changes the language of the whole interface. French is the default, and the browser remembers the choice.
-
-### The new design
-
-The site's pages have their own look, separate from the 3D scene: cream paper, navy ink for text and outlines, a crimson accent, peach and light-blue panels. Headings use a heavy, condensed display face (**Bricolage Grotesque**), body text **Figtree**. Cards have a crisp outline and a hard offset shadow, like paper cut-outs laid on the page.
-
-Motion stays quiet: blocks rise slightly into view as you scroll to them. Picking a tale from the home page or the library grows the tree scene out of the card you clicked, then opens the book, without changing page. Under `prefers-reduced-motion`, no rising blocks and no growing scene: links simply lead to their page.
-
-This redesign started from my mockups and a written specification; what is described here is what is live, not the mockups.
-
-### The tree
-
-Once in the tree, nothing has changed in principle. You go round the tree by scrolling. On a smartphone, you turn the scene by swiping right to left or left to right, and the same gesture turns a tale's pages. Book cards hang from its branches; one click and the camera dives into the tale's world. `Esc` or the back button takes you back to the tree.
+In the tree, nothing has changed in principle. You go round the tree by scrolling. On a smartphone, you turn the scene by swiping right to left or left to right, and the same gesture turns a tale's pages. Book cards hang from its branches; one click and the camera dives into the tale's world. `Esc` or the back button takes you back to the tree.
 
 At the foot of the trunk sits the **Konteur**, the storyteller, his lantern beside him. Hover over him: the lantern lights up and he calls "Yé krik!…". Click: he opens a random tale for you.
 
-The scene got leaner: the bar of tales along the bottom of the screen is gone, and the tree now carries only the published tales. The list still exists for screen readers and the keyboard: `Tab` moves from one tale to the next, the tree turns to the focused one, `Enter` opens it.
+The tree carries only the published tales. For screen readers and the keyboard, the list of tales stays reachable: `Tab` moves from one tale to the next, the tree turns to the focused one, `Enter` opens it.
 
 Three books are published today:
 
@@ -83,7 +62,7 @@ Three books are published today:
 
 ## Three ways to read
 
-Every tale reads in **Kréyòl**, **Français** or **Bileng**. In bilingual mode, the Kréyòl text shows with the French translation underneath. The language choice carries over from one book to the next as long as the tree page stays open. This reading switch is separate from the interface one: you can browse in French and read a tale in Kréyòl.
+Every tale reads in **Kréyòl**, **Français** or **Bileng**. In bilingual mode, the Kréyòl text shows with the French translation underneath. The language choice carries over from one book to the next as long as the tree page stays open. This choice is separate from the language of the site's interface, Kréyòl or French: you can browse in French and read a tale in Kréyòl.
 
 The first paragraph of Ti Kannot, in both languages:
 
@@ -179,7 +158,7 @@ Until late November, Kréyòl texts not yet reviewed by a Creole speaker carried
 
 ## Tales from the classroom
 
-The **In class** section has a page of its own: [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/) (tales from the classroom), also announced by a band at the bottom of the home page. It is an invitation to primary school teachers: their pupils imagine a story, in French, in Guadeloupean Creole or in both, and the project gives it a life in the Pyébwa a Konesans, with its own cover, characters and world.
+The site has a page for teachers: [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/) (tales from the classroom). It is an invitation to primary school teachers: their pupils imagine a story, in French, in Guadeloupean Creole or in both, and the project gives it a life in the Pyébwa a Konesans, with its own cover, characters and world.
 
 The page spells out who does what: in class, pupils imagine and write their tale; Contes Créoles studies it with the teacher, then gives it its cover, illustrations and world, and adds it to the site. The architecture is ready for it: a class tale is a book folder like any other. The page collects nothing itself; it points to a contact form.
 
@@ -193,14 +172,14 @@ The starting point was a mockup made with **Claude Design**: a 2.1 MB self-conta
 
 Recent changes go through **missions**, run from **agent-workflow**, my control room for driving several AI agents across several projects at once (it now has [its own article](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/)): a pilot Claude Code session frames the request, another one runs it on a dedicated branch, **Codex** reviews it, and the mission ends with a report carrying a verdict and evidence: screenshots, frame-rate measurements, test results. For Mila's underwater atmosphere, for instance, the executor studied an open source project ([Abyssal Garden](https://github.com/Noniv/abyssal-garden), MIT license) cloned read-only, wrote down what it took from it, and measured performance before and after.
 
-The new home page went down the same road. I wrote a specification and drew mockups; the executor built them, page by page, with screenshots at each step. Then I stepped back in several times after seeing the result: remove the bar of tales from the tree, open a tale in a single click, grow the scene out of the chosen card, add the proverbs. Each of those became a written revision, added to the mission's folder.
+The new home page went down the same road. I wrote a specification and drew mockups; the executor built them, page by page, with screenshots at each step. Then I stepped back in several times after seeing the result, and each of those became a written revision, added to the mission's folder.
 
-What the agents don't do: decide. Merging, going live, artistic sign-off and anything touching the language are mine. As of 30 November 2026 (commit `2c38960`), the main branch holds 401 commits; 345 carry a Claude model's signature, and none of the 34 pull requests was merged without me. For a project this size (three tale worlds, an animated tree, three reading modes, a five-section site) in two months, I could never have done it alone in my spare time.
+What the agents don't do: decide. Merging, going live, artistic sign-off and anything touching the language are mine. As of 30 November 2026 (commit `2c38960`), the main branch holds 401 commits; 345 carry a Claude model's signature, and none of the 34 pull requests was merged without me. For a project this size (three tale worlds, an animated tree, three reading modes, a lexicon) in two months, I could never have done it alone in my spare time.
 
 ---
 
 ## What's next
 
-Two more books are already waiting in the repository, with their manifest but no world. They stay hidden until they are ready. The lexicon starts small: three words and three proverbs, in YAML files I edit by hand. The real next milestone is a tale written by a class.
+Two more books are already waiting in the repository, with their manifest but no world. They stay hidden until they are ready. The [lexicon](https://contes-creoles.tipunchlabs.fr/lexique/) starts small: three Kréyòl words met in the tales and three proverbs, translated word for word with their moral, in YAML files I edit by hand. The real next milestone is a tale written by a class.
 
 The site is live at [contes-creoles.tipunchlabs.fr](https://contes-creoles.tipunchlabs.fr/) and the code is on [GitHub](https://github.com/TiPunchLabs/contes-creole). If you teach in Guadeloupe, or speak Creole and are willing to proofread some Kréyòl, you know where to knock.

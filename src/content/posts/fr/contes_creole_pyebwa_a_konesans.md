@@ -24,7 +24,7 @@ seriesOrder: 1
 ---
 *Épisode 1 de la série **« Culture et IA »** — ce que l'IA peut faire pour une culture et une langue, et surtout ce qu'elle ne doit pas faire à leur place.*
 
-*Mis à jour le 30 novembre 2026 : le site a maintenant une page d'accueil, une bibliothèque, un lexique et une page pour les classes ; l'arbre en 3D a sa propre page, et un troisième conte est en ligne.*
+*Mis à jour le 30 novembre 2026 : l'arbre en 3D a sa propre page, un troisième conte est en ligne, et le site a maintenant un lexique et une page pour les classes.*
 
 ## Yé krik ! — Yé krak !
 
@@ -38,38 +38,17 @@ Le résultat, c'est [Pyébwa a Konesans](https://contes-creoles.tipunchlabs.fr/)
 
 ## Une page d'entrée, puis l'arbre
 
-Le site s'ouvre sur une page d'accueil. En gros caractères, la devise du projet :
+Le site s'ouvre maintenant sur une page d'accueil, avec en gros caractères la devise du projet :
 
 > **Chak fèy sé on kont.** — *Chaque feuille est un conte.*
 
-En dessous, un cadre montre le flamboyant sur son morne. Sur ordinateur, c'est déjà la scène 3D qui tourne doucement ; sur téléphone, c'est une image fixe de la même scène, pour ne pas charger la 3D avant qu'on la demande. Un clic sur le cadre ou sur **Explorer l'arbre en 3D**, et la scène grandit jusqu'à remplir l'écran : on est dans l'arbre, à l'adresse `/arbre/`.
+L'arbre, lui, a sa propre page, à l'adresse `/arbre/`.
 
-![La page d'accueil de Pyébwa a Konesans : le menu Bibliothèque, Lexique, En classe et le sélecteur Kréyòl / Français, la devise « Chak fèy sé on kont. » en grands caractères avec sa traduction, puis le flamboyant dans un cadre et le bouton « Explorer l'arbre en 3D »](/images/posts/contes_creole_pyebwa_a_konesans-accueil.png)
-
-Plus bas, l'accueil mène à la bibliothèque, dont les cartes ouvrent chaque conte, et au lexique, puis un bandeau invite les classes. Le menu et le pied de page donnent accès aux rubriques, chacune avec sa propre page :
-
-- la **Bibliothèque** (`/contes/`) : les contes en liste, avec une recherche, pour choisir un conte sans avoir à tourner autour de l'arbre ; **Lire le conte** ouvre le livre dans l'arbre, **Dans l'arbre** montre sa carte ;
-- le **Lexique et proverbes** (`/lexique/`) : les mots kréyòl croisés dans les contes, et des proverbes avec leur traduction mot à mot et leur morale ;
-- **En classe** (`/en-classe/`) : l'invitation aux enseignants, j'y reviens plus bas ;
-- **À propos** (`/a-propos/`) : le projet, et comment signaler une correction ou proposer une contribution.
-
-Un sélecteur **Kréyòl / Français**, en haut de chaque page, change la langue de toute l'interface. Le français est la langue par défaut, et le choix est mémorisé par le navigateur.
-
-### Le nouveau design
-
-Les pages du site ont leur propre charte, distincte de la scène 3D : papier crème, encre bleu nuit pour le texte et les contours, un rouge cramoisi pour l'accent, des panneaux pêche et bleu clair. Les titres sont dans une police d'affichage épaisse et condensée (**Bricolage Grotesque**), le texte courant en **Figtree**. Les cartes ont un contour net et une ombre dure décalée, comme des cartes découpées et posées sur la page.
-
-Le mouvement reste discret : les blocs montent légèrement à l'écran quand on y arrive en faisant défiler. Choisir un conte depuis l'accueil ou la bibliothèque fait grandir la scène de l'arbre depuis la carte cliquée, puis ouvre le livre, sans changer de page. Sous `prefers-reduced-motion`, ni montée des blocs ni scène qui grandit : les liens mènent simplement à leur page.
-
-Cette refonte part de mes maquettes et d'une spécification écrite ; ce qui est décrit ici est ce qui est en ligne, pas les maquettes.
-
-### L'arbre
-
-Une fois dans l'arbre, rien n'a changé dans le principe. On tourne autour du flamboyant en faisant défiler la page. Sur smartphone, on fait tourner la scène en glissant le doigt de droite à gauche ou de gauche à droite, et le même geste tourne les pages d'un conte. Des cartes-livres pendent aux branches ; un clic, et la caméra plonge dans le monde du conte. `Échap` ou le bouton retour, et on revient à l'arbre.
+Dans l'arbre, rien n'a changé dans le principe. On tourne autour du flamboyant en faisant défiler la page. Sur smartphone, on fait tourner la scène en glissant le doigt de droite à gauche ou de gauche à droite, et le même geste tourne les pages d'un conte. Des cartes-livres pendent aux branches ; un clic, et la caméra plonge dans le monde du conte. `Échap` ou le bouton retour, et on revient à l'arbre.
 
 Au pied du tronc est assis le **Konteur**, sa lanterne posée à côté de lui. Survolez-le : la lanterne s'allume et il lance « Yé krik !… ». Cliquez : il vous ouvre un conte au hasard.
 
-La scène s'est épurée : la barre de contes affichée en bas de l'écran a disparu, et l'arbre ne porte plus que les contes publiés. La liste existe toujours pour les lecteurs d'écran et le clavier : `Tab` passe d'un conte à l'autre, l'arbre tourne vers celui qui a le focus, `Entrée` l'ouvre.
+L'arbre ne porte que les contes publiés. Pour les lecteurs d'écran et le clavier, la liste des contes reste accessible : `Tab` passe d'un conte à l'autre, l'arbre tourne vers celui qui a le focus, `Entrée` l'ouvre.
 
 Aujourd'hui, trois livres sont publiés :
 
@@ -83,7 +62,7 @@ Aujourd'hui, trois livres sont publiés :
 
 ## Trois façons de lire
 
-Chaque conte se lit en **Kréyòl**, en **Français** ou en **Bileng**. En mode bilingue, le texte kréyòl s'affiche avec la traduction française en dessous. Le choix de langue est conservé d'un livre à l'autre tant que la page de l'arbre reste ouverte. Ce sélecteur de lecture est distinct de celui de l'interface : on peut naviguer en français et lire un conte en kréyòl.
+Chaque conte se lit en **Kréyòl**, en **Français** ou en **Bileng**. En mode bilingue, le texte kréyòl s'affiche avec la traduction française en dessous. Le choix de langue est conservé d'un livre à l'autre tant que la page de l'arbre reste ouverte. Ce choix est distinct de la langue de l'interface du site, kréyòl ou français : on peut naviguer en français et lire un conte en kréyòl.
 
 Le premier paragraphe de Ti Kannot, dans les deux langues :
 
@@ -177,7 +156,7 @@ Jusqu'à fin novembre, les textes kréyòl non relus par un créolophone portaie
 
 ## Les contes des classes
 
-La rubrique **En classe** porte une page à part : [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/), annoncée aussi par un bandeau en bas de l'accueil. C'est une invitation aux enseignants du primaire :
+Le site a une page pour les enseignants : [Les contes des classes](https://contes-creoles.tipunchlabs.fr/en-classe/). C'est une invitation aux enseignants du primaire :
 
 > Vos élèves imaginent une histoire, en français, en créole guadeloupéen ou dans les deux langues. Contes Créoles peut lui donner vie dans le Pyébwa a Konesans, avec sa propre couverture, ses personnages et son univers.
 
@@ -193,14 +172,14 @@ Le point de départ est une maquette faite avec **Claude Design** : un export au
 
 Les évolutions récentes passent par des **missions**, orchestrées par **agent-workflow**, mon poste de pilotage pour faire travailler plusieurs agents IA sur plusieurs projets à la fois (il a maintenant [son propre article](/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/)) : une session Claude Code pilote cadre la demande, une autre l'exécute sur une branche dédiée, **Codex** la relit, et la mission se termine sur un rapport avec un verdict et des preuves : captures, mesures de fréquence d'images, résultats de tests. Pour l'ambiance sous-marine de Mila, par exemple, l'exécutant a étudié un projet open source ([Abyssal Garden](https://github.com/Noniv/abyssal-garden), licence MIT) cloné en lecture seule, documenté ce qu'il en retenait, et mesuré l'impact sur les performances avant et après.
 
-La nouvelle page d'accueil est passée par le même chemin. J'ai écrit une spécification et dessiné des maquettes ; l'exécutant les a portées, page par page, avec des captures à chaque étape. Puis j'ai repris la main plusieurs fois après avoir vu le résultat : retirer la barre de contes de l'arbre, ouvrir un conte en un seul clic, faire grandir la scène depuis la carte choisie, ajouter les proverbes. Chaque reprise est devenue une révision écrite, ajoutée au dossier de la mission.
+La nouvelle page d'accueil est passée par le même chemin. J'ai écrit une spécification et dessiné des maquettes ; l'exécutant les a portées, page par page, avec des captures à chaque étape. Puis j'ai repris la main plusieurs fois après avoir vu le résultat, et chaque reprise est devenue une révision écrite, ajoutée au dossier de la mission.
 
-Ce que les agents ne font pas : décider. Le merge, la mise en production, l'acceptation artistique et tout ce qui touche à la langue me reviennent. Au 30 novembre 2026 (commit `2c38960`), la branche principale compte 401 commits ; 345 portent la signature d'un modèle Claude, et aucune des 34 pull requests n'a été fusionnée sans moi. Pour un projet de cette taille (trois mondes de contes, un arbre animé, trois modes de lecture, un site de cinq rubriques) en deux mois, je n'aurais jamais pu le faire seul sur mon temps libre.
+Ce que les agents ne font pas : décider. Le merge, la mise en production, l'acceptation artistique et tout ce qui touche à la langue me reviennent. Au 30 novembre 2026 (commit `2c38960`), la branche principale compte 401 commits ; 345 portent la signature d'un modèle Claude, et aucune des 34 pull requests n'a été fusionnée sans moi. Pour un projet de cette taille (trois mondes de contes, un arbre animé, trois modes de lecture, un lexique) en deux mois, je n'aurais jamais pu le faire seul sur mon temps libre.
 
 ---
 
 ## Et la suite
 
-Deux autres livres attendent déjà dans le dépôt, avec leur manifeste mais sans monde. Ils ne sont pas affichés tant qu'ils ne sont pas prêts. Le lexique, lui, commence petit : trois mots et trois proverbes, dans des fichiers YAML que j'édite à la main. Le vrai prochain jalon, c'est un conte écrit par une classe.
+Deux autres livres attendent déjà dans le dépôt, avec leur manifeste mais sans monde. Ils ne sont pas affichés tant qu'ils ne sont pas prêts. Le [lexique](https://contes-creoles.tipunchlabs.fr/lexique/), lui, commence petit : trois mots kréyòl croisés dans les contes et trois proverbes, traduits mot à mot avec leur morale, dans des fichiers YAML que j'édite à la main. Le vrai prochain jalon, c'est un conte écrit par une classe.
 
 Le site est en ligne sur [contes-creoles.tipunchlabs.fr](https://contes-creoles.tipunchlabs.fr/) et le code sur [GitHub](https://github.com/TiPunchLabs/contes-creole). Si vous êtes enseignant en Guadeloupe, ou créolophone et prêt à relire du kréyòl, vous savez où frapper.
