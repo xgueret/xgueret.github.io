@@ -4,7 +4,7 @@ description: "Contes guadeloupéens interactifs en 3D : on tourne autour d'un ar
 category: "websites"
 tags: ["Three.js", "TypeScript", "Vite", "Kréyòl", "Netlify"]
 github: "https://github.com/TiPunchLabs/contes-creole"
-url: "https://contes-creoles.netlify.app/"
+url: "https://contes-creoles.tipunchlabs.fr/"
 order: 2
 featured: true
 motif: "graph"
