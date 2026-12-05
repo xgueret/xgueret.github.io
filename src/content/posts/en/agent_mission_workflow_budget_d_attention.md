@@ -14,7 +14,7 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_budget_d_attention.png"
-imageAlt: "Illustration: several projects in progress around a desk, and a single queue of decisions rising up to the person"
+imageAlt: "Illustration: four agents, each on its own line of work, converge on a filter; a single short queue of decisions comes out and reaches the person seated at their desk"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
@@ -34,11 +34,9 @@ When an agent writes the code, my work changes shape. I break it into five costs
 
 - **Framing.** Saying what I want precisely enough for an agent to do it, and knowing how I'll recognise that it's done.
 - **Watching.** Knowing who works on what, who is blocked, who is waiting for an answer.
-- **Being interrupted.** Every question from an agent pulls me out of what I was doing, and getting back costs too.
+- **Being interrupted.** Every question from an agent pulls me out of what I was doing, and getting back costs too. Before AMW, I often had to answer the agents' questions, whatever the project.
 - **Verifying.** Reviewing, testing, looking at the result in the browser, with its phone-view tools.
 - **Deciding.** Merge or not, publish or not, change scope or not.
-
-Before AMW, I often had to answer the agents' questions, whatever the project.
 
 I'm not the only one to put it this way. Simon Willison, who runs several agents in parallel, writes that ["the natural bottleneck on all of this is how fast I can review the results"](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/). Kief Morris, on Martin Fowler's site, describes humans who inspect every output and ["become a bottleneck"](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html), because agents produce faster than we can review; he suggests standing *on* the loop rather than *in* it, by maintaining what frames it: specifications, checks, the workflow.
 
@@ -119,7 +117,7 @@ Evidence         executor's report, Codex review, preview link
 
 It's the format I'd reuse anywhere: one question, one recommendation, a single concrete alternative, what each option changes, and where to check.
 
-This format has a downside. Most of my answers are short approvals. The registry has no field saying whether I followed the recommendation; reading the texts, 18 of the 74 decisions that carry a recommendation explicitly record it as followed, and I found at least six cases where I changed the answer, from a scope revised after a preview to phone tests dropped. Two readings are possible: decisions arrive well prepared, or it's the complacency Parasuraman and Manzey describe, which affects experts too. What I keep against that risk: the rule is that I test the preview myself before every merge, and a favourable review never counts as permission to merge.
+This format has a downside. Most of my answers are short approvals. The registry has no field saying whether I followed the recommendation; reading the texts, 18 of the 74 decisions (out of 142) that carry a recommendation explicitly record it as followed, and I found at least six cases where I changed the answer, from a scope revised after a preview to phone tests dropped. Two readings are possible: decisions arrive well prepared, or it's the complacency Parasuraman and Manzey describe, which affects experts too. What I keep against that risk: the rule is that I test the preview myself before every merge, and a favourable review never counts as permission to merge.
 
 The reviewer, for its part, doesn't trust the executor's report: it re-runs the checks on the exact version, offline. Of the 117 verdicts counted by script in the review log, 55 sent the work back for changes. The review cap is real: it was only exceeded on my decision.
 
@@ -155,7 +153,10 @@ The pilot has logged my attention on six different projects in a single day; thr
 
 Where does this attention go, across the portfolio? The log, kept by the pilot, sorts its entries by kind: decisions 221 minutes, reviews 130, framing 123, exchanges 69, manual fixes 39, setup 16. These are estimates written by the pilot, a Claude agent; I didn't time them. The pilot only writes an entry when it sees me step in: time spent looking at the screen without talking to it doesn't show up. These figures therefore show where the pilot calls on me most: first, to decide.
 
-An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry this way, and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) had its own workflow before AMW: Claude Code then Codex through Herdr, documented and merged in the repository. It joined the registry through the same onboarding. The repository had no missions folder, so the first attempt stopped there; I authorised creating an empty one, and onboarding added an entry to the pilot's registry. Nothing else changed in the project, which keeps its conventions.
+An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision.
+
+This blog existed long before AMW; it joined the registry this way, and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) had its own workflow before AMW: Claude Code then Codex through Herdr, documented and merged in the repository. It joined the registry through the same onboarding. The repository had no missions folder, so the first attempt stopped there; I authorised creating an empty one, and onboarding added an entry to the pilot's registry. Nothing else changed in the project, which keeps its conventions.
+
 Onboarding still takes some adjustments: a project can keep its own review rules, and the step-by-step will be the subject of another episode.
 
 ---
@@ -190,7 +191,7 @@ It's not a system that improves by itself: every change goes through me.
 
 ## Measuring rather than promising
 
-What exists: an attention log (315 entries when I started this article, about 600 minutes, all estimated by the pilot); the count of reviews and their verdicts; the decisions; a statistics panel, opened by clicking the header counters, that computes what it can and lists what it can't.
+What exists: an attention log (315 entries at that point, about 600 minutes, all estimated by the pilot); the count of reviews and their verdicts; the decisions; a statistics panel, opened by clicking the header counters, that computes what it can and lists what it can't.
 
 What's missing: a baseline (I have only one, for a single mission), mission durations (the registry has no start and end timestamps), cost and tokens (no log). A protocol for measuring my real attention is written; it has never been run.
 
@@ -203,13 +204,13 @@ The limits, as a list:
 - **Statuses**: in my own registry, archived or cancelled missions carry the status "done".
 - **Review reliability**: Codex works offline, sometimes without Docker; seven reviews were handed to a fallback Claude session, all started at my request according to the review log.
 - **Context and coordination**: an executor keeps its session until the mission ends, and the registry must stay up to date for the screen to tell the truth.
-- **Hindsight**: three weeks of history.
+- **Hindsight**: a few weeks of history when I wrote this article.
 
 ---
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: when I started this article, the repository held 92 commits, every non-merge commit carried the signature of a Claude model, and its 18 pull requests had been merged on my decision.
+Agent Mission Workflow is built with agents: the repository then held 92 commits, every non-merge commit carried the signature of a Claude model, and its 18 pull requests had been merged on my decision.
 
 This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
 

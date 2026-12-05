@@ -107,7 +107,7 @@ When I come back to the terminal, Herdr App shows the agents and their terminals
 
 - **My attention isn't measured yet.** The target: my active time on a mission stays under 20 % of what it would be without the workflow. The pilot logs my interventions in estimated minutes, but no ratio is measured so far.
 - **Reviews depend on the reviewer's environment.** On the GitHub Action Labs mission, Codex had no Docker: end-to-end execution relied on the executor, and the review on its evidence.
-- **The panels only show work in progress.** A closed mission no longer shows up.
+- **The panels only show work in progress.** A closed mission leaves the missions list, the attention list and the validation view; only the report of the ten most recently closed stays readable.
 - **Merging is not validating.** The GitHub Action Labs mission closed on a partial verdict, with ten open items: I authorised the merge while stating that it "ne transforme pas les parcours non vérifiés en parcours validés" (does not turn unverified paths into validated ones).
 
 ---

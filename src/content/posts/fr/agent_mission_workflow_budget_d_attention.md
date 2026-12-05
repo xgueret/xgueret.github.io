@@ -14,7 +14,7 @@ categories:
   - "DevOps"
   - "vibecoding"
 image: "/images/posts/agent_mission_workflow_budget_d_attention.png"
-imageAlt: "Illustration : plusieurs projets en cours autour d'un poste de travail, et une seule file de décisions qui remonte jusqu'à la personne"
+imageAlt: "Illustration : quatre agents, chacun sur sa ligne de travail, convergent vers un filtre ; une seule courte file de décisions en sort et arrive à la personne assise à son bureau"
 draft: false
 toc: true
 series: "Agent Mission Workflow"
@@ -34,11 +34,9 @@ Quand un agent produit du code, mon travail change de forme. Je le découpe en c
 
 - **Cadrer.** Dire ce que je veux assez précisément pour qu'un agent puisse le faire, et savoir à quoi je reconnaîtrai que c'est fait.
 - **Surveiller.** Savoir qui travaille sur quoi, qui est bloqué, qui attend une réponse.
-- **Être interrompu.** Chaque question d'un agent me fait quitter ce que je faisais, et revenir ensuite coûte aussi.
+- **Être interrompu.** Chaque question d'un agent me fait quitter ce que je faisais, et revenir ensuite coûte aussi. Avant AMW, je devais souvent répondre aux questions des agents, quel que soit le projet.
 - **Vérifier.** Relire, tester, regarder le résultat dans le navigateur, avec ses outils de vue téléphone.
 - **Décider.** Fusionner ou pas, publier ou pas, changer de périmètre ou pas.
-
-Avant AMW, je devais souvent répondre aux questions des agents, quel que soit le projet.
 
 Je ne suis pas le seul à le formuler ainsi. Simon Willison, qui fait tourner plusieurs agents en parallèle, écrit que [« the natural bottleneck on all of this is how fast I can review the results »](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) : le goulot, c'est la vitesse à laquelle il relit. Kief Morris, sur le site de Martin Fowler, décrit des humains qui inspectent chaque sortie et qui [« become a bottleneck »](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html), parce que les agents produisent plus vite qu'on ne peut relire ; il propose de se placer *sur* la boucle plutôt que *dans* la boucle, en entretenant ce qui l'encadre : les spécifications, les vérifications, le workflow.
 
@@ -119,7 +117,7 @@ Preuves         rapport de l'exécutant, relecture Codex, lien de l'aperçu
 
 C'est le format que je réutiliserais n'importe où : une question, une recommandation, une seule alternative concrète, ce que chaque option change, et où vérifier.
 
-Ce format a un revers. La plupart de mes réponses sont des approbations courtes. Le registre n'a aucun champ qui dise si j'ai suivi la recommandation ; en lisant les textes, 18 des 74 décisions qui portent une recommandation la citent explicitement comme suivie, et j'ai retrouvé au moins six cas où j'ai changé la réponse, du périmètre revu après un aperçu aux tests sur téléphone abandonnés. Deux lectures sont possibles : les décisions arrivent bien préparées, ou c'est la complaisance dont parlent Parasuraman et Manzey, qui touche aussi les experts. Ce que je garde contre ce risque : la règle veut que je teste moi-même l'aperçu avant chaque fusion, et une relecture favorable ne vaut jamais autorisation de fusionner.
+Ce format a un revers. La plupart de mes réponses sont des approbations courtes. Le registre n'a aucun champ qui dise si j'ai suivi la recommandation ; en lisant les textes, 18 des 74 décisions (sur 142) qui portent une recommandation la citent explicitement comme suivie, et j'ai retrouvé au moins six cas où j'ai changé la réponse, du périmètre revu après un aperçu aux tests sur téléphone abandonnés. Deux lectures sont possibles : les décisions arrivent bien préparées, ou c'est la complaisance dont parlent Parasuraman et Manzey, qui touche aussi les experts. Ce que je garde contre ce risque : la règle veut que je teste moi-même l'aperçu avant chaque fusion, et une relecture favorable ne vaut jamais autorisation de fusionner.
 
 Le relecteur, lui, ne croit pas le rapport de l'exécutant : il refait les vérifications sur la version exacte, sans réseau. Sur les 117 verdicts relevés par script dans le journal des relectures, 55 renvoyaient le travail en correction. Le plafond de relectures est réel : il n'a été dépassé que sur ma décision.
 
@@ -155,7 +153,10 @@ Il est arrivé que le pilote note de mon attention sur six projets différents d
 
 Où part cette attention, à l'échelle du portefeuille ? Le journal, tenu par le pilote, classe ses entrées par type : décisions 221 minutes, relectures 130, cadrage 123, échanges 69, corrections à la main 39, installation 16. Ce sont des estimations écrites par le pilote, un agent Claude ; je ne les ai pas chronométrées. Le pilote n'écrit une entrée que lorsqu'il me voit intervenir : le temps passé à regarder l'écran sans lui parler n'y apparaît pas. Ces chiffres montrent donc où le pilote me sollicite le plus : d'abord pour décider.
 
-Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre de cette façon, et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) avait son propre workflow avant AMW : Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt. Il est entré au registre par cette même inscription. Le dépôt n'avait pas de dossier de missions, donc la première tentative s'est arrêtée là ; j'ai autorisé la création d'un dossier vide, et l'inscription a ajouté une entrée au registre du pilote. Rien d'autre n'a changé dans le projet, qui garde ses conventions.
+Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision.
+
+Ce blog existait bien avant AMW ; il est entré au registre de cette façon, et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) avait son propre workflow avant AMW : Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt. Il est entré au registre par cette même inscription. Le dépôt n'avait pas de dossier de missions, donc la première tentative s'est arrêtée là ; j'ai autorisé la création d'un dossier vide, et l'inscription a ajouté une entrée au registre du pilote. Rien d'autre n'a changé dans le projet, qui garde ses conventions.
+
 L'inscription demande quand même des ajustements : un projet peut garder ses propres règles de relecture, et le pas-à-pas fera l'objet d'un autre épisode.
 
 ---
@@ -190,7 +191,7 @@ Ce n'est pas un système qui s'améliore tout seul : chaque évolution passe par
 
 ## Mesurer plutôt que promettre
 
-Ce qui existe : un journal d'attention (315 entrées quand j'ai commencé cet article, environ 600 minutes, toutes estimées par le pilote) ; le compte des relectures et de leurs verdicts ; les décisions ; un panneau de statistiques, ouvert d'un clic sur les compteurs de l'en-tête, qui calcule ce qu'il peut et affiche la liste de ce qu'il ne peut pas calculer.
+Ce qui existe : un journal d'attention (315 entrées à ce moment-là, environ 600 minutes, toutes estimées par le pilote) ; le compte des relectures et de leurs verdicts ; les décisions ; un panneau de statistiques, ouvert d'un clic sur les compteurs de l'en-tête, qui calcule ce qu'il peut et affiche la liste de ce qu'il ne peut pas calculer.
 
 Ce qui manque : une mesure de référence (je n'en ai qu'une, pour une seule mission), des durées de mission (le registre n'a pas d'horodatage de début et de fin), le coût et les tokens (aucun journal). Un protocole pour mesurer mon attention réelle est écrit ; il n'a jamais été lancé.
 
@@ -203,13 +204,13 @@ Les limites, en une liste :
 - **Statuts** : dans mon propre registre, des missions archivées ou annulées portent le statut « terminé ».
 - **Fiabilité des relectures** : Codex travaille sans réseau, parfois sans Docker ; sept relectures ont été confiées à une session Claude de secours, toutes lancées sur ma demande d'après le journal des relectures.
 - **Contexte et coordination** : un exécutant garde sa session jusqu'à la fin de la mission, et le registre doit rester à jour pour que l'écran dise vrai.
-- **Recul** : trois semaines d'historique.
+- **Recul** : quelques semaines d'historique quand j'ai écrit cet article.
 
 ---
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : quand j'ai commencé cet article, le dépôt comptait 92 commits, tous les commits hors fusion portaient la signature d'un modèle Claude, et ses 18 pull requests avaient été fusionnées sur ma décision.
+Agent Mission Workflow est construit avec des agents : le dépôt comptait alors 92 commits, tous les commits hors fusion portaient la signature d'un modèle Claude, et ses 18 pull requests avaient été fusionnées sur ma décision.
 
 Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
 

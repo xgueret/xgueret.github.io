@@ -107,7 +107,7 @@ Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux. M
 
 - **Mon attention n'est pas encore mesurée.** La cible : que mon temps actif sur une mission reste sous 20 % de ce qu'il serait sans le workflow. Le pilote note mes interventions en minutes estimées, mais aucun ratio n'est mesuré pour l'instant.
 - **La relecture dépend de l'environnement du relecteur.** Sur la mission de GitHub Action Labs, Codex n'avait pas Docker : l'exécution de bout en bout reposait sur l'exécutant, et la relecture sur ses preuves.
-- **Les panneaux ne montrent que le travail en cours.** Une mission close n'y apparaît plus.
+- **Les panneaux ne montrent que le travail en cours.** Une mission close quitte la liste des missions, l'attention et la validation ; seul le rapport des dix dernières closes reste lisible.
 - **Fusionner n'est pas valider.** La mission de GitHub Action Labs est close sur un verdict partiel, avec dix points ouverts : j'ai autorisé la fusion en précisant qu'elle « ne transforme pas les parcours non vérifiés en parcours validés ».
 
 ---
