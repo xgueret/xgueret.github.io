@@ -54,7 +54,7 @@ Tout ce qu'il faut pour reprendre vit dans des fichiers. Un agent redémarré, o
 
 ## Une mission, vue de mon côté
 
-Le 14 novembre, une mission ajoutait trois labs à **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, mon environnement de formation local aux GitHub Actions. Le relecteur Codex a montré que le validateur du lab 4, censé prouver un vrai test d'intégration contre Redis, acceptait une étape qui se contentait d'imprimer les deux lignes attendues :
+Une mission ajoutait trois labs à **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, mon environnement de formation local aux GitHub Actions. Le relecteur Codex a montré que le validateur du lab 4, censé prouver un vrai test d'intégration contre Redis, acceptait une étape qui se contentait d'imprimer les deux lignes attendues :
 
 ```yaml
 - name: Run the integration test
@@ -73,11 +73,11 @@ Je n'ai ni trouvé ni corrigé le bug. J'ai décidé.
 
 ### Plusieurs projets en même temps
 
-Au 28 novembre 2026, le registre compte 9 projets et 46 missions, dont 35 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
+Quand j'ai écrit cet article, le registre comptait 9 projets et 46 missions, dont 35 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
 
 ### Travailler en parallèle sans collisions
 
-Le 28 novembre, trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de garder leurs modifications séparées : chaque mission travaille dans son propre worktree, isolée des autres.
+Trois missions sur le même dépôt ont tourné en parallèle, chacune dans son propre worktree : un dossier de décisions d'architecture, un guide de démarrage rapide et un alias pour ouvrir Herdr App. Les deux premières, relues par Codex, ont été fusionnées comme [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) et [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). C'est au pilote, pas à moi, de garder leurs modifications séparées : chaque mission travaille dans son propre worktree, isolée des autres.
 
 ### Un point en une phrase
 
@@ -95,11 +95,11 @@ Pendant la mission de GitHub Action Labs, l'ordinateur a redémarré en plein mi
 
 ## Herdr : ce que je vois en revenant
 
-Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux, et ma mise en page place la décision en attente au-dessus du terminal actif, pas dans son défilement. La mission, sa décision et ses critères viennent des fichiers du workflow : Herdr ne sait rien de mes missions.
+Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux. Ma mise en page ajoute en haut un compteur `ATTENTION · N` : un clic ouvre la liste de ce qui m'attend, au lieu de la chercher dans le défilement d'un terminal. À gauche, les missions en cours et l'équipe ; à droite, le contexte de la mission suivie et ses critères de validation. La mission, ses décisions et ses critères viennent des fichiers du workflow : Herdr ne sait rien de mes missions.
 
-![Herdr App avec la mise en page d'Agent Mission Workflow : à gauche l'équipe (pilote et exécutant), au centre la mission de cet article et sa décision PUBLISH en attente, à droite ses huit critères et le journal ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
+![Herdr App avec la mise en page d'Agent Mission Workflow : en haut le compteur ATTENTION et les compteurs de missions, à gauche les missions en cours et l'équipe (pilote, exécutant, agent éditorial, relecteur Codex), à droite le contexte d'une mission d'article et ses critères de validation encore à faire ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*La mission qui a produit cet article : la décision de publication attend au-dessus du terminal du pilote, masqué ici.*
+*La mise en page actuelle, sur la mission de l'épisode suivant : ce qui m'attend s'ouvre depuis le compteur en haut. Le terminal du pilote est masqué ici.*
 
 ---
 
@@ -107,14 +107,14 @@ Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux, e
 
 - **Mon attention n'est pas encore mesurée.** La cible : que mon temps actif sur une mission reste sous 20 % de ce qu'il serait sans le workflow. Le pilote note mes interventions en minutes estimées, mais aucun ratio n'est mesuré pour l'instant.
 - **La relecture dépend de l'environnement du relecteur.** Sur la mission de GitHub Action Labs, Codex n'avait pas Docker : l'exécution de bout en bout reposait sur l'exécutant, et la relecture sur ses preuves.
-- **Les panneaux ne montrent que le travail en cours.** Une mission close n'y apparaît plus.
+- **Les panneaux ne montrent que le travail en cours.** Une mission close quitte la liste des missions, l'attention et la validation ; seul le rapport des dix dernières closes reste lisible.
 - **Fusionner n'est pas valider.** La mission de GitHub Action Labs est close sur un verdict partiel, avec dix points ouverts : j'ai autorisé la fusion en précisant qu'elle « ne transforme pas les parcours non vérifiés en parcours validés ».
 
 ---
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : au 28 novembre 2026, 20 des 24 commits du dépôt portent la signature d'un modèle Claude, les quatre autres sont des fusions. Cet article suit le même chemin : le pilote a choisi la mission et rassemblé les traces, un exécutant Claude Code a rédigé à partir de ces traces, et Codex a relu. La publication, elle, reste ma décision.
+Agent Mission Workflow est construit avec des agents : à l'écriture de cet article, 20 des 24 commits du dépôt portaient la signature d'un modèle Claude, les quatre autres étaient des fusions. Cet article suit le même chemin : le pilote a choisi la mission et rassemblé les traces, un exécutant Claude Code a rédigé à partir de ces traces, et Codex a relu. La publication, elle, reste ma décision.
 
 ---
 
