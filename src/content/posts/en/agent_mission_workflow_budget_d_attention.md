@@ -1,6 +1,6 @@
 ---
 title: "Coding agents: what if the bottleneck is my attention?"
-date: "2026-12-04"
+date: "2026-12-05"
 author: "Xavier GUERET"
 description: "Episode 2: where my attention goes when agents code across several projects, what Agent Mission Workflow takes off my plate, and what I can't measure yet."
 tags:

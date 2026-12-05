@@ -1,6 +1,6 @@
 ---
 title: "Agents de code : et si le goulot d'étranglement, c'était mon attention ?"
-date: "2026-12-04"
+date: "2026-12-05"
 author: "Xavier GUERET"
 description: "Épisode 2 : où part mon attention quand des agents codent sur plusieurs projets, ce qu'Agent Mission Workflow en reprend, ce que je ne sais pas encore mesurer."
 tags:
