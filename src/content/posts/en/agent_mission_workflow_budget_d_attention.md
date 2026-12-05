@@ -54,7 +54,7 @@ What a workflow can take over: watching, routing messages, re-reading context, f
 
 ## Others are working on it too
 
-Before going further, I looked at what exists. AMW builds on [Herdr](https://herdr.dev), a terminal manager for coding agents, and several projects built on Herdr aim at the same goal as I do, only calling on the human for what needs them: just two pings for [herdr-orchestrate](https://github.com/alexhooi/herdr-orchestrate), cards for maulik13's [herdr-orchestrator](https://github.com/maulik13/herdr-orchestrator), batched questions for [coordinator](https://github.com/petekp/coordinator), the list of "who is waiting on you" for [herdr-radar](https://github.com/hhdebb/herdr-radar), and each agent's state in Herdr itself.
+Before going further, I looked at what exists. AMW builds on [Herdr](https://herdr.dev), a terminal manager for coding agents, and several projects built on Herdr aim at the same goal as I do: only calling on the human for what needs them. Each goes about it its own way: just two pings for [herdr-orchestrate](https://github.com/alexhooi/herdr-orchestrate), cards for maulik13's [herdr-orchestrator](https://github.com/maulik13/herdr-orchestrator), batched questions for [coordinator](https://github.com/petekp/coordinator), the list of "who is waiting on you" for [herdr-radar](https://github.com/hhdebb/herdr-radar), and each agent's state in Herdr itself.
 
 When several people reach the same place without talking to each other, it's a hint that the attention problem is real. It doesn't prove it's the main one. Multi-project isn't unique to AMW either, as the table shows, where [agtx](https://github.com/fynnfluegge/agtx) also appears.
 
@@ -155,7 +155,7 @@ On 3 December, the pilot logged my attention on six different projects in the sa
 
 Where does this attention go, across the portfolio? The log, kept by the pilot, sorts its entries by kind: decisions 221 minutes, reviews 130, framing 123, exchanges 69, manual fixes 39, setup 16. These are estimates written by the pilot, a Claude agent; I didn't time them. The pilot only writes an entry when it sees me step in: time spent looking at the screen without talking to it doesn't show up. These figures therefore show where the pilot calls on me most: first, to decide.
 
-An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, creates, audits and fixes my projects, and in particular can onboard them into the pilot (`onboard`). Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry on 20 November and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) is an earlier case: a Claude Code then Codex workflow through Herdr, documented and merged in the repository on 12 November, two days before the pilot station, without being added to the registry.
+An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry on 20 November and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) is an earlier case: a Claude Code then Codex workflow through Herdr, documented and merged in the repository on 12 November, two days before the pilot station, without being added to the registry.
 <!-- Variant A (if D1-CKAD = onboard): "CKAD Dojo, built before AMW, joined the registry on <date> via `/project-init onboard`: it keeps its conventions and gets a `docs/missions/` folder…" -->
 Onboarding still takes some adjustments: a project can keep its own review rules, and the step-by-step will be the subject of another episode.
 
@@ -189,14 +189,6 @@ It's not a system that improves by itself: every change goes through me.
 
 ---
 
-## The role of vibecoding in this project
-
-Agent Mission Workflow is built with agents: on 4 December 2026, the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
-
-This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
-
----
-
 ## Measuring rather than promising
 
 What exists: an attention log of 315 entries, about 600 minutes, all estimated by the pilot; the count of reviews and their verdicts; the decisions; a statistics panel that computes what it can and lists what it can't.
@@ -215,6 +207,14 @@ The limits, as a list:
 - **Review reliability**: Codex works offline, sometimes without Docker; seven reviews were handed to a fallback Claude session, all started at my request according to the review log.
 - **Context and coordination**: an executor keeps its session until the mission ends, and the registry must stay up to date for the screen to tell the truth.
 - **Hindsight**: three weeks of history.
+
+---
+
+## The role of vibecoding in this project
+
+Agent Mission Workflow is built with agents: on 4 December 2026, the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
+
+This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
 
 ---
 

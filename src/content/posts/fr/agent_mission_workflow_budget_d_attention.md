@@ -54,7 +54,7 @@ Ce qu'un workflow peut reprendre : surveiller, router les messages, relire le co
 
 ## D'autres y travaillent aussi
 
-Avant d'aller plus loin, j'ai regardé ce qui existe. AMW s'appuie sur [Herdr](https://herdr.dev), un gestionnaire de terminaux pour agents de code, et plusieurs projets construits sur Herdr visent le même but que moi, ne solliciter l'humain que pour ce qui a besoin de lui : deux sollicitations seulement pour [herdr-orchestrate](https://github.com/alexhooi/herdr-orchestrate), des cartes pour [herdr-orchestrator](https://github.com/maulik13/herdr-orchestrator) de maulik13, des questions groupées pour [coordinator](https://github.com/petekp/coordinator), la liste de « qui vous attend » pour [herdr-radar](https://github.com/hhdebb/herdr-radar), et l'état de chaque agent dans Herdr lui-même.
+Avant d'aller plus loin, j'ai regardé ce qui existe. AMW s'appuie sur [Herdr](https://herdr.dev), un gestionnaire de terminaux pour agents de code, et plusieurs projets construits sur Herdr visent le même but que moi : ne solliciter l'humain que pour ce qui a besoin de lui. Chacun s'y prend à sa façon : deux sollicitations seulement pour [herdr-orchestrate](https://github.com/alexhooi/herdr-orchestrate), des cartes pour [herdr-orchestrator](https://github.com/maulik13/herdr-orchestrator) de maulik13, des questions groupées pour [coordinator](https://github.com/petekp/coordinator), la liste de « qui vous attend » pour [herdr-radar](https://github.com/hhdebb/herdr-radar), et l'état de chaque agent dans Herdr lui-même.
 
 Que plusieurs personnes arrivent au même endroit sans se concerter, c'est un indice que le problème de l'attention est réel. Ça ne prouve pas que c'est le principal. Le multiprojet n'est pas propre à AMW non plus, comme le montre le tableau, où [agtx](https://github.com/fynnfluegge/agtx) apparaît aussi.
 
@@ -155,7 +155,7 @@ Le 3 décembre, le pilote a noté de mon attention sur six projets différents d
 
 Où part cette attention, à l'échelle du portefeuille ? Le journal, tenu par le pilote, classe ses entrées par type : décisions 221 minutes, relectures 130, cadrage 123, échanges 69, corrections à la main 39, installation 16. Ce sont des estimations écrites par le pilote, un agent Claude ; je ne les ai pas chronométrées. Le pilote n'écrit une entrée que lorsqu'il me voit intervenir : le temps passé à regarder l'écran sans lui parler n'y apparaît pas. Ces chiffres montrent donc où le pilote me sollicite le plus : d'abord pour décider.
 
-Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, sert à créer, auditer et corriger mes projets, et sait notamment les inscrire auprès du pilote (`onboard`). L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre le 20 novembre et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) est un cas antérieur : un workflow Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt le 12 novembre, deux jours avant le poste de pilotage, sans être inscrit au registre.
+Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre le 20 novembre et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) est un cas antérieur : un workflow Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt le 12 novembre, deux jours avant le poste de pilotage, sans être inscrit au registre.
 <!-- Variante A (si D1-CKAD = inscrire) : « CKAD Dojo, construit avant AMW, est entré au registre le <date> via `/project-init onboard` : il garde ses conventions et reçoit un dossier `docs/missions/`… » -->
 L'inscription demande quand même des ajustements : un projet peut garder ses propres règles de relecture, et le pas-à-pas fera l'objet d'un autre épisode.
 
@@ -189,14 +189,6 @@ Ce n'est pas un système qui s'améliore tout seul : chaque évolution passe par
 
 ---
 
-## Le rôle du vibecoding dans ce projet
-
-Agent Mission Workflow est construit avec des agents : au 4 décembre 2026, le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
-
-Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
-
----
-
 ## Mesurer plutôt que promettre
 
 Ce qui existe : un journal d'attention de 315 entrées, environ 600 minutes, toutes estimées par le pilote ; le compte des relectures et de leurs verdicts ; les décisions ; un panneau de statistiques qui calcule ce qu'il peut et affiche la liste de ce qu'il ne peut pas calculer.
@@ -215,6 +207,14 @@ Les limites, en une liste :
 - **Fiabilité des relectures** : Codex travaille sans réseau, parfois sans Docker ; sept relectures ont été confiées à une session Claude de secours, toutes lancées sur ma demande d'après le journal des relectures.
 - **Contexte et coordination** : un exécutant garde sa session jusqu'à la fin de la mission, et le registre doit rester à jour pour que l'écran dise vrai.
 - **Recul** : trois semaines d'historique.
+
+---
+
+## Le rôle du vibecoding dans ce projet
+
+Agent Mission Workflow est construit avec des agents : au 4 décembre 2026, le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
+
+Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
 
 ---
 
