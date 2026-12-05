@@ -22,9 +22,9 @@ seriesOrder: 2
 ---
 *Épisode 2 de la série **« Agent Mission Workflow »** — ce que coûte, en attention, de faire travailler des agents sur plusieurs projets, et ce que j'essaie d'y faire.*
 
-Quand j'ai installé mon poste de pilotage, son premier commit contenait déjà une règle : mon temps actif sur une mission doit rester sous 20 % de ce qu'il serait sans le workflow. Je faisais déjà travailler Claude Code avec une relecture par Codex depuis quelques jours ; ce qui a changé ce jour-là, c'est qu'un agent pilote s'est mis à cadrer et distribuer les missions, et que cette limite est devenue une contrainte écrite. Cette règle, je l'ai fixée moi-même : je voulais que les agents soient le plus autonomes possible.
+Quand j'ai installé mon poste de pilotage, son premier commit contenait déjà une règle : mon temps actif sur une mission doit rester sous 20 % de ce qu'il serait sans le workflow. Je faisais déjà travailler Claude Code avec une relecture par Codex ; ce que le poste de pilotage a changé, c'est qu'un agent pilote s'est mis à cadrer et distribuer les missions, et que cette limite est devenue une contrainte écrite. Cette règle, je l'ai fixée moi-même : je voulais que les agents soient le plus autonomes possible.
 
-Trois semaines plus tard, à l'heure où j'écris, le registre compte 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
+Le registre compte 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
 
 La question de cet épisode : quand des agents travaillent en parallèle sur plusieurs projets, où part mon attention, et quelle part un workflow peut-il en reprendre sans que je perde la main ? Je la traite comme une hypothèse, pas comme un résultat. Pour ce qu'est Agent Mission Workflow (AMW) et ses rôles, l'[épisode 1](/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) suffit.
 
@@ -74,7 +74,7 @@ Je n'ai lu que les README, et l'auteur de maulik13 précise lui-même que sa bou
 
 ## Ce que je n'ai pas construit
 
-AMW s'est donné une règle, écrite récemment après avoir été appliquée sans être écrite : d'abord le natif, ensuite l'extension, construire en dernier. Face à un besoin, le pilote cherche si Herdr, Claude Code ou Codex le couvrent déjà, vérifie que ça marche dans la version installée, le réutilise, l'adapte légèrement si besoin, et ne construit que ce qui manque.
+AMW s'est donné une règle, appliquée avant d'être écrite : d'abord le natif, ensuite l'extension, construire en dernier. Face à un besoin, le pilote cherche si Herdr, Claude Code ou Codex le couvrent déjà, vérifie que ça marche dans la version installée, le réutilise, l'adapte légèrement si besoin, et ne construit que ce qui manque.
 
 | Besoin | Fourni nativement par | Ce qu'AMW ou mes skills ajoutent |
 |---|---|---|
@@ -151,18 +151,18 @@ Les mécanismes qui le permettent sont simples :
 - **Un agent bloqué remonte au pilote**, qui me pose la question ; il ne répond jamais lui-même à une demande de permission ou de confiance.
 - **Les décisions en attente** de tous les projets sont réunies au même endroit.
 
-Sur une journée récente, le pilote a noté de mon attention sur six projets différents ; trois ou quatre les jours ordinaires.
+Il est arrivé que le pilote note de mon attention sur six projets différents dans la même journée ; trois ou quatre les jours ordinaires.
 
 Où part cette attention, à l'échelle du portefeuille ? Le journal, tenu par le pilote, classe ses entrées par type : décisions 221 minutes, relectures 130, cadrage 123, échanges 69, corrections à la main 39, installation 16. Ce sont des estimations écrites par le pilote, un agent Claude ; je ne les ai pas chronométrées. Le pilote n'écrit une entrée que lorsqu'il me voit intervenir : le temps passé à regarder l'écran sans lui parler n'y apparaît pas. Ces chiffres montrent donc où le pilote me sollicite le plus : d'abord pour décider.
 
-Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre moins d'une semaine après l'installation du pilote, et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) avait déjà son propre workflow avant AMW : Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt deux jours avant le poste de pilotage. Il est entré au registre après coup, récemment, par cette même inscription. Le dépôt n'avait pas de dossier de missions, donc la première tentative s'est arrêtée là ; j'ai autorisé la création d'un dossier vide, et l'inscription a ajouté une entrée au registre du pilote. Rien d'autre n'a changé dans le projet, qui garde ses conventions.
+Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre de cette façon, et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) avait son propre workflow avant AMW : Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt. Il est entré au registre par cette même inscription. Le dépôt n'avait pas de dossier de missions, donc la première tentative s'est arrêtée là ; j'ai autorisé la création d'un dossier vide, et l'inscription a ajouté une entrée au registre du pilote. Rien d'autre n'a changé dans le projet, qui garde ses conventions.
 L'inscription demande quand même des ajustements : un projet peut garder ses propres règles de relecture, et le pas-à-pas fera l'objet d'un autre épisode.
 
 ---
 
 ## Un écran qui montre ce qui m'attend
 
-Plutôt que d'écrire une interface, j'ai personnalisé Herdr App, l'application de bureau de Herdr, avec une mise en page et des modules : c'est la règle du natif d'abord, appliquée à l'écran. La mise en page actuelle n'est celle par défaut que depuis très peu de temps ; je n'ai donc pas de recul d'usage à revendiquer.
+Plutôt que d'écrire une interface, j'ai personnalisé Herdr App, l'application de bureau de Herdr, avec une mise en page et des modules : c'est la règle du natif d'abord, appliquée à l'écran. La mise en page actuelle est trop neuve pour que je revendique un recul d'usage.
 
 Elle sert à une chose : savoir ce qui m'attend sans surveiller chaque session. En haut de la fenêtre, un compteur `ATTENTION · N` ; un clic ouvre le centre d'attention, qui liste tout ce qui m'attend, projet par projet et mission par mission. Chaque décision y apparaît avec sa question et la recommandation du pilote ; le bouton « Voir la décision » ouvre le reste : alternative, conséquences et preuves. Une notification apparaît une fois par nouvelle décision ou nouveau blocage.
 
@@ -209,7 +209,7 @@ Les limites, en une liste :
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : au moment où j'écris, le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
+Agent Mission Workflow est construit avec des agents : le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
 
 Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
 

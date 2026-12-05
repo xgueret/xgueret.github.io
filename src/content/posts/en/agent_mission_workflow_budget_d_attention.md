@@ -22,9 +22,9 @@ seriesOrder: 2
 ---
 *Episode 2 of the **"Agent Mission Workflow"** series — what it costs, in attention, to have agents work on several projects, and what I'm trying to do about it.*
 
-When I set up my pilot station, its first commit already held a rule: my active time on a mission must stay under 20 % of what it would be without the workflow. I had been running Claude Code with Codex reviews for a few days already; what changed that day was that a pilot agent started framing and handing out missions, and that this limit became a written constraint. I set that rule myself: I wanted the agents to be as autonomous as possible.
+When I set up my pilot station, its first commit already held a rule: my active time on a mission must stay under 20 % of what it would be without the workflow. I was already running Claude Code with Codex reviews; what the pilot station changed was that a pilot agent started framing and handing out missions, and that this limit became a written constraint. I set that rule myself: I wanted the agents to be as autonomous as possible.
 
-Three weeks later, as I write, the registry holds 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
+The registry holds 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
 
 The question of this episode: when agents work in parallel on several projects, where does my attention go, and how much of it can a workflow take over without me losing control? I treat it as a hypothesis, not as a result. For what Agent Mission Workflow (AMW) is and its roles, [episode 1](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) is enough.
 
@@ -74,7 +74,7 @@ I only read the READMEs, and maulik13's author states that the full loop has not
 
 ## What I didn't build
 
-AMW has a rule, written down recently after being applied unwritten: native first, extend second, build last. Faced with a need, the pilot checks whether Herdr, Claude Code or Codex already cover it, verifies it works in the installed version, reuses it, adapts it slightly if needed, and only builds what's missing.
+AMW has a rule, applied before it was written down: native first, extend second, build last. Faced with a need, the pilot checks whether Herdr, Claude Code or Codex already cover it, verifies it works in the installed version, reuses it, adapts it slightly if needed, and only builds what's missing.
 
 | Need | Provided natively by | What AMW or my skills add |
 |---|---|---|
@@ -151,18 +151,18 @@ The mechanisms that make it work are simple:
 - **A blocked agent goes up to the pilot**, which asks me; it never answers a permission or trust prompt by itself.
 - **Pending decisions** from every project are gathered in one place.
 
-On one recent day, the pilot logged my attention on six different projects; three or four on ordinary days.
+The pilot has logged my attention on six different projects in a single day; three or four on ordinary days.
 
 Where does this attention go, across the portfolio? The log, kept by the pilot, sorts its entries by kind: decisions 221 minutes, reviews 130, framing 123, exchanges 69, manual fixes 39, setup 16. These are estimates written by the pilot, a Claude agent; I didn't time them. The pilot only writes an entry when it sees me step in: time spent looking at the screen without talking to it doesn't show up. These figures therefore show where the pilot calls on me most: first, to decide.
 
-An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry less than a week after the pilot was set up, and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) already had its own workflow before AMW: Claude Code then Codex through Herdr, documented and merged in the repository two days before the pilot station. It joined the registry after the fact, recently, through the same onboarding. The repository had no missions folder, so the first attempt stopped there; I authorised creating an empty one, and onboarding added an entry to the pilot's registry. Nothing else changed in the project, which keeps its conventions.
+An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry this way, and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) had its own workflow before AMW: Claude Code then Codex through Herdr, documented and merged in the repository. It joined the registry through the same onboarding. The repository had no missions folder, so the first attempt stopped there; I authorised creating an empty one, and onboarding added an entry to the pilot's registry. Nothing else changed in the project, which keeps its conventions.
 Onboarding still takes some adjustments: a project can keep its own review rules, and the step-by-step will be the subject of another episode.
 
 ---
 
 ## A screen that shows what's waiting for me
 
-Rather than writing an interface, I customised Herdr App, Herdr's desktop application, with a layout and mods: the native-first rule, applied to the screen. The current layout has only been the default for a very short time; I have no usage hindsight to claim.
+Rather than writing an interface, I customised Herdr App, Herdr's desktop application, with a layout and mods: the native-first rule, applied to the screen. The current layout is too new for me to claim any usage hindsight.
 
 It serves one purpose: knowing what's waiting for me without watching every session. At the top of the window, an `ATTENTION · N` counter; a click opens the Attention Center, which lists everything waiting for me, project by project and mission by mission. Each decision appears with its question and the pilot's recommendation; the « Voir la décision » ("see the decision") button opens the rest: alternative, consequences and evidence. A notification appears once per new decision or new block.
 
@@ -209,7 +209,7 @@ The limits, as a list:
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: as I write, the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
+Agent Mission Workflow is built with agents: the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
 
 This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
 

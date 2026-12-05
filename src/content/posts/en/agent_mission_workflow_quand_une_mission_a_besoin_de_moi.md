@@ -54,7 +54,7 @@ Everything needed to resume lives in files. A restarted agent, or a different on
 
 ## One mission, from my side
 
-On 14 November, a mission was adding three labs to **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, my local training environment for GitHub Actions. The Codex reviewer showed that the validator of lab 4, meant to prove a real integration test against Redis, accepted a step that merely printed the two expected lines:
+A mission was adding three labs to **[GitHub Action Labs](https://github.com/TiPunchLabs/github-action-labs)**, my local training environment for GitHub Actions. The Codex reviewer showed that the validator of lab 4, meant to prove a real integration test against Redis, accepted a step that merely printed the two expected lines:
 
 ```yaml
 - name: Run the integration test
@@ -73,11 +73,11 @@ I neither found nor fixed the bug. I decided.
 
 ### Several projects at once
 
-As of 28 November 2026, the registry holds 9 projects and 46 missions, 35 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
+The registry holds 9 projects and 46 missions, 35 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
 
 ### Working in parallel without collisions
 
-On 28 November, three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to keep their changes apart: each mission works in its own worktree, isolated from the others.
+Three missions on the same repository ran in parallel, each in its own worktree: a folder of architecture decision records, a quick start guide and an alias to open Herdr App. The first two, reviewed by Codex, were merged as [PR #3](https://github.com/TiPunchLabs/agent-workflow/pull/3) and [PR #4](https://github.com/TiPunchLabs/agent-workflow/pull/4). It's the pilot's job, not mine, to keep their changes apart: each mission works in its own worktree, isolated from the others.
 
 ### A status in one sentence
 
@@ -114,7 +114,7 @@ When I come back to the terminal, Herdr App shows the agents and their terminals
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: as of 28 November 2026, 20 of the repository's 24 commits carry a Claude model's signature, and the other four are merges. This article follows the same path: the pilot chose the mission and gathered the traces, a Claude Code executor wrote from those traces, and Codex reviewed. Publishing remains my decision.
+Agent Mission Workflow is built with agents: 20 of the repository's 24 commits carry a Claude model's signature, and the other four are merges. This article follows the same path: the pilot chose the mission and gathered the traces, a Claude Code executor wrote from those traces, and Codex reviewed. Publishing remains my decision.
 
 ---
 
