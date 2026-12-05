@@ -22,9 +22,9 @@ seriesOrder: 2
 ---
 *Épisode 2 de la série **« Agent Mission Workflow »** — ce que coûte, en attention, de faire travailler des agents sur plusieurs projets, et ce que j'essaie d'y faire.*
 
-Quand j'ai installé mon poste de pilotage, le 14 novembre 2026, son premier commit contenait déjà une règle : mon temps actif sur une mission doit rester sous 20 % de ce qu'il serait sans le workflow. Je faisais déjà travailler Claude Code avec une relecture par Codex depuis le 10 novembre ; ce qui a changé ce jour-là, c'est qu'un agent pilote s'est mis à cadrer et distribuer les missions, et que cette limite est devenue une contrainte écrite. <!-- À CONFIRMER (Xavier) : as-tu fixé toi-même cette règle des 20 %, et pourquoi 20 % ? -->
+Quand j'ai installé mon poste de pilotage, son premier commit contenait déjà une règle : mon temps actif sur une mission doit rester sous 20 % de ce qu'il serait sans le workflow. Je faisais déjà travailler Claude Code avec une relecture par Codex depuis quelques jours ; ce qui a changé ce jour-là, c'est qu'un agent pilote s'est mis à cadrer et distribuer les missions, et que cette limite est devenue une contrainte écrite. Cette règle, je l'ai fixée moi-même : je voulais que les agents soient le plus autonomes possible.
 
-Trois semaines plus tard, au 4 décembre 2026, le registre compte 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
+Trois semaines plus tard, à l'heure où j'écris, le registre compte 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
 
 La question de cet épisode : quand des agents travaillent en parallèle sur plusieurs projets, où part mon attention, et quelle part un workflow peut-il en reprendre sans que je perde la main ? Je la traite comme une hypothèse, pas comme un résultat. Pour ce qu'est Agent Mission Workflow (AMW) et ses rôles, l'[épisode 1](/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) suffit.
 
@@ -35,10 +35,10 @@ Quand un agent produit du code, mon travail change de forme. Je le découpe en c
 - **Cadrer.** Dire ce que je veux assez précisément pour qu'un agent puisse le faire, et savoir à quoi je reconnaîtrai que c'est fait.
 - **Surveiller.** Savoir qui travaille sur quoi, qui est bloqué, qui attend une réponse.
 - **Être interrompu.** Chaque question d'un agent me fait quitter ce que je faisais, et revenir ensuite coûte aussi.
-- **Vérifier.** Relire, tester, regarder le résultat sur un téléphone.
+- **Vérifier.** Relire, tester, regarder le résultat dans le navigateur, avec ses outils de vue téléphone.
 - **Décider.** Fusionner ou pas, publier ou pas, changer de périmètre ou pas.
 
-<!-- À CONFIRMER (Xavier) : une ou deux situations réelles d'avant AMW (surveiller les terminaux, copier des prompts d'un terminal à l'autre, perdre le fil de qui fait quoi), avec tes mots. -->
+Avant AMW, je devais souvent répondre aux questions des agents, quel que soit le projet.
 
 Je ne suis pas le seul à le formuler ainsi. Simon Willison, qui fait tourner plusieurs agents en parallèle, écrit que [« the natural bottleneck on all of this is how fast I can review the results »](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/) : le goulot, c'est la vitesse à laquelle il relit. Kief Morris, sur le site de Martin Fowler, décrit des humains qui inspectent chaque sortie et qui [« become a bottleneck »](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html), parce que les agents produisent plus vite qu'on ne peut relire ; il propose de se placer *sur* la boucle plutôt que *dans* la boucle, en entretenant ce qui l'encadre : les spécifications, les vérifications, le workflow.
 
@@ -66,7 +66,7 @@ Que plusieurs personnes arrivent au même endroit sans se concerter, c'est un in
 | agtx (tmux) | documenté : tableau multiprojet | documenté : Codex en relecture | documenté : mode sans automatisation | non documenté |
 | AMW | 12 projets, un registre | un autre modèle, plafond par mission | décisions réservées, une approbation par action | journal d'attention, estimé |
 
-*README lus le 4 décembre 2026, outils non testés ; ligne AMW : d'après son code et sa documentation. « Non documenté » signifie absent du README.*
+*README lus pendant la rédaction de cet article, outils non testés ; ligne AMW : d'après son code et sa documentation. « Non documenté » signifie absent du README.*
 
 Je n'ai lu que les README, et l'auteur de maulik13 précise lui-même que sa boucle complète n'a pas encore tourné avec de vrais agents. Ce qui place AMW, d'après ces lectures : un pilote qui cadre chaque mission, un relecteur d'un autre modèle avec un nombre de relectures plafonné par mission, des approbations qui couvrent une seule action, et un journal de mon attention. Ces deux derniers points ne sont documentés dans aucun des README lus.
 
@@ -74,7 +74,7 @@ Je n'ai lu que les README, et l'auteur de maulik13 précise lui-même que sa bou
 
 ## Ce que je n'ai pas construit
 
-AMW s'est donné une règle, écrite le 4 décembre après avoir été appliquée sans être écrite : d'abord le natif, ensuite l'extension, construire en dernier. Face à un besoin, le pilote cherche si Herdr, Claude Code ou Codex le couvrent déjà, vérifie que ça marche dans la version installée, le réutilise, l'adapte légèrement si besoin, et ne construit que ce qui manque.
+AMW s'est donné une règle, écrite récemment après avoir été appliquée sans être écrite : d'abord le natif, ensuite l'extension, construire en dernier. Face à un besoin, le pilote cherche si Herdr, Claude Code ou Codex le couvrent déjà, vérifie que ça marche dans la version installée, le réutilise, l'adapte légèrement si besoin, et ne construit que ce qui manque.
 
 | Besoin | Fourni nativement par | Ce qu'AMW ou mes skills ajoutent |
 |---|---|---|
@@ -86,7 +86,7 @@ AMW s'est donné une règle, écrite le 4 décembre après avoir été appliqué
 | Rôles, décisions réservées, validation sur aperçu | — | les conventions d'AMW, dans `CLAUDE.md` et `AGENTS.md` |
 | Créer, auditer, inscrire un projet | — | mon skill personnel `/project-init` |
 
-Un exemple de ce partage : la fonction `/advisor` de Claude Code. D'après [sa documentation](https://code.claude.com/docs/en/advisor.md), elle permet à Claude de consulter un second modèle, généralement plus puissant, à des moments clés d'une tâche ; ce second modèle reçoit toute la conversation et renvoie des conseils. C'est Claude qui décide quand l'appeler, et la fonction est encore expérimentale. Je n'ai rien construit autour : j'ai seulement demandé à mon pilote de la consulter avant de me remonter une mission qu'il n'arrive pas à cadrer. C'est un réglage personnel, en dehors d'AMW. <!-- À CONFIRMER (Xavier) : formulation des remerciements --> Merci à [Jean-Noé Kollo](https://www.linkedin.com/in/jnkollo/) de me l'avoir fait découvrir.
+Un exemple de ce partage : la fonction `/advisor` de Claude Code. D'après [sa documentation](https://code.claude.com/docs/en/advisor.md), elle permet à Claude de consulter un second modèle, généralement plus puissant, à des moments clés d'une tâche ; ce second modèle reçoit toute la conversation et renvoie des conseils. C'est Claude qui décide quand l'appeler, et la fonction est encore expérimentale. Je n'ai rien construit autour : j'ai seulement demandé à mon pilote de la consulter avant de me remonter une mission qu'il n'arrive pas à cadrer. C'est un réglage personnel, en dehors d'AMW. Merci à [Jean-Noé Kollo](https://www.linkedin.com/in/jnkollo/) de me l'avoir fait découvrir.
 
 Sur le chantier qui a refait la fenêtre de pilotage, ce principe a évité sept familles de développements, de la palette de commandes à la base de métriques, et aucune dépendance n'a été ajoutée.
 
@@ -105,13 +105,13 @@ Deux missions réelles, même workflow, coûts différents :
 
 La différence, c'est le goût visuel : le workflow le transporte jusqu'à moi, et c'est moi qui le tranche.
 
-Et il y a une ironie que je ne veux pas cacher. Sur une autre mission Soufrière, l'optimisation pour mobile, j'ai renoncé aux mesures sur téléphone pour livrer : « je ne souhaite pas refaire des tests ». Trois critères sont restés non vérifiés, par mon choix. Un budget d'attention pousse aussi à échanger de la vérification contre du temps. <!-- À CONFIRMER (Xavier) : d'accord pour citer cet exemple comme « mon budget m'a poussé à sauter une vérification » ? -->
+Une autre mission Soufrière, l'optimisation pour mobile, est une exception : un problème de performance demandait des mesures sur un vrai téléphone, et j'ai écarté une partie de cette vérification pour une autre raison que le temps. Il fallait brancher mon téléphone en débogage USB, ce qui revient à lui donner un accès complet à l'appareil. Je l'ai fait une fois, pour la mesure de départ, et j'ai préféré m'en tenir là : à la livraison, j'ai écrit « je ne souhaite pas refaire des tests ». Trois critères sont restés non vérifiés, par mon choix : le temps d'arrivée et la fluidité mesurés sur le téléphone, et mon propre test sur téléphone.
 
 Une décision m'arrive sous cette forme (exemple simplifié) :
 
 ```text
 Question        Fusionner la nouvelle page d'accueil ?
-Recommandation  Oui, après ton test de l'aperçu sur téléphone.
+Recommandation  Oui, après ton test de l'aperçu.
 Alternative     Attendre la relecture des textes en créole.
 Conséquences    Oui : en ligne ce soir, textes provisoires. Attendre : un jour de plus.
 Preuves         rapport de l'exécutant, relecture Codex, lien de l'aperçu
@@ -119,7 +119,7 @@ Preuves         rapport de l'exécutant, relecture Codex, lien de l'aperçu
 
 C'est le format que je réutiliserais n'importe où : une question, une recommandation, une seule alternative concrète, ce que chaque option change, et où vérifier.
 
-Ce format a un revers. La plupart de mes réponses sont des approbations courtes. Le registre n'a aucun champ qui dise si j'ai suivi la recommandation ; en lisant les textes, 18 des 74 décisions qui portent une recommandation la citent explicitement comme suivie, et j'ai retrouvé au moins six cas où j'ai changé la réponse, du périmètre revu après un aperçu aux tests sur téléphone abandonnés. Deux lectures sont possibles : les décisions arrivent bien préparées, ou c'est la complaisance dont parlent Parasuraman et Manzey, qui touche aussi les experts. Ce que je garde contre ce risque : je teste moi-même l'aperçu avant chaque fusion, et une relecture favorable ne vaut jamais autorisation de fusionner. <!-- À CONFIRMER (Xavier) : quand tu réponds « je suis ta recommandation », est-ce de la confiance dans des décisions préparées, de la fatigue, ou les deux ? -->
+Ce format a un revers. La plupart de mes réponses sont des approbations courtes. Le registre n'a aucun champ qui dise si j'ai suivi la recommandation ; en lisant les textes, 18 des 74 décisions qui portent une recommandation la citent explicitement comme suivie, et j'ai retrouvé au moins six cas où j'ai changé la réponse, du périmètre revu après un aperçu aux tests sur téléphone abandonnés. Deux lectures sont possibles : les décisions arrivent bien préparées, ou c'est la complaisance dont parlent Parasuraman et Manzey, qui touche aussi les experts. Ce que je garde contre ce risque : la règle veut que je teste moi-même l'aperçu avant chaque fusion, et une relecture favorable ne vaut jamais autorisation de fusionner.
 
 Le relecteur, lui, ne croit pas le rapport de l'exécutant : il refait les vérifications sur la version exacte, sans réseau. Sur les 117 verdicts relevés par script dans le journal des relectures, 55 renvoyaient le travail en correction. Le plafond de relectures est réel : il n'a été dépassé que sur ma décision.
 
@@ -151,11 +151,11 @@ Les mécanismes qui le permettent sont simples :
 - **Un agent bloqué remonte au pilote**, qui me pose la question ; il ne répond jamais lui-même à une demande de permission ou de confiance.
 - **Les décisions en attente** de tous les projets sont réunies au même endroit.
 
-Le 3 décembre, le pilote a noté de mon attention sur six projets différents dans la même journée ; trois ou quatre les jours ordinaires.
+Sur une journée récente, le pilote a noté de mon attention sur six projets différents ; trois ou quatre les jours ordinaires.
 
 Où part cette attention, à l'échelle du portefeuille ? Le journal, tenu par le pilote, classe ses entrées par type : décisions 221 minutes, relectures 130, cadrage 123, échanges 69, corrections à la main 39, installation 16. Ce sont des estimations écrites par le pilote, un agent Claude ; je ne les ai pas chronométrées. Le pilote n'écrit une entrée que lorsqu'il me voit intervenir : le temps passé à regarder l'écran sans lui parler n'y apparaît pas. Ces chiffres montrent donc où le pilote me sollicite le plus : d'abord pour décider.
 
-Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre le 20 novembre et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) est un cas antérieur : un workflow Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt le 12 novembre, deux jours avant le poste de pilotage, sans être inscrit au registre.
+Un projet existant peut entrer dans ce portefeuille sans être réécrit. Mon skill personnel `/project-init`, non publié, a six modes : créer un projet, le contrôler, le mettre à jour, le corriger, l'inscrire auprès du pilote (`onboard`) et lister les projets inscrits. L'inscription lit le dépôt et les registres du pilote, vérifie qu'un dossier de missions existe, puis n'écrit que dans les registres du pilote, en ajout seulement : elle ne réécrit ni les instructions ni l'historique du projet, ne pousse rien et ne prend aucune décision. Ce blog existait bien avant AMW ; il est entré au registre moins d'une semaine après l'installation du pilote, et sa première mission a tourné le jour même. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) est un cas antérieur : un workflow Claude Code puis Codex via Herdr, documenté et fusionné dans le dépôt deux jours avant le poste de pilotage, sans être inscrit au registre.
 <!-- Variante A (si D1-CKAD = inscrire) : « CKAD Dojo, construit avant AMW, est entré au registre le <date> via `/project-init onboard` : il garde ses conventions et reçoit un dossier `docs/missions/`… » -->
 L'inscription demande quand même des ajustements : un projet peut garder ses propres règles de relecture, et le pas-à-pas fera l'objet d'un autre épisode.
 
@@ -163,13 +163,13 @@ L'inscription demande quand même des ajustements : un projet peut garder ses pr
 
 ## Un écran qui montre ce qui m'attend
 
-Plutôt que d'écrire une interface, j'ai personnalisé Herdr App, l'application de bureau de Herdr, avec une mise en page et des modules : c'est la règle du natif d'abord, appliquée à l'écran. La mise en page actuelle est celle par défaut depuis le 4 décembre seulement ; je n'ai donc pas de recul d'usage à revendiquer.
+Plutôt que d'écrire une interface, j'ai personnalisé Herdr App, l'application de bureau de Herdr, avec une mise en page et des modules : c'est la règle du natif d'abord, appliquée à l'écran. La mise en page actuelle n'est celle par défaut que depuis très peu de temps ; je n'ai donc pas de recul d'usage à revendiquer.
 
 Elle sert à une chose : savoir ce qui m'attend sans surveiller chaque session. En haut de la fenêtre, un compteur `ATTENTION · N` ; un clic ouvre le centre d'attention, qui liste tout ce qui m'attend, projet par projet et mission par mission. Chaque décision y apparaît avec sa question et la recommandation du pilote ; le bouton « Voir la décision » ouvre le reste : alternative, conséquences et preuves. Une notification apparaît une fois par nouvelle décision ou nouveau blocage.
 
 ![Centre d'attention de Herdr App ouvert sur la mission de cet article : en-tête ATTENTION · 4, un message du pilote, puis deux décisions en attente, sur la présentation de CKAD Dojo et sur l'image d'en-tête, chacune avec sa question, la recommandation du pilote et un bouton « Voir la décision »](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
 
-*Le centre d'attention pendant la rédaction de cet article, le 4 décembre 2026 : un message du pilote et deux des décisions qui m'attendaient. Capture recadrée sur la fenêtre du centre.*
+*Le centre d'attention pendant la rédaction de cet article : un message du pilote et deux des décisions qui m'attendaient. Capture recadrée sur la fenêtre du centre.*
 
 L'épisode 1 montrait l'ancienne mise en page, où seule la mission suivie remontait sa décision ; aujourd'hui, toutes les missions ouvertes alimentent le même compteur.
 
@@ -179,7 +179,7 @@ L'épisode 1 montrait l'ancienne mise en page, où seule la mission suivie remon
 
 La boucle est toujours la même : je m'en sers, quelque chose me gêne, ça devient une mission, un exécutant la fait, Codex relit, je décide, et je m'en sers de nouveau.
 
-L'exemple le plus net tient en une matinée, le 2 décembre. J'ai remarqué que le rapport d'un exécutant attendait sans que personne ne l'ait traité ; d'où une règle : les exécutants signalent eux-mêmes au pilote qu'ils ont fini. Quand Codex a voulu envoyer ce signal, il a échoué dans son bac à sable et a demandé une autorisation que personne ne peut donner à ma place. Le pilote a cadré une mission AMW, je l'ai autorisée en une phrase, Codex a relu deux fois, et j'ai fusionné. Le pilote a noté environ deux minutes de mon attention, estimées. Je n'ai plus à relayer ce signal, et l'autorisation est restée la mienne.
+L'exemple le plus net tient en une matinée. J'ai remarqué que le rapport d'un exécutant attendait sans que personne ne l'ait traité ; d'où une règle : les exécutants signalent eux-mêmes au pilote qu'ils ont fini. Quand Codex a voulu envoyer ce signal, il a échoué dans son bac à sable et a demandé une autorisation que personne ne peut donner à ma place. Le pilote a cadré une mission AMW, je l'ai autorisée en une phrase, Codex a relu deux fois, et j'ai fusionné. Le pilote a noté environ deux minutes de mon attention, estimées. Je n'ai plus à relayer ce signal, et l'autorisation est restée la mienne.
 
 Un autre exemple a lancé un chantier plus long. Sur une capture d'écran, j'ai vu que le panneau d'attention cachait des attentes réelles : une demande de confiance de Codex, des questions posées dans la conversation du pilote. Son diagnostic : le panneau ne peut pas être plus vrai que le registre. Un outil d'attention qui mentait sur l'attention. C'est ce qui a mené à la mise en page de la section précédente.
 
@@ -201,8 +201,6 @@ Comparer proprement Claude Code et Codex utilisés directement, et à travers AM
 
 Les limites, en une liste :
 
-- **Cadrage et capacités** : une animation pour les contes a été arrêtée et archivée sans être livrée ; le résultat faisait bouger des images sans les animer vraiment. <!-- À CONFIRMER (Xavier) : d'accord pour citer cet échec et le conte annulé ? -->
-- **Abandons** : un conte a été annulé le jour même de son lancement, sur ma décision.
 - **Statuts** : dans mon propre registre, des missions archivées ou annulées portent le statut « terminé ».
 - **Fiabilité des relectures** : Codex travaille sans réseau, parfois sans Docker ; sept relectures ont été confiées à une session Claude de secours, toutes lancées sur ma demande d'après le journal des relectures.
 - **Contexte et coordination** : un exécutant garde sa session jusqu'à la fin de la mission, et le registre doit rester à jour pour que l'écran dise vrai.
@@ -212,7 +210,7 @@ Les limites, en une liste :
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : au 4 décembre 2026, le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
+Agent Mission Workflow est construit avec des agents : au moment où j'écris, le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
 
 Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
 
@@ -225,10 +223,10 @@ Je n'ai pas de mesure d'avant, alors je reprends les cinq coûts tels que je les
 - **Surveiller** : largement repris, par l'écran et par les agents qui signalent eux-mêmes leur état.
 - **Être interrompu** : regroupé plutôt que supprimé, une notification par décision.
 - **Cadrer** : toujours à moi, et plus lourd sur le travail créatif, comme pour la page d'accueil des contes.
-- **Vérifier** : partagé avec le relecteur, et c'est le coût que je suis tenté de sauter, comme pour les tests sur téléphone.
+- **Vérifier** : partagé avec le relecteur ; le test de l'aperçu reste à moi, et c'est le plus gros poste noté sur la mission du lexique.
 - **Décider** : gardé exprès, et c'est le premier poste que le pilote note, sans que je sache si c'est le plus gros en temps réel.
 
-L'hypothèse tient comme contrainte de conception ; je ne l'ai pas démontrée. Ce qui me ferait changer d'avis : une mesure de référence qui montre plus de 20 %, ou des défauts arrivés en production que j'aurais dû voir. <!-- À CONFIRMER (Xavier) : ta propre réponse à la question du titre, aujourd'hui. -->
+Ma réponse, aujourd'hui : je pense que oui. Mais l'hypothèse tient comme contrainte de conception ; je ne l'ai pas démontrée. Ce qui me ferait changer d'avis : une mesure de référence qui montre plus de 20 %, ou des défauts arrivés en production que j'aurais dû voir.
 
 Ce qui me semble transposable, avec ou sans ces outils :
 

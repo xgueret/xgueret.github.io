@@ -22,9 +22,9 @@ seriesOrder: 2
 ---
 *Episode 2 of the **"Agent Mission Workflow"** series — what it costs, in attention, to have agents work on several projects, and what I'm trying to do about it.*
 
-When I set up my pilot station on 14 November 2026, its first commit already held a rule: my active time on a mission must stay under 20 % of what it would be without the workflow. I had been running Claude Code with Codex reviews since 10 November; what changed that day was that a pilot agent started framing and handing out missions, and that this limit became a written constraint. <!-- À CONFIRMER (Xavier): did you set the 20 % rule yourself, and why 20 %? -->
+When I set up my pilot station, its first commit already held a rule: my active time on a mission must stay under 20 % of what it would be without the workflow. I had been running Claude Code with Codex reviews for a few days already; what changed that day was that a pilot agent started framing and handing out missions, and that this limit became a written constraint. I set that rule myself: I wanted the agents to be as autonomous as possible.
 
-Three weeks later, on 4 December 2026, the registry holds 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
+Three weeks later, as I write, the registry holds 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
 
 The question of this episode: when agents work in parallel on several projects, where does my attention go, and how much of it can a workflow take over without me losing control? I treat it as a hypothesis, not as a result. For what Agent Mission Workflow (AMW) is and its roles, [episode 1](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) is enough.
 
@@ -35,10 +35,10 @@ When an agent writes the code, my work changes shape. I break it into five costs
 - **Framing.** Saying what I want precisely enough for an agent to do it, and knowing how I'll recognise that it's done.
 - **Watching.** Knowing who works on what, who is blocked, who is waiting for an answer.
 - **Being interrupted.** Every question from an agent pulls me out of what I was doing, and getting back costs too.
-- **Verifying.** Reviewing, testing, looking at the result on a phone.
+- **Verifying.** Reviewing, testing, looking at the result in the browser, with its phone-view tools.
 - **Deciding.** Merge or not, publish or not, change scope or not.
 
-<!-- À CONFIRMER (Xavier): one or two real situations from before AMW (watching terminals, copying prompts from one terminal to another, losing track of who does what), in your own words. -->
+Before AMW, I often had to answer the agents' questions, whatever the project.
 
 I'm not the only one to put it this way. Simon Willison, who runs several agents in parallel, writes that ["the natural bottleneck on all of this is how fast I can review the results"](https://simonwillison.net/2025/Oct/5/parallel-coding-agents/). Kief Morris, on Martin Fowler's site, describes humans who inspect every output and ["become a bottleneck"](https://www.martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html), because agents produce faster than we can review; he suggests standing *on* the loop rather than *in* it, by maintaining what frames it: specifications, checks, the workflow.
 
@@ -66,7 +66,7 @@ When several people reach the same place without talking to each other, it's a h
 | agtx (tmux) | documented: multi-project dashboard | documented: Codex as reviewer | documented: no-automation mode | not documented |
 | AMW | 12 projects, one registry | another model, capped per mission | reserved decisions, one approval per action | attention log, estimated |
 
-*READMEs read on 4 December 2026, tools not tested; AMW row: from its code and documentation. "Not documented" means absent from the README.*
+*READMEs read while writing this article, tools not tested; AMW row: from its code and documentation. "Not documented" means absent from the README.*
 
 I only read the READMEs, and maulik13's author states that the full loop has not yet run with real agents. What sets AMW apart, from these readings: a pilot that frames every mission, a reviewer from another model with a capped number of reviews per mission, approvals that cover a single action, and a log of my attention. Neither of the last two is documented in any of the READMEs I read.
 
@@ -74,7 +74,7 @@ I only read the READMEs, and maulik13's author states that the full loop has not
 
 ## What I didn't build
 
-AMW has a rule, written down on 4 December after being applied unwritten: native first, extend second, build last. Faced with a need, the pilot checks whether Herdr, Claude Code or Codex already cover it, verifies it works in the installed version, reuses it, adapts it slightly if needed, and only builds what's missing.
+AMW has a rule, written down recently after being applied unwritten: native first, extend second, build last. Faced with a need, the pilot checks whether Herdr, Claude Code or Codex already cover it, verifies it works in the installed version, reuses it, adapts it slightly if needed, and only builds what's missing.
 
 | Need | Provided natively by | What AMW or my skills add |
 |---|---|---|
@@ -86,7 +86,7 @@ AMW has a rule, written down on 4 December after being applied unwritten: native
 | Roles, reserved decisions, preview sign-off | — | AMW's conventions, in `CLAUDE.md` and `AGENTS.md` |
 | Create, audit, onboard a project | — | my personal skill `/project-init` |
 
-One example of this split: Claude Code's `/advisor` feature. According to [its documentation](https://code.claude.com/docs/en/advisor.md), it lets Claude consult a second, usually stronger, model at key moments of a task; that second model receives the whole conversation and sends back advice. Claude decides when to call it, and the feature is still experimental. I built nothing around it: I only asked my pilot to consult it before escalating a mission it can't frame. It's a personal setting, outside AMW. <!-- À CONFIRMER (Xavier): wording of the thanks --> Thanks to [Jean-Noé Kollo](https://www.linkedin.com/in/jnkollo/) for pointing me to it.
+One example of this split: Claude Code's `/advisor` feature. According to [its documentation](https://code.claude.com/docs/en/advisor.md), it lets Claude consult a second, usually stronger, model at key moments of a task; that second model receives the whole conversation and sends back advice. Claude decides when to call it, and the feature is still experimental. I built nothing around it: I only asked my pilot to consult it before escalating a mission it can't frame. It's a personal setting, outside AMW. Thanks to [Jean-Noé Kollo](https://www.linkedin.com/in/jnkollo/) for pointing me to it.
 
 On the project that rebuilt the pilot window, this principle avoided seven families of development, from the command palette to the metrics store, and no dependency was added.
 
@@ -105,13 +105,13 @@ Two real missions, same workflow, different costs:
 
 The difference is visual taste: the workflow carries it to me, and I'm the one who settles it.
 
-And there's an irony I don't want to hide. On another Soufrière mission, mobile optimisation, I gave up on phone measurements to ship: "I don't want to redo tests". Three criteria stayed unverified, by my choice. An attention budget also pushes you to trade verification for time. <!-- À CONFIRMER (Xavier): OK to cite this example as "my budget pushed me to skip a check"? -->
+Another Soufrière mission, mobile optimisation, is an exception: a performance problem called for measurements on a real phone, and I set part of that check aside for a reason other than time. It meant plugging my phone in with USB debugging on, which amounts to giving full access to the device. I did it once, for the baseline, and preferred to leave it there: at delivery, I wrote "I don't want to redo tests". Three criteria stayed unverified, by my choice: load time and smoothness measured on the phone, and my own test on the phone.
 
 A decision reaches me in this form (simplified example):
 
 ```text
 Question         Merge the new home page?
-Recommendation   Yes, after your preview test on a phone.
+Recommendation   Yes, after your preview test.
 Alternative      Wait for the review of the Creole texts.
 Consequences     Yes: live tonight, provisional texts. Wait: one more day.
 Evidence         executor's report, Codex review, preview link
@@ -119,7 +119,7 @@ Evidence         executor's report, Codex review, preview link
 
 It's the format I'd reuse anywhere: one question, one recommendation, a single concrete alternative, what each option changes, and where to check.
 
-This format has a downside. Most of my answers are short approvals. The registry has no field saying whether I followed the recommendation; reading the texts, 18 of the 74 decisions that carry a recommendation explicitly record it as followed, and I found at least six cases where I changed the answer, from a scope revised after a preview to phone tests dropped. Two readings are possible: decisions arrive well prepared, or it's the complacency Parasuraman and Manzey describe, which affects experts too. What I keep against that risk: I test the preview myself before every merge, and a favourable review never counts as permission to merge. <!-- À CONFIRMER (Xavier): when you answer "I follow your recommendation", is it trust in prepared decisions, fatigue, or both? -->
+This format has a downside. Most of my answers are short approvals. The registry has no field saying whether I followed the recommendation; reading the texts, 18 of the 74 decisions that carry a recommendation explicitly record it as followed, and I found at least six cases where I changed the answer, from a scope revised after a preview to phone tests dropped. Two readings are possible: decisions arrive well prepared, or it's the complacency Parasuraman and Manzey describe, which affects experts too. What I keep against that risk: the rule is that I test the preview myself before every merge, and a favourable review never counts as permission to merge.
 
 The reviewer, for its part, doesn't trust the executor's report: it re-runs the checks on the exact version, offline. Of the 117 verdicts counted by script in the review log, 55 sent the work back for changes. The review cap is real: it was only exceeded on my decision.
 
@@ -151,11 +151,11 @@ The mechanisms that make it work are simple:
 - **A blocked agent goes up to the pilot**, which asks me; it never answers a permission or trust prompt by itself.
 - **Pending decisions** from every project are gathered in one place.
 
-On 3 December, the pilot logged my attention on six different projects in the same day; three or four on ordinary days.
+On one recent day, the pilot logged my attention on six different projects; three or four on ordinary days.
 
 Where does this attention go, across the portfolio? The log, kept by the pilot, sorts its entries by kind: decisions 221 minutes, reviews 130, framing 123, exchanges 69, manual fixes 39, setup 16. These are estimates written by the pilot, a Claude agent; I didn't time them. The pilot only writes an entry when it sees me step in: time spent looking at the screen without talking to it doesn't show up. These figures therefore show where the pilot calls on me most: first, to decide.
 
-An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry on 20 November and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) is an earlier case: a Claude Code then Codex workflow through Herdr, documented and merged in the repository on 12 November, two days before the pilot station, without being added to the registry.
+An existing project can join this portfolio without being rewritten. My personal skill `/project-init`, unpublished, has six modes: create a project, check it, update it, fix it, onboard it into the pilot (`onboard`) and list the onboarded projects. Onboarding reads the repository and the pilot's registries, checks that a missions folder exists, then writes only to the pilot's registries, append-only: it rewrites neither the project's instructions nor its history, pushes nothing and makes no decision. This blog existed long before AMW; it joined the registry less than a week after the pilot was set up, and its first mission ran the same day. [CKAD Dojo](https://github.com/TiPunchLabs/ckad-dojo) is an earlier case: a Claude Code then Codex workflow through Herdr, documented and merged in the repository two days before the pilot station, without being added to the registry.
 <!-- Variant A (if D1-CKAD = onboard): "CKAD Dojo, built before AMW, joined the registry on <date> via `/project-init onboard`: it keeps its conventions and gets a `docs/missions/` folder…" -->
 Onboarding still takes some adjustments: a project can keep its own review rules, and the step-by-step will be the subject of another episode.
 
@@ -163,13 +163,13 @@ Onboarding still takes some adjustments: a project can keep its own review rules
 
 ## A screen that shows what's waiting for me
 
-Rather than writing an interface, I customised Herdr App, Herdr's desktop application, with a layout and mods: the native-first rule, applied to the screen. The current layout has only been the default since 4 December; I have no usage hindsight to claim.
+Rather than writing an interface, I customised Herdr App, Herdr's desktop application, with a layout and mods: the native-first rule, applied to the screen. The current layout has only been the default for a very short time; I have no usage hindsight to claim.
 
 It serves one purpose: knowing what's waiting for me without watching every session. At the top of the window, an `ATTENTION · N` counter; a click opens the Attention Center, which lists everything waiting for me, project by project and mission by mission. Each decision appears with its question and the pilot's recommendation; the « Voir la décision » ("see the decision") button opens the rest: alternative, consequences and evidence. A notification appears once per new decision or new block.
 
 ![Herdr App's Attention Center open on this article's mission: ATTENTION · 4 header, a message from the pilot, then two pending decisions, on how to present CKAD Dojo and on the header image, each with its question, the pilot's recommendation and a « Voir la décision » button](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
 
-*The Attention Center while this article was being written, on 4 December 2026: a message from the pilot and two of the decisions waiting for me. Screenshot cropped to the Center's window; the interface is in French.*
+*The Attention Center while this article was being written: a message from the pilot and two of the decisions waiting for me. Screenshot cropped to the Center's window; the interface is in French.*
 
 Episode 1 showed the old layout, where only the followed mission surfaced its decision; today, every open mission feeds the same counter.
 
@@ -179,7 +179,7 @@ Episode 1 showed the old layout, where only the followed mission surfaced its de
 
 The loop is always the same: I use it, something bothers me, it becomes a mission, an executor does it, Codex reviews, I decide, and I use it again.
 
-The clearest example fits in one morning, on 2 December. I noticed that an executor's report was sitting there without anyone having processed it; hence a rule: executors signal the pilot themselves when they're done. When Codex tried to send that signal, it failed in its sandbox and asked for a permission no one can grant in my place. The pilot framed an AMW mission, I authorised it in one sentence, Codex reviewed twice, and I merged. The pilot logged about two minutes of my attention, estimated. I no longer have to relay that signal, and the permission stayed mine.
+The clearest example fits in one morning. I noticed that an executor's report was sitting there without anyone having processed it; hence a rule: executors signal the pilot themselves when they're done. When Codex tried to send that signal, it failed in its sandbox and asked for a permission no one can grant in my place. The pilot framed an AMW mission, I authorised it in one sentence, Codex reviewed twice, and I merged. The pilot logged about two minutes of my attention, estimated. I no longer have to relay that signal, and the permission stayed mine.
 
 Another example started a longer project. On a screenshot, I saw that the attention panel was hiding real waits: a Codex trust prompt, questions asked in the pilot's conversation. Its diagnosis: the panel can't be more truthful than the registry. An attention tool that lied about attention. That's what led to the layout in the previous section.
 
@@ -201,8 +201,6 @@ A fair comparison between Claude Code and Codex used directly, and through AMW, 
 
 The limits, as a list:
 
-- **Framing and capabilities**: an animation for the tales was stopped and archived without being delivered; the result moved pictures around without really animating them. <!-- À CONFIRMER (Xavier): OK to cite this failure and the cancelled tale? -->
-- **Abandonments**: a tale was cancelled on the very day it started, on my decision.
 - **Statuses**: in my own registry, archived or cancelled missions carry the status "done".
 - **Review reliability**: Codex works offline, sometimes without Docker; seven reviews were handed to a fallback Claude session, all started at my request according to the review log.
 - **Context and coordination**: an executor keeps its session until the mission ends, and the registry must stay up to date for the screen to tell the truth.
@@ -212,7 +210,7 @@ The limits, as a list:
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: on 4 December 2026, the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
+Agent Mission Workflow is built with agents: as I write, the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
 
 This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
 
@@ -225,10 +223,10 @@ I have no "before" measurement, so I go back over the five costs as I see them i
 - **Watching**: largely taken over, by the screen and by agents that signal their own state.
 - **Being interrupted**: grouped rather than removed, one notification per decision.
 - **Framing**: still mine, and heavier on creative work, as with the tales' home page.
-- **Verifying**: shared with the reviewer, and the cost I'm tempted to skip, as with the phone tests.
+- **Verifying**: shared with the reviewer; the preview test stays mine, and it's the biggest item logged on the glossary mission.
 - **Deciding**: kept on purpose, and the first item the pilot logs, without my knowing whether it's the biggest in real time.
 
-The hypothesis holds as a design constraint; I haven't proven it. What would change my mind: a baseline showing more than 20 %, or defects reaching production that I should have caught. <!-- À CONFIRMER (Xavier): your own answer to the title's question, today. -->
+My answer, today: I think so. But the hypothesis holds as a design constraint; I haven't proven it. What would change my mind: a baseline showing more than 20 %, or defects reaching production that I should have caught.
 
 What seems transferable to me, with or without these tools:
 
