@@ -73,7 +73,7 @@ I neither found nor fixed the bug. I decided.
 
 ### Several projects at once
 
-The registry holds 9 projects and 46 missions, 35 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
+When I wrote this article, the registry held 9 projects and 46 missions, 35 of them closed. Among those projects: GitHub Action Labs, my Creole tales ([contes-creole](/en/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/en/blog/laptop_bootstrap/), this blog, and Agent Mission Workflow itself. I no longer keep that list in my head: it lives in a file the pilot rereads.
 
 ### Working in parallel without collisions
 
@@ -95,11 +95,11 @@ During the GitHub Action Labs mission, the computer rebooted in the middle of th
 
 ## Herdr: what I see when I come back
 
-When I come back to the terminal, Herdr App shows the agents and their terminals, and my layout puts the pending decision above the active terminal, not in its scrollback. The mission, its decision and its criteria come from the workflow's files: Herdr knows nothing about my missions.
+When I come back to the terminal, Herdr App shows the agents and their terminals. My layout adds an `ATTENTION · N` counter at the top: a click opens the list of what's waiting for me, instead of searching for it in a terminal's scrollback. On the left, the running missions and the team; on the right, the followed mission's context and its acceptance criteria. The mission, its decisions and its criteria come from the workflow's files: Herdr knows nothing about my missions.
 
-![Herdr App with the Agent Mission Workflow layout: on the left the team (pilot and executor), in the middle this article's mission and its pending PUBLISH decision, on the right its eight criteria and the log; the pilot's terminal is masked](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
+![Herdr App with the Agent Mission Workflow layout: at the top the ATTENTION counter and the mission counters, on the left the running missions and the team (pilot, executor, editorial agent, Codex reviewer), on the right an article mission's context and its acceptance criteria still to do; the pilot's terminal is masked](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*The mission that produced this article: the publication decision waits above the pilot's terminal, masked here.*
+*The current layout, on the next episode's mission: what's waiting for me opens from the counter at the top. The pilot's terminal is masked here; the interface is in French.*
 
 ---
 
@@ -114,7 +114,7 @@ When I come back to the terminal, Herdr App shows the agents and their terminals
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: 20 of the repository's 24 commits carry a Claude model's signature, and the other four are merges. This article follows the same path: the pilot chose the mission and gathered the traces, a Claude Code executor wrote from those traces, and Codex reviewed. Publishing remains my decision.
+Agent Mission Workflow is built with agents: when this article was written, 20 of the repository's 24 commits carried a Claude model's signature, and the other four were merges. This article follows the same path: the pilot chose the mission and gathered the traces, a Claude Code executor wrote from those traces, and Codex reviewed. Publishing remains my decision.
 
 ---
 

@@ -73,7 +73,7 @@ Je n'ai ni trouvé ni corrigé le bug. J'ai décidé.
 
 ### Plusieurs projets en même temps
 
-Le registre compte 9 projets et 46 missions, dont 35 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
+Quand j'ai écrit cet article, le registre comptait 9 projets et 46 missions, dont 35 closes. Parmi ces projets : GitHub Action Labs, mes contes créoles ([contes-creole](/blog/contes_creole_pyebwa_a_konesans/)), [laptop-bootstrap](/blog/laptop_bootstrap/), ce blog, et Agent Mission Workflow lui-même. Je ne tiens plus cette liste dans ma tête : elle est dans un fichier que le pilote relit.
 
 ### Travailler en parallèle sans collisions
 
@@ -95,11 +95,11 @@ Pendant la mission de GitHub Action Labs, l'ordinateur a redémarré en plein mi
 
 ## Herdr : ce que je vois en revenant
 
-Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux, et ma mise en page place la décision en attente au-dessus du terminal actif, pas dans son défilement. La mission, sa décision et ses critères viennent des fichiers du workflow : Herdr ne sait rien de mes missions.
+Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux. Ma mise en page ajoute en haut un compteur `ATTENTION · N` : un clic ouvre la liste de ce qui m'attend, au lieu de la chercher dans le défilement d'un terminal. À gauche, les missions en cours et l'équipe ; à droite, le contexte de la mission suivie et ses critères de validation. La mission, ses décisions et ses critères viennent des fichiers du workflow : Herdr ne sait rien de mes missions.
 
-![Herdr App avec la mise en page d'Agent Mission Workflow : à gauche l'équipe (pilote et exécutant), au centre la mission de cet article et sa décision PUBLISH en attente, à droite ses huit critères et le journal ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
+![Herdr App avec la mise en page d'Agent Mission Workflow : en haut le compteur ATTENTION et les compteurs de missions, à gauche les missions en cours et l'équipe (pilote, exécutant, agent éditorial, relecteur Codex), à droite le contexte d'une mission d'article et ses critères de validation encore à faire ; le terminal du pilote est masqué](/images/posts/agent_mission_workflow_quand_une_mission_a_besoin_de_moi-herdr.png)
 
-*La mission qui a produit cet article : la décision de publication attend au-dessus du terminal du pilote, masqué ici.*
+*La mise en page actuelle, sur la mission de l'épisode suivant : ce qui m'attend s'ouvre depuis le compteur en haut. Le terminal du pilote est masqué ici.*
 
 ---
 
@@ -114,7 +114,7 @@ Quand je reviens au terminal, Herdr App affiche les agents et leurs terminaux, e
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : 20 des 24 commits du dépôt portent la signature d'un modèle Claude, les quatre autres sont des fusions. Cet article suit le même chemin : le pilote a choisi la mission et rassemblé les traces, un exécutant Claude Code a rédigé à partir de ces traces, et Codex a relu. La publication, elle, reste ma décision.
+Agent Mission Workflow est construit avec des agents : à l'écriture de cet article, 20 des 24 commits du dépôt portaient la signature d'un modèle Claude, les quatre autres étaient des fusions. Cet article suit le même chemin : le pilote a choisi la mission et rassemblé les traces, un exécutant Claude Code a rédigé à partir de ces traces, et Codex a relu. La publication, elle, reste ma décision.
 
 ---
 

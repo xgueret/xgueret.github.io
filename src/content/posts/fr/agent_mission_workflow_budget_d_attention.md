@@ -24,7 +24,7 @@ seriesOrder: 2
 
 Quand j'ai installé mon poste de pilotage, son premier commit contenait déjà une règle : mon temps actif sur une mission doit rester sous 20 % de ce qu'il serait sans le workflow. Je faisais déjà travailler Claude Code avec une relecture par Codex ; ce que le poste de pilotage a changé, c'est qu'un agent pilote s'est mis à cadrer et distribuer les missions, et que cette limite est devenue une contrainte écrite. Cette règle, je l'ai fixée moi-même : je voulais que les agents soient le plus autonomes possible.
 
-Le registre compte 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
+Quand j'ai commencé cet article, le registre comptait 12 projets, 82 missions, dont 74 depuis l'installation du pilote, et 142 décisions enregistrées. La règle a façonné l'outil. Je ne sais toujours pas si elle est tenue : je n'ai qu'une seule mesure de référence.
 
 La question de cet épisode : quand des agents travaillent en parallèle sur plusieurs projets, où part mon attention, et quelle part un workflow peut-il en reprendre sans que je perde la main ? Je la traite comme une hypothèse, pas comme un résultat. Pour ce qu'est Agent Mission Workflow (AMW) et ses rôles, l'[épisode 1](/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) suffit.
 
@@ -164,13 +164,13 @@ L'inscription demande quand même des ajustements : un projet peut garder ses pr
 
 Plutôt que d'écrire une interface, j'ai personnalisé Herdr App, l'application de bureau de Herdr, avec une mise en page et des modules : c'est la règle du natif d'abord, appliquée à l'écran. La mise en page actuelle est trop neuve pour que je revendique un recul d'usage.
 
-Elle sert à une chose : savoir ce qui m'attend sans surveiller chaque session. En haut de la fenêtre, un compteur `ATTENTION · N` ; un clic ouvre le centre d'attention, qui liste tout ce qui m'attend, projet par projet et mission par mission. Chaque décision y apparaît avec sa question et la recommandation du pilote ; le bouton « Voir la décision » ouvre le reste : alternative, conséquences et preuves. Une notification apparaît une fois par nouvelle décision ou nouveau blocage.
+Elle sert à une chose : savoir ce qui m'attend sans surveiller chaque session. En haut de la fenêtre, un compteur `ATTENTION · N` ; un clic ouvre le centre d'attention, qui liste tout ce qui m'attend, projet par projet et mission par mission. Chaque décision y apparaît avec sa question et la recommandation du pilote ; le bouton « Voir la décision » ouvre le reste : alternative, conséquences et preuves. Une notification apparaît une fois par nouvelle décision, nouveau blocage ou nouveau message du pilote.
 
-![Centre d'attention de Herdr App ouvert sur la mission de cet article : en-tête ATTENTION · 4, un message du pilote, puis deux décisions en attente, sur la présentation de CKAD Dojo et sur l'image d'en-tête, chacune avec sa question, la recommandation du pilote et un bouton « Voir la décision »](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
+![Centre d'attention de Herdr App ouvert sur la mission de cet article : en-tête ATTENTION · 1, puis la décision PUBLISH en attente, publier l'épisode 2 et la mise à jour de l'épisode 1, avec la recommandation du pilote et un bouton « Voir la décision »](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
 
-*Le centre d'attention pendant la rédaction de cet article : un message du pilote et deux des décisions qui m'attendaient. Capture recadrée sur la fenêtre du centre.*
+*La décision qui m'attend à la fin de la mission de cet article : publier ou non. Capture recadrée sur la fenêtre du centre.*
 
-L'épisode 1 montrait l'ancienne mise en page, où seule la mission suivie remontait sa décision ; aujourd'hui, toutes les missions ouvertes alimentent le même compteur.
+L'ancienne mise en page ne remontait que la décision de la mission suivie ; maintenant, toutes les missions ouvertes alimentent le même compteur.
 
 ---
 
@@ -190,7 +190,7 @@ Ce n'est pas un système qui s'améliore tout seul : chaque évolution passe par
 
 ## Mesurer plutôt que promettre
 
-Ce qui existe : un journal d'attention de 315 entrées, environ 600 minutes, toutes estimées par le pilote ; le compte des relectures et de leurs verdicts ; les décisions ; un panneau de statistiques qui calcule ce qu'il peut et affiche la liste de ce qu'il ne peut pas calculer.
+Ce qui existe : un journal d'attention (315 entrées quand j'ai commencé cet article, environ 600 minutes, toutes estimées par le pilote) ; le compte des relectures et de leurs verdicts ; les décisions ; un panneau de statistiques, ouvert d'un clic sur les compteurs de l'en-tête, qui calcule ce qu'il peut et affiche la liste de ce qu'il ne peut pas calculer.
 
 Ce qui manque : une mesure de référence (je n'en ai qu'une, pour une seule mission), des durées de mission (le registre n'a pas d'horodatage de début et de fin), le coût et les tokens (aucun journal). Un protocole pour mesurer mon attention réelle est écrit ; il n'a jamais été lancé.
 
@@ -209,7 +209,7 @@ Les limites, en une liste :
 
 ## Le rôle du vibecoding dans ce projet
 
-Agent Mission Workflow est construit avec des agents : le dépôt compte 92 commits, tous les commits hors fusion portent la signature d'un modèle Claude, et ses 18 pull requests ont été fusionnées sur ma décision.
+Agent Mission Workflow est construit avec des agents : quand j'ai commencé cet article, le dépôt comptait 92 commits, tous les commits hors fusion portaient la signature d'un modèle Claude, et ses 18 pull requests avaient été fusionnées sur ma décision.
 
 Cet article a suivi le même chemin, comme une mission AMW : le pilote l'a cadré, un exécutant Claude Code a rassemblé les preuves et rédigé, un second agent s'est occupé de la ligne éditoriale, et Codex a relu. La leçon de l'épisode 1 tient toujours : son premier jet était « trop technique, trop détaillé ». La direction éditoriale et la publication restent mes décisions.
 

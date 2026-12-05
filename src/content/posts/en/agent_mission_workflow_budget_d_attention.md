@@ -24,7 +24,7 @@ seriesOrder: 2
 
 When I set up my pilot station, its first commit already held a rule: my active time on a mission must stay under 20 % of what it would be without the workflow. I was already running Claude Code with Codex reviews; what the pilot station changed was that a pilot agent started framing and handing out missions, and that this limit became a written constraint. I set that rule myself: I wanted the agents to be as autonomous as possible.
 
-The registry holds 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
+When I started this article, the registry held 12 projects, 82 missions, 74 of them since the pilot was set up, and 142 recorded decisions. The rule shaped the tool. I still don't know whether it holds: I have a single baseline measurement.
 
 The question of this episode: when agents work in parallel on several projects, where does my attention go, and how much of it can a workflow take over without me losing control? I treat it as a hypothesis, not as a result. For what Agent Mission Workflow (AMW) is and its roles, [episode 1](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/) is enough.
 
@@ -164,13 +164,13 @@ Onboarding still takes some adjustments: a project can keep its own review rules
 
 Rather than writing an interface, I customised Herdr App, Herdr's desktop application, with a layout and mods: the native-first rule, applied to the screen. The current layout is too new for me to claim any usage hindsight.
 
-It serves one purpose: knowing what's waiting for me without watching every session. At the top of the window, an `ATTENTION · N` counter; a click opens the Attention Center, which lists everything waiting for me, project by project and mission by mission. Each decision appears with its question and the pilot's recommendation; the « Voir la décision » ("see the decision") button opens the rest: alternative, consequences and evidence. A notification appears once per new decision or new block.
+It serves one purpose: knowing what's waiting for me without watching every session. At the top of the window, an `ATTENTION · N` counter; a click opens the Attention Center, which lists everything waiting for me, project by project and mission by mission. Each decision appears with its question and the pilot's recommendation; the « Voir la décision » ("see the decision") button opens the rest: alternative, consequences and evidence. A notification appears once per new decision, new block or new message from the pilot.
 
-![Herdr App's Attention Center open on this article's mission: ATTENTION · 4 header, a message from the pilot, then two pending decisions, on how to present CKAD Dojo and on the header image, each with its question, the pilot's recommendation and a « Voir la décision » button](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
+![Herdr App's Attention Center open on this article's mission: ATTENTION · 1 header, then the pending PUBLISH decision, publishing episode 2 and the episode 1 update, with the pilot's recommendation and a « Voir la décision » button](/images/posts/agent_mission_workflow_budget_d_attention-attention.png)
 
-*The Attention Center while this article was being written: a message from the pilot and two of the decisions waiting for me. Screenshot cropped to the Center's window; the interface is in French.*
+*The decision waiting for me at the end of this article's mission: publish or not. Screenshot cropped to the Center's window; the interface is in French.*
 
-Episode 1 showed the old layout, where only the followed mission surfaced its decision; today, every open mission feeds the same counter.
+The old layout surfaced only the followed mission's decision; now, every open mission feeds the same counter.
 
 ---
 
@@ -190,7 +190,7 @@ It's not a system that improves by itself: every change goes through me.
 
 ## Measuring rather than promising
 
-What exists: an attention log of 315 entries, about 600 minutes, all estimated by the pilot; the count of reviews and their verdicts; the decisions; a statistics panel that computes what it can and lists what it can't.
+What exists: an attention log (315 entries when I started this article, about 600 minutes, all estimated by the pilot); the count of reviews and their verdicts; the decisions; a statistics panel, opened by clicking the header counters, that computes what it can and lists what it can't.
 
 What's missing: a baseline (I have only one, for a single mission), mission durations (the registry has no start and end timestamps), cost and tokens (no log). A protocol for measuring my real attention is written; it has never been run.
 
@@ -209,7 +209,7 @@ The limits, as a list:
 
 ## The role of vibecoding in this project
 
-Agent Mission Workflow is built with agents: the repository holds 92 commits, every non-merge commit carries the signature of a Claude model, and its 18 pull requests were merged on my decision.
+Agent Mission Workflow is built with agents: when I started this article, the repository held 92 commits, every non-merge commit carried the signature of a Claude model, and its 18 pull requests had been merged on my decision.
 
 This article followed the same path, as an AMW mission: the pilot framed it, a Claude Code executor gathered the evidence and wrote, a second agent handled the editorial line, and Codex reviewed. Episode 1's lesson still holds: its first draft was "too technical, too detailed". Editorial direction and publication remain my decisions.
 
