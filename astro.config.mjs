@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://xgueret.github.io',
+  trailingSlash: 'always',
   redirects: {
     '/posts': '/blog/',
     '/posts/[...slug]': '/blog/[...slug]',
