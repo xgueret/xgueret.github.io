@@ -4,6 +4,7 @@
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 DIST_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
@@ -122,7 +123,8 @@ def main() -> None:
             if re.fullmatch(r"/(en/)?blog/[^/?]+", link):
                 log_error(f"{rel}: Article link without trailing slash → {link}")
                 slashless += 1
-            local_path = DIST_DIR / link.lstrip("/")
+            # Percent-encoded hrefs (category names with spaces) name the decoded path on disk.
+            local_path = DIST_DIR / urllib.parse.unquote(link).lstrip("/")
 
             # Check: exact file, directory with index.html, or path/index.html
             if local_path.is_file():
