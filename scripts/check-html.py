@@ -4,6 +4,7 @@
 import json
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 DIST_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
@@ -108,6 +109,7 @@ def main() -> None:
 
     broken = 0
     checked = 0
+    slashless = 0
 
     for file in html_files:
         rel = str(file.relative_to(DIST_DIR))
@@ -116,7 +118,13 @@ def main() -> None:
         links = set(re.findall(r'href="(/[^"#]*)"', content))
         for link in sorted(links):
             checked += 1
-            local_path = DIST_DIR / link.lstrip("/")
+            # Article URLs end in a slash; without it GitHub Pages answers
+            # with a 301 before serving the page.
+            if re.fullmatch(r"/(en/)?blog/[^/?]+", link):
+                log_error(f"{rel}: Article link without trailing slash → {link}")
+                slashless += 1
+            # Percent-encoded hrefs (category names with spaces) name the decoded path on disk.
+            local_path = DIST_DIR / urllib.parse.unquote(link).lstrip("/")
 
             # Check: exact file, directory with index.html, or path/index.html
             if local_path.is_file():
@@ -132,6 +140,8 @@ def main() -> None:
 
     if broken == 0:
         log_ok(f"All {checked} internal links valid")
+    if slashless == 0:
+        log_ok("All article links end with a trailing slash")
 
     # --- Summary ---
     print(f"\n{GREEN}=== Summary ==={NC}")
