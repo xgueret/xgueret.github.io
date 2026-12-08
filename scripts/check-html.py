@@ -108,14 +108,23 @@ def main() -> None:
 
     broken = 0
     checked = 0
+    slashless = 0
 
     for file in html_files:
         rel = str(file.relative_to(DIST_DIR))
         content = file.read_text(encoding="utf-8", errors="replace")
+        # Astro's meta-refresh stubs for the `redirects` map carry their target
+        # verbatim; they are judged with the redirects, not as article links.
+        is_redirect_stub = 'http-equiv="refresh"' in content
 
         links = set(re.findall(r'href="(/[^"#]*)"', content))
         for link in sorted(links):
             checked += 1
+            # Article URLs end in a slash; without it GitHub Pages answers
+            # with a 301 before serving the page.
+            if not is_redirect_stub and re.fullmatch(r"/(en/)?blog/[^/?]+", link):
+                log_error(f"{rel}: Article link without trailing slash → {link}")
+                slashless += 1
             local_path = DIST_DIR / link.lstrip("/")
 
             # Check: exact file, directory with index.html, or path/index.html
@@ -132,6 +141,8 @@ def main() -> None:
 
     if broken == 0:
         log_ok(f"All {checked} internal links valid")
+    if slashless == 0:
+        log_ok("All article links end with a trailing slash")
 
     # --- Summary ---
     print(f"\n{GREEN}=== Summary ==={NC}")
