@@ -34,17 +34,18 @@ export function localizedPath(locale: Locale, path: string): string {
   const prefix = localePrefix(locale);
 
   // Category slugs are translated names, so they cannot be carried across
-  // locales as-is. Unknown categories fall back to the category index rather
-  // than to a dead link.
-  const category = clean.match(/^categories\/(.+?)\/?$/);
+  // locales as-is. A trailing page number (`categories/<slug>/2/`) is kept, so
+  // page N maps to page N. Unknown categories fall back to the category index
+  // rather than to a dead link.
+  const category = clean.match(/^categories\/([^/]+)(?:\/(\d+))?\/?$/);
   if (category) {
     const translated = translateCategorySlug(
       decodeURIComponent(category[1]),
       locale
     );
-    return translated === undefined
-      ? `${prefix}/categories/`
-      : `${prefix}/categories/${translated}/`;
+    if (translated === undefined) return `${prefix}/categories/`;
+    const page = category[2] ? `${category[2]}/` : '';
+    return `${prefix}/categories/${translated}/${page}`;
   }
 
   return `${prefix}/${clean}`;
