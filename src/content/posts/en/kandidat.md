@@ -141,7 +141,7 @@ The deployment targets a **dockhost** VM on my Proxmox homelab. The process is f
 Developer → GitLab CI → Bastion (runner) → Ansible → Dockhost (container)
 ```
 
-No cloud deployment. Everything runs on my local infrastructure, managed like a real production environment. If you want to learn more about this setup, I wrote a detailed article about [my homelab](/en/posts/homelab/).
+No cloud deployment. Everything runs on my local infrastructure, managed like a real production environment. If you want to learn more about this setup, I wrote a detailed article about [my homelab](/en/blog/homelab/).
 
 ### Infrastructure as Code
 
