@@ -6,6 +6,8 @@ Thumbs.db
 .vscode/
 .idea/
 .claude/
+# .claude/skills/blog-article-writer/ is tracked anyway (git add -f): keeping it ignored stops
+# Tailwind v4 source detection from scanning the skill and emitting classes into the site CSS.
 CLAUDE.md
 *.swp
 *.swo
