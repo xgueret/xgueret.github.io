@@ -139,7 +139,6 @@ Pick from these categories:
 - **Tech stack**: #Python, #Docker, #Kubernetes, #Ansible, #Terraform, #React, #TypeScript
 - **Concepts**: #OpenSource, #LocalFirst, #IA, #Automation, #CICD
 - **Personal brand**: #Guadeloupe, #Homelab, #Vibecoding
-- **Job-related** (when relevant): #RechercheDEmploi, #DevOpsEngineer
 
 Rules:
 - Always include the primary technology

@@ -196,4 +196,4 @@ This section tracks adjustments based on user feedback. Update here when the use
 - **2026-02**: Initial style guide created from 13 published articles
 - Vibecoding sections are standard for all projects built with AI assistance
 - FR articles trend toward longer, narrative-driven formats in 2025-2026
-- **2026-12** (owner rule): no calendar dates and no chronology markers (« le 14 novembre », « trois semaines plus tard », « récemment ») in the prose; state facts naturally, keep a time marker only when the time relation is the point; dates live in the mission evidence; the frontmatter `date` and a cited study's year are fine
+- **2026-12** (owner rule): no calendar dates and no chronology markers (« le 14 novembre », « trois semaines plus tard », « récemment ») in the prose; state facts naturally, keep a time marker only when the time relation is the point; the frontmatter `date` and a cited study's year are fine
