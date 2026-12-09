@@ -11,7 +11,7 @@ Three article types based on observed patterns. Choose the closest match, then a
 ## Type 1: Project Showcase
 
 For: open-source projects, personal projects, tools built by Xavier.
-Length: 800-2500 words. Categories: typically `github` + `vibecoding`.
+Length: 800-2500 words. Categories: typically `Projets Personnels` / `Personal Projects`, plus `github` for open source and `vibecoding` when built with AI.
 
 ### Structure
 
@@ -56,7 +56,7 @@ Published openings. The personal ones are real stories Xavier told; reuse that s
 ## Type 2: Tutorial
 
 For: step-by-step guides, installation procedures, configuration walkthroughs.
-Length: 800-3500 words. Categories: typically `tutorial` or `Tutoriels`.
+Length: 800-3500 words. Categories: typically `Tutoriels` / `Tutorials`, plus the topic (`DevOps`, `Intelligence Artificielle`…).
 
 ### Structure
 
@@ -95,7 +95,7 @@ What was accomplished. Next steps. Resource links.
 ## Type 3: Quick Tip
 
 For: single-concept posts, tool discoveries, quick solutions.
-Length: 300-800 words. Categories: typically `linux`, `tutorial`, or topic-specific.
+Length: 300-800 words. Categories: typically `Tutoriels` / `Tutorials`, plus the topic.
 
 ### Structure
 

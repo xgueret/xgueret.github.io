@@ -1,6 +1,6 @@
 # Social Posts Style Guide
 
-Generate LinkedIn and X (Twitter) posts to promote articles published on xgueret.github.io.
+Generate LinkedIn and X (Twitter) posts to promote articles published on the blog. Article URLs: `https://xgueret.tipunchlabs.fr/blog/<slug>/` (FR) and `https://xgueret.tipunchlabs.fr/en/blog/<slug>/` (EN).
 
 ## Table of Contents
 - [General Voice](#general-voice)
@@ -71,7 +71,7 @@ J'ai construit **Kandidat** — une application web locale de suivi de candidatu
 
 Le projet est déployé sur mon homelab via un pipeline GitLab CI complet : lint, tests (81% de couverture), build Docker, déploiement Ansible. Tout est documenté et versionné, y compris l'infra (Terraform).
 
-📝 Article complet : https://xgueret.github.io/posts/kandidat/
+📝 Article complet : https://xgueret.tipunchlabs.fr/blog/kandidat/
 
 #DevOps #Python #OpenSource #Guadeloupe #IA
 ```
@@ -116,7 +116,7 @@ Le projet est déployé sur mon homelab via un pipeline GitLab CI complet : lint
 ```
 J'ai construit Kandidat — un tracker de candidatures local avec adaptation de CV par IA, pipeline CI/CD GitLab et déploiement Ansible sur mon homelab.
 
-https://xgueret.github.io/posts/kandidat/
+https://xgueret.tipunchlabs.fr/blog/kandidat/
 
 #DevOps #Python #OpenSource
 ```
@@ -126,7 +126,7 @@ https://xgueret.github.io/posts/kandidat/
 ```
 Built Kandidat — a local job application tracker with AI-powered CV adaptation, GitLab CI/CD pipeline, and Ansible deployment to my homelab.
 
-https://xgueret.github.io/en/posts/kandidat/
+https://xgueret.tipunchlabs.fr/en/blog/kandidat/
 
 #DevOps #Python #OpenSource
 ```

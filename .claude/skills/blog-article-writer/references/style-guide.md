@@ -1,6 +1,6 @@
 # Xavier GUERET — Writing Style Guide
 
-This guide captures the writing style observed across 13 published articles (2024–2026). It evolves over time based on user feedback.
+This guide captures the writing style observed across the published articles (`src/content/posts/`). It evolves over time based on user feedback.
 
 ## Table of Contents
 - [Overall Voice](#overall-voice)

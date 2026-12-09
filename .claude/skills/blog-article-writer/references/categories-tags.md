@@ -1,6 +1,6 @@
 # Categories & Tags Reference
 
-Complete mapping of all categories and tags used on xgueret.github.io, with FR↔EN equivalents.
+Categories and tags used on the blog, with FR↔EN equivalents.
 
 ## Table of Contents
 - [Categories](#categories)
@@ -9,48 +9,46 @@ Complete mapping of all categories and tags used on xgueret.github.io, with FR�
 
 ## Categories
 
+### Source of truth
+
+The allowed categories are the FR/EN pairs in `CATEGORY_PAIRS` (`src/i18n/categories.ts`). Category slugs are the lowercased names, so a category that differs between FR and EN must be listed there, or the language switcher links to a 404. The build fails (`assertCategoriesMapped`) when a published post uses a category with no pair. Adding a pair is a site-code change: ask the user first.
+
 ### Bilingual Mapping
 
 | FR | EN | When to use |
 |----|-----|-------------|
-| `github` | `github` | Open-source project hosted on GitHub |
-| `tutorial` | `tutorial` | Step-by-step technical how-to |
-| `vibecoding` | `vibecoding` | Project built with AI coding tools (Claude Code, Cursor, Copilot) |
-| `linux` | `linux` | Linux-specific tips or tools |
-| `ansible` | `ansible` | Ansible-focused content |
-| `Tutoriels` | `Tutorials` | Broad tutorial category (used for multi-part guides) |
-| `Intelligence Artificielle` | `Artificial Intelligence` | AI/ML-focused content |
-| `Guides Pratiques` | `Practical Guides` | Hands-on practical guides |
-| `Développement` | `Development` | Software development topics |
-| `DevOps` | `DevOps` | DevOps practices, CI/CD, infrastructure |
+| `Tutoriels` | `Tutorials` | Step-by-step technical how-to (the most used category) |
 | `Projets Personnels` | `Personal Projects` | Personal side projects |
+| `Intelligence Artificielle` | `Artificial Intelligence` | AI/LLM-focused content |
+| `DevOps` | `DevOps` | DevOps practices, CI/CD, infrastructure |
+| `vibecoding` | `vibecoding` | Project built with AI coding tools (Claude Code, Codex, Cursor) |
+| `github` | `github` | Open-source project hosted on GitHub |
+| `Du token au chatbot` | `From Token to Chatbot` | Series category (LLM course) |
+| `Hermes Agent` | `Hermes Agent` | Series category |
+| `Culture et IA` | `Culture and AI` | Series category |
 
-### Category Usage (by frequency)
+Rows are ordered by current usage, most used first. For live counts:
 
-1. **github** (4 articles): managerepo, localcompute, homelab, good-points, ckad-dojo
-2. **tutorial** (4 articles): portainer, openwebui_llama3, pre_commit_hook, vscode_continue_ollama
-3. **vibecoding** (4 articles): email_analysis_assistant, good-points, cv_converter, ckad-dojo
-4. **linux** (1): pdfseparate
-5. **ansible** (1): ansible_bash_autocompletion
-6. **Tutoriels/Tutorials** (1): email_analysis_assistant
-7. **Intelligence Artificielle/Artificial Intelligence** (1): email_analysis_assistant
-8. **Guides Pratiques/Practical Guides** (1): email_analysis_assistant
-9. **Développement/Development** (1): cv_converter
-10. **DevOps** (1): cv_converter
-11. **Projets Personnels/Personal Projects** (1): cv_converter
+```bash
+grep -h -A6 '^categories:' src/content/posts/fr/*.md | grep '^  - ' | sort | uniq -c | sort -rn
+```
 
 ### Multi-category Articles
 
-Articles can have 1-4 categories. Examples:
-- **email_analysis_assistant**: Tutoriels, Intelligence Artificielle, Guides Pratiques, vibecoding
-- **cv_converter**: Développement, DevOps, Projets Personnels, vibecoding
-- **good-points**: github, vibecoding
-- **ckad-dojo**: github, vibecoding
-- **pdfseparate**: linux (single category)
+Articles have 1-4 categories, typically a type plus a topic. Examples:
+- **email_analysis_assistant**: `Tutoriels`, `Intelligence Artificielle`, `vibecoding`
+- **llm-02-attention-comment-les-mots-se-parlent**: `Du token au chatbot`, `Tutoriels`, `Intelligence Artificielle`
+- **ckad-dojo**: `github`, `vibecoding`
 
 ## Tags
 
-### Complete Tag Inventory
+### Tag Inventory (sample)
+
+A sample of tags in use, not a complete list. For the live list:
+
+```bash
+grep -h -A10 '^tags:' src/content/posts/fr/*.md | grep '^  - ' | sort | uniq -c | sort -rn
+```
 
 #### Infrastructure & DevOps
 | Tag | Case | Used in |
@@ -137,20 +135,19 @@ Most tags are identical in both languages. Exceptions:
 
 ### Category Assignment
 
-1. **Is it a GitHub project?** → add `github`
-2. **Is it a step-by-step guide?** → add `tutorial`
-3. **Was it built with AI tools?** → add `vibecoding`
-4. **Is it about AI/ML?** → add `Intelligence Artificielle` / `Artificial Intelligence`
+1. **Is it a step-by-step guide?** → `Tutoriels` / `Tutorials`
+2. **Is it a personal side project?** → `Projets Personnels` / `Personal Projects`
+3. **Is it an open-source project on GitHub?** → add `github`
+4. **Is it about AI/LLMs?** → add `Intelligence Artificielle` / `Artificial Intelligence`
 5. **Is it about DevOps practices?** → add `DevOps`
-6. **Is it a personal side project?** → add `Projets Personnels` / `Personal Projects`
-7. **Is it about software development?** → add `Développement` / `Development`
-8. **Is it Linux-specific?** → add `linux`
-9. **Is it Ansible-specific?** → add `ansible`
+6. **Was it built with AI coding tools?** → add `vibecoding`
+7. **Is it an episode of a series that has its own category?** → add the series category (and set `series`/`seriesOrder`, see SKILL.md)
+8. **None fits?** → propose a new category to the user, with its FR/EN pair for `CATEGORY_PAIRS`
 
 Typical combos:
-- Open-source project built with AI → `github` + `vibecoding`
-- Tutorial about AI tools → `Tutoriels` + `Intelligence Artificielle` + `Guides Pratiques` + `vibecoding`
-- DevOps personal project → `Développement` + `DevOps` + `Projets Personnels`
+- Open-source project built with AI → `Projets Personnels` + `github` + `vibecoding`
+- Tutorial about AI tools → `Tutoriels` + `Intelligence Artificielle`
+- Series episode → series category + `Tutoriels` + topic
 
 ### Tag Assignment
 

@@ -13,7 +13,7 @@ description: >
 
 # Blog Article Writer
 
-Generate blog articles for xgueret.github.io in FR + EN with correct frontmatter, style, and structure.
+Generate blog articles for xgueret.github.io (served at https://xgueret.tipunchlabs.fr) in FR + EN with correct frontmatter, style, and structure.
 
 ## Inputs
 
@@ -33,6 +33,7 @@ The user provides one of:
 7. **Generate image prompt file** in `/tmp/<slug>-image-prompt.md` — see [Image Prompt Generation](#image-prompt-generation)
 8. **Output both article files** to `src/content/posts/fr/<slug>.md` and `src/content/posts/en/<slug>.md`
 9. **Generate social media posts** in `/tmp/<slug>-social-posts.md` — see [Social Media Posts](#social-media-posts)
+10. **Verify** once the header image is in place — see [Final Checks](#final-checks)
 
 ## Frontmatter Template
 
@@ -49,26 +50,41 @@ categories:
   - "<category1>"
   - "<category2>"
 image: "/images/posts/<slug>.png"
+imageAlt: "<what the image shows>"   # optional, falls back to the title
 draft: false
+toc: true                 # optional
+series: "<series name>"   # optional, see Series
+seriesOrder: 1            # optional, see Series
 ---
 ```
 
 Rules:
 - `date`: today's date unless specified
 - `author`: always "Xavier GUERET"
-- `image`: always `/images/posts/<slug>.png` — remind user to add the image
+- `image`: always `/images/posts/<slug>.png` — remind user to add the image; `check-articles.py` fails while the file is missing
 - `draft: false` by default, set to `true` if user asks
 - NO `slug` field in frontmatter (causes duplicate collection IDs in Astro v5)
 - NO `toc` field unless the article has 5+ sections
+- The schema is `src/content/config.ts` (`posts` collection): any other field is ignored or rejected
 
 ## Category Assignment
 
-Read [references/categories-tags.md](references/categories-tags.md) for the full mapping. Quick rules:
-- GitHub/open-source project → `github`
-- Step-by-step how-to → `tutorial` (FR: `tutorial`, EN: `tutorial`)
-- Built with AI tools → add `vibecoding`
-- DevOps tooling → `DevOps`
-- Categories are **bilingual**: some stay the same (github, tutorial, vibecoding, DevOps), others are translated
+Read [references/categories-tags.md](references/categories-tags.md) for the mapping. Quick rules:
+- The allowed categories are the pairs in `CATEGORY_PAIRS` (`src/i18n/categories.ts`); FR posts use the FR name, EN posts the EN name (`Tutoriels` ↔ `Tutorials`)
+- Step-by-step how-to → `Tutoriels` / `Tutorials`
+- Personal project → `Projets Personnels` / `Personal Projects`; open source on GitHub → add `github`
+- About AI/LLMs → `Intelligence Artificielle` / `Artificial Intelligence`
+- DevOps practices or tooling → `DevOps`
+- Built with AI coding tools → add `vibecoding`
+- A **new category** needs its FR/EN pair added to `CATEGORY_PAIRS` (lowercase, as `cat.toLowerCase()` gives it), otherwise the build fails (`assertCategoriesMapped`). Adding the pair is a site-code change: ask the user first
+
+## Series
+
+A post that belongs to a series sets `series` and `seriesOrder`:
+- `series`: the series name in the post's language (FR `"Du token au chatbot"`, EN `"From Token to Chatbot"`); the value must be identical across the episodes of one locale, since episodes are grouped by exact match (`src/utils/series.ts`)
+- `seriesOrder`: the episode number, same in FR and EN
+- Existing series: list them with `grep -h '^series:' src/content/posts/fr/*.md | sort | uniq -c`
+- A series name is often also a category (then it needs its `CATEGORY_PAIRS` pair), but not always (`Agent Mission Workflow` is a series only)
 
 ## Tag Assignment
 
@@ -113,93 +129,52 @@ When applicable, add a `## Le rôle du vibecoding dans ce projet` / `## The role
 
 ## File Naming
 
-- Slug: lowercase, underscores for spaces: `my_new_article.md`
-- Same slug for FR and EN versions
+- The file name is the slug and the URL: `src/content/posts/fr/<slug>.md` → `/blog/<slug>/`, `src/content/posts/en/<slug>.md` → `/en/blog/<slug>/`
+- **Same file name in FR and EN** — that is what pairs the two versions; `check-articles.py` fails on an unpaired file
+- Lowercase ASCII, no accents; words joined by underscores by default (`my_new_article.md`, the most common form on the blog); inside a series that already uses hyphens, follow the series (`llm-04-<title>.md`)
+- Never rename a published file: it changes its URL
 - Match image filename to slug
 
 ## Image Prompt Generation
 
 After writing both articles, generate a prompt file at `/tmp/<slug>-image-prompt.md` for creating the header image. Read [references/image-prompts.md](references/image-prompts.md) for the complete guide.
 
-**Principe fondamental : l'image doit raconter visuellement le contenu de l'article.** Un lecteur qui voit l'image doit immédiatement comprendre de quoi parle l'article, avant même de lire le titre.
+**Core principle: the image must tell the article's content visually.** A reader who sees the image should understand what the article is about before reading the title.
 
-### Process de création du prompt
+### Building the prompt
 
-1. **Relire l'article écrit** et identifier :
-   - Le sujet principal (quel outil, quel projet, quel problème résolu)
-   - Les 3-5 concepts clés (technologies, actions, résultats)
-   - Les métaphores ou analogies utilisées dans le texte
-   - Le "moment fort" de l'article (ce qui le rend intéressant)
-2. **Traduire chaque concept en élément visuel concret** :
-   - Outil/technologie → icône ou représentation reconnaissable (ex: Kubernetes → wheel logo + pods, Gmail → enveloppes rouges, Firebase → flamme)
-   - Action/processus → flèches, pipelines, transformations visuelles (ex: conversion HTML→PDF → document à gauche, flèche, document à droite)
-   - Résultat/impact → élément central mis en valeur (ex: shield pour sécurité, checkmark pour validation, dashboard pour monitoring)
-3. **Composer la scène** en organisant ces éléments visuellement :
-   - Élément principal au centre (le sujet de l'article)
-   - Éléments secondaires autour (les outils, le contexte)
-   - Flux/direction si l'article décrit un processus
-4. **Choisir le style visuel** adapté au ton de l'article :
-   - Flat vector (dark bg) → DevOps, sécurité, infrastructure
-   - Flat vector (light bg) → tutoriels, outils, productivité
-   - 3D/whimsical → projets créatifs, famille, fun
+1. **Reread the written article** and identify:
+   - The main subject (which tool, which project, which problem solved)
+   - The 3-5 key concepts (technologies, actions, results)
+   - The metaphors or analogies used in the text
+   - The article's "strong moment" (what makes it interesting)
+2. **Turn each concept into a concrete visual element**:
+   - Tool/technology → a recognisable icon or representation (e.g. Kubernetes → wheel logo + pods, Gmail → red envelopes, Firebase → flame)
+   - Action/process → arrows, pipelines, visual transformations (e.g. HTML→PDF conversion → document on the left, arrow, document on the right)
+   - Result/impact → a highlighted central element (e.g. shield for security, checkmark for validation, dashboard for monitoring)
+3. **Compose the scene**:
+   - Main element in the centre (the article's subject)
+   - Secondary elements around it (tools, context)
+   - A flow/direction if the article describes a process
+4. **Choose the visual style** that fits the article's tone:
+   - Flat vector (dark bg) → DevOps, security, infrastructure
+   - Flat vector (light bg) → tutorials, tools, productivity
+   - 3D/whimsical → creative projects, family, fun
 
-### Exemples de correspondance article → image
+### Examples: article → image
 
-| Article | Contenu | Éléments visuels retenus |
-|---------|---------|--------------------------|
-| email_analysis_assistant | Claude Code + Gmail API en lecture seule pour analyser des emails | Enveloppes Gmail, chip IA/cerveau-circuit dans une enveloppe ouverte, éditeur de code, graphiques d'analyse |
-| cv_converter | Template HTML → pipeline DevOps → CV PDF/DOCX ATS-friendly | Document HTML avec engrenages → pipeline CI/CD avec checkmark → laptop affichant un CV professionnel |
-| hook-pre-commit | Pre-commit hook qui vérifie le chiffrement Ansible Vault | Shield + cadenas au centre, terminaux avec barres de statut, logo Ansible, porte avec clé |
-| homelab | Serveur Proxmox automatisé avec Ansible | Maison contenant bras robotique + serveur, logo Proxmox, terminal avec code, lampe de bureau |
-| goodpoints | PWA familiale de bons points pour enfants | Enfants super-héros volant dans les nuages, château féerique, robots amicaux, ambiance magique |
+| Article | Content | Visual elements kept |
+|---------|---------|----------------------|
+| email_analysis_assistant | Claude Code + read-only Gmail API to analyse emails | Gmail envelopes, AI chip/circuit-brain in an open envelope, code editor, analysis charts |
+| cv_converter | HTML template → DevOps pipeline → ATS-friendly PDF/DOCX CV | HTML document with gears → CI/CD pipeline with checkmark → laptop showing a professional CV |
+| hook-pre-commit | Pre-commit hook that checks Ansible Vault encryption | Shield + padlock in the centre, terminals with status bars, Ansible logo, door with key |
+| homelab | Proxmox server automated with Ansible | House containing a robotic arm + server, Proxmox logo, terminal with code, desk lamp |
+| goodpoints | Family PWA of reward points for children | Superhero children flying in the clouds, fairy-tale castle, friendly robots, magical mood |
 
 The prompt file must also:
 - Provide **multiple prompt variants** optimized for different tools (Ideogram, Nano Banana, Midjourney, DALL-E)
 - Suggest **2-3 variations** (different angles, color schemes, compositions)
-- Specify technical requirements: PNG, landscape ~1200x480, aspect ratio 5:2
-
-### Prompt file structure
-
-```markdown
-# Image Prompt — <article-title>
-
-## Sujet de l'article
-Résumé en 2-3 phrases du contenu de l'article pour contextualiser le visuel.
-
-## Direction artistique
-Style retenu et justification. Éléments visuels clés extraits de l'article.
-
-## Éléments visuels à inclure
-- Élément 1 (lié au contenu)
-- Élément 2
-- ...
-
-## Prompts
-
-### Ideogram
-> [prompt]
-
-### Nano Banana
-> [prompt]
-
-### Midjourney
-> [prompt] --ar 5:2 --style raw --v 6
-
-### DALL-E / ChatGPT
-> [prompt]
-
-## Variations
-1. [variation — angle/emphasis différent]
-2. [variation — palette alternative]
-3. [variation — composition alternative]
-
-## Specs techniques
-- Ratio : 5:2 (landscape)
-- Taille cible : ~1200x480px
-- Format : PNG
-- Pas de texte sur l'image (sauf nom du projet si pertinent)
-- Destination : `public/images/posts/<slug>.png`
-```
+- Follow the **single prompt-file template and technical specs** (PNG, 5:2) in [references/image-prompts.md](references/image-prompts.md#prompt-file-template)
 
 ## Social Media Posts
 
@@ -223,5 +198,12 @@ Remind the user to:
 1. Use the prompt file at `/tmp/<slug>-image-prompt.md` to generate the header image
 2. Place the image at `public/images/posts/<slug>.png`
 3. Use the social posts at `/tmp/<slug>-social-posts.md` for LinkedIn and X promotion
-4. Run `pnpm run build` to verify
-5. Check the article renders correctly on both `/posts/<slug>/` and `/en/posts/<slug>/`
+
+## Final Checks
+
+Run these from the repository root once the image is in place (both are blocking CI jobs):
+1. `python3 scripts/check-articles.py` — frontmatter fields, no `slug`, `YYYY-MM-DD` date, image file present, FR/EN pairing
+2. `pnpm run build` — schema validation, `CATEGORY_PAIRS` guard
+3. Check the article renders on both `/blog/<slug>/` and `/en/blog/<slug>/` (`pnpm dev`, then http://localhost:4321)
+
+Fix any failure before handing the article over.

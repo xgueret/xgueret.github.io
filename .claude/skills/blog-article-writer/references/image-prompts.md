@@ -5,7 +5,7 @@ Generate prompts for AI image tools to create article header images for xgueret.
 ## Table of Contents
 - [Visual Identity](#visual-identity)
 - [Dimensions & Format](#dimensions--format)
-- [Prompt Structure](#prompt-structure)
+- [Prompt File Template](#prompt-file-template)
 - [Tool-Specific Tips](#tool-specific-tips)
 - [Examples from Existing Articles](#examples-from-existing-articles)
 
@@ -36,46 +36,56 @@ The site uses two main visual styles for header images:
 
 ## Dimensions & Format
 
+These specs are the single reference; SKILL.md links here.
+
 - **Format**: PNG
-- **Aspect ratio**: landscape, approximately 2.5:1 to 3:1
-- **Typical sizes**: ~1000x400 or ~1600x400
-- **Recommended generation size**: 1200x480 (then crop if needed)
+- **Aspect ratio**: 5:2 (landscape), the ratio of every recent header image
+- **Size**: 1200x480 minimum; larger 5:2 sizes are fine (e.g. 2000x800)
 - **File location**: `public/images/posts/<slug>.png`
 
-## Prompt Structure
+## Prompt File Template
 
-Every prompt file follows this template:
+Every prompt file (`/tmp/<slug>-image-prompt.md`) follows this template:
 
 ```markdown
 # Image Prompt — <article-title>
 
-## Context
-Brief description of the article topic for context.
+## Article subject
+2-3 sentence summary of the article, to give the visual its context.
 
-## Style Direction
-[Style A / Style B] — justification.
+## Art direction
+Chosen style (Style A / B / C) and why. Key visual elements taken from the article.
 
-## Recommended Prompt
+## Visual elements to include
+- Element 1 (tied to the content)
+- Element 2
+- ...
 
-### Ideogram / Nano Banana (text-aware models)
-> [prompt optimized for these tools]
+## Prompts
+
+### Ideogram
+> [prompt]
+
+### Nano Banana
+> [prompt]
 
 ### Midjourney
-> [prompt with MJ-specific syntax]
+> [prompt] --ar 5:2 --style raw --v 6
 
 ### DALL-E / ChatGPT
-> [prompt in natural language]
+> [prompt]
 
 ## Variations
-- Variation 1: [alternative angle/emphasis]
-- Variation 2: [alternative color scheme]
-- Variation 3: [alternative composition]
+1. [variation — different angle/emphasis]
+2. [variation — alternative palette]
+3. [variation — alternative composition]
 
-## Technical Specs
-- Aspect ratio: 5:2 (or 3:1)
-- Style: flat vector / 3D illustration
-- No text on image (or minimal: project name only)
-- Format: PNG, ~1200x480px
+## Technical specs
+- Ratio: 5:2 (landscape)
+- Target size: 1200x480px minimum
+- Format: PNG
+- No text on the image (except the project name if relevant)
+- Destination: `public/images/posts/<slug>.png`
 ```
 
 ## Tool-Specific Tips
@@ -107,6 +117,8 @@ Brief description of the article topic for context.
 - Specify "no text overlay"
 
 ## Examples from Existing Articles
+
+The ratios quoted in these reconstructions are those of the original images; new images use 5:2 (see Dimensions & Format).
 
 ### proxmox-homelab (Style A — flat vector, light bg)
 Visual: house silhouette containing a robotic arm assembling a server, Proxmox logo floating above, code terminal on the left, desk lamp on the right, SSH label, git branch icons. Clean white/beige background with orange and teal accents.
