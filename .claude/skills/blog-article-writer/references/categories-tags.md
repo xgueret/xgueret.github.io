@@ -27,10 +27,10 @@ The allowed categories are the FR/EN pairs in `CATEGORY_PAIRS` (`src/i18n/catego
 | `Hermes Agent` | `Hermes Agent` | Series category |
 | `Culture et IA` | `Culture and AI` | Series category |
 
-Rows are ordered by current usage, most used first. For live counts:
+Current usage counts (the command reads only the `categories:` list of each post's frontmatter):
 
 ```bash
-grep -h -A6 '^categories:' src/content/posts/fr/*.md | grep '^  - ' | sort | uniq -c | sort -rn
+awk 'FNR==1{n=0} /^---$/{n++; next} n==1 && /^[A-Za-z]/{f=($0 ~ /^categories:/)} n==1 && f && /^  - /' src/content/posts/fr/*.md | sort | uniq -c | sort -rn
 ```
 
 ### Multi-category Articles
@@ -44,10 +44,10 @@ Articles have 1-4 categories, typically a type plus a topic. Examples:
 
 ### Tag Inventory (sample)
 
-A sample of tags in use, not a complete list. For the live list:
+A sample of tags in use, not a complete list. For the live list (reads only the `tags:` list of each post's frontmatter):
 
 ```bash
-grep -h -A10 '^tags:' src/content/posts/fr/*.md | grep '^  - ' | sort | uniq -c | sort -rn
+awk 'FNR==1{n=0} /^---$/{n++; next} n==1 && /^[A-Za-z]/{f=($0 ~ /^tags:/)} n==1 && f && /^  - /' src/content/posts/fr/*.md | sort | uniq -c | sort -rn
 ```
 
 #### Infrastructure & DevOps
