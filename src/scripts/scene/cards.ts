@@ -32,16 +32,14 @@ export interface CardState {
 export type Card = Mesh<PlaneGeometry, ShaderMaterial> & { userData: CardState };
 
 const VERT = `
-uniform float uHover; uniform float uTime; varying vec2 vUv;
+varying vec2 vUv;
 void main(){
   vUv = uv;
-  vec3 p = position;
-  p.z += sin(uv.x*4.0 + uTime*1.4) * 0.10 * uHover;   // subtle mesh swell on hover
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
 }`;
 
 const FRAG = `
-uniform sampler2D uTex; uniform float uTime; uniform float uHover; uniform float uVel; uniform float uBlur; uniform float uOpacity;
+uniform sampler2D uTex; uniform float uHover; uniform float uBlur; uniform float uOpacity;
 varying vec2 vUv;
 #ifdef CHEAP_BLUR
 // Light path: one trilinear sample with a mipmap LOD bias instead of the
@@ -61,15 +59,11 @@ vec4 blurTex(vec2 uv, float r){
 }
 #endif
 void main(){
-  vec2 uv = vUv;
-  float amp = uHover * (0.010 + uVel * 0.075);          // liquid distortion while hovered
-  uv.x += sin(uv.y*9.0 + uTime*2.1) * amp;
-  uv.y += cos(uv.x*7.0 + uTime*1.7) * amp * 0.8;
-  vec4 c = blurTex(uv, uBlur * 0.010);                  // depth-of-field
+  vec4 c = blurTex(vUv, uBlur * 0.010);                  // depth-of-field
   float edge = min(min(vUv.x, 1.0-vUv.x), min(vUv.y, 1.0-vUv.y));
   float frame = smoothstep(0.0, 0.004, edge);
   c.rgb = mix(vec3(1.0), c.rgb, frame);
-  c.rgb += uHover * 0.07;
+  c.rgb += uHover * 0.07;                              // hover cue: a still brightening, no motion
   gl_FragColor = vec4(clamp(c.rgb,0.0,1.0), uOpacity);
 }`;
 
@@ -176,9 +170,7 @@ export function createCards(scene: Scene, data: ProjectData[], theme: SceneTheme
       defines: cheapBlur ? { CHEAP_BLUR: '' } : {},
       uniforms: {
         uTex: { value: makeCardTexture(i + 1, d.title, `${d.tag} / ${d.year}`, d.motif, inverted, theme, cheapBlur) },
-        uTime: { value: 0 },
         uHover: { value: 0 },
-        uVel: { value: 0 },
         uBlur: { value: 0 },
         uOpacity: { value: 1 },
       },
