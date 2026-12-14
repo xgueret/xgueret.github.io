@@ -2,7 +2,7 @@
   "name": "xgueret.github.io",
   "version": "2.0.0",
   "type": "module",
-  "description": "Xavier GUERET - DevOps Engineer Portfolio",
+  "description": "Xavier GUERET - Backend Developer & Application Integration Portfolio",
   "packageManager": "pnpm@10.23.0",
   "scripts": {
     "dev": "astro dev",

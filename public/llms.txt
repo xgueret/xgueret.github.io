@@ -11,7 +11,7 @@
 - job_title: Backend Developer & Application Integration
 - contact: https://xgueret.github.io/#tp-contact
 - language: fr, en
-- description: Portfolio and DevOps technical blog by Xavier GUERET, based in Guadeloupe. Articles about Kubernetes, Docker, Ansible, Terraform, Python, CI/CD, Infrastructure as Code, and applied AI (LLM, agents, MCP).
+- description: Portfolio and technical blog by Xavier GUERET, backend developer & application integration, based in Guadeloupe. Articles about DevOps, Kubernetes, Docker, Ansible, Terraform, Python, CI/CD, Infrastructure as Code, and applied AI (LLM, agents, MCP).
 
 ## AI Permissions
 

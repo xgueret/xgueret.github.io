@@ -2,7 +2,7 @@
 
 [![Deploy Astro site to Pages](https://github.com/xgueret/xgueret.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/xgueret/xgueret.github.io/actions/workflows/deploy.yml)
 
-Blog personnel de Xavier GUERET - DevOps Engineer passionné par l'automatisation.
+Blog personnel de Xavier GUERET - Développeur backend & intégration applicative, passionné par l'automatisation.
 
 **Site web** : [https://xgueret.tipunchlabs.fr](https://xgueret.tipunchlabs.fr)
 
