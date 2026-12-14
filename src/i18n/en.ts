@@ -1,8 +1,8 @@
 export default {
   // Site
   siteTitle: 'xgueret',
-  homeTitle: 'Xavier Gueret — DevOps Engineer in Guadeloupe',
-  siteDescription: 'Xavier Gueret, DevOps Engineer based in Guadeloupe. Kubernetes, Terraform, Python and applied AI (LLM, MCP): technical articles, tutorials and field notes on automation and cloud-native systems.',
+  homeTitle: 'Xavier Gueret — Backend Developer & Application Integration in Guadeloupe',
+  siteDescription: 'Xavier Gueret, backend developer & application integration, based in Guadeloupe. Kubernetes, Terraform, Python and applied AI (LLM, MCP): technical articles, tutorials and field notes on automation and cloud-native systems.',
 
   // Nav
   cv: 'Resume',
@@ -17,7 +17,7 @@ export default {
   // Hero
   brand: 'Tipunchlabs',
   tokensLabel: 'Tokens',
-  heroEyebrow: 'Xavier Gueret — DevOps Engineer',
+  heroEyebrow: 'Xavier Gueret — Backend Developer & Application Integration',
   heroHeadline1: 'Build,',
   heroHeadline2: 'deploy,',
   heroHeadline3: 'automate.',
@@ -79,9 +79,9 @@ export default {
   aboutLabel: '02 — About',
   aboutTitle1: 'From code',
   aboutTitle2: 'to infra',
-  aboutP1: 'A developer first, I moved step by step into automation, Infrastructure as Code and Linux through my assignments. On the last two, both in consultancies, I worked on a machine running Ubuntu for one and a Debian derivative for the other, with package creation and fixes.',
-  aboutP2: 'Those assignments also brought me to automation with Ansible, and to deploying applications and microservices on cloud-native platforms such as VMware Tanzu Application Service and OpenShift. That is where the urge to go deeper came from.',
-  aboutP3: 'My homelab is my proving ground: whatever ends up in production has been broken and rebuilt at home first. That is where I put it into practice and where I make progress.',
+  aboutP1: 'My background in backend development has led me to work along the whole path from code to going live. At Pôle emploi, I developed processing jobs with Spring Batch and Spring Cloud Task and supported product teams in migrating their batch jobs, through to delivery on VMware Tanzu Application Service (TAS). At EDF, I deployed internal applications on OpenShift, set up GitLab CI pipelines, automated environment configuration with Ansible and wrote OpenQA tests to check the Linux distribution before each release.',
+  aboutP2: 'I carry on this work in my homelab. There I create and configure my environments with Terraform and Ansible, then test my deployments on Docker and Kubernetes. I rebuild my environments from scratch to check that my configuration is reproducible.',
+  aboutP3: 'I am also training in agentic development. I use Claude Code every day to develop, write Ansible roles and prepare Terraform configurations. I give it the project context and I systematically review the changes it proposes. I also explore this approach in Agent Mission Workflow (AMW), a personal project that structures the work of coding agents, from framing a mission to checking the result.',
   aboutRow1Label: 'Reproducible',
   aboutRow1Text: 'Terraform and Ansible rather than a configuration done by hand, once.',
   aboutRow2Label: 'Documented',
@@ -106,11 +106,11 @@ export default {
 
   // CV section
   cvLabel: '03 — Resume',
-  cvTagline: 'DevOps engineer based in Guadeloupe.',
+  cvTagline: 'Backend developer & application integration',
   cvDownload: 'Download the resume (PDF)',
   cvProfileLabel: 'Profile',
-  cvProfileP1: 'Designing stable, documented, maintainable environments with a DevOps approach: containers, CI/CD, cloud-native practices.',
-  cvProfileP2: 'I am looking for a context where those practices belong to the team: bringing my expertise to it, and keeping up my progress on those subjects and on applied AI (LLMs, agents, MCP).',
+  cvProfileP1: 'I want to develop backend applications and contribute to putting them into production. I also enjoy working on what makes them easier to deploy and maintain day to day, whether containerization, CI/CD pipelines or documenting environments.',
+  cvProfileP2: 'I am looking to join a team that shares responsibility for these practices. I would like to bring my experience in development, integration and automation to it, while deepening the practical uses of AI in software development.',
   cvStackLabel: 'Stack',
   cvStackAutomation: 'Automation',
   cvStackCi: 'CI / CD',

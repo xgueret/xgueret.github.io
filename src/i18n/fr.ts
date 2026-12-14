@@ -1,8 +1,8 @@
 export default {
   // Site
   siteTitle: 'xgueret',
-  homeTitle: 'Xavier Gueret — Ingénieur DevOps en Guadeloupe',
-  siteDescription: 'Xavier Gueret, ingénieur DevOps basé en Guadeloupe. Kubernetes, Terraform, Python et IA appliquée (LLM, MCP) : articles techniques, tutoriels et retours d\'expérience sur l\'automatisation et le cloud-native.',
+  homeTitle: 'Xavier Gueret — Développeur backend & intégration applicative en Guadeloupe',
+  siteDescription: 'Xavier Gueret, développeur backend & intégration applicative, basé en Guadeloupe. Kubernetes, Terraform, Python et IA appliquée (LLM, MCP) : articles techniques, tutoriels et retours d\'expérience sur l\'automatisation et le cloud-native.',
 
   // Nav
   cv: 'CV',
@@ -17,7 +17,7 @@ export default {
   // Hero
   brand: 'Tipunchlabs',
   tokensLabel: 'Tokens',
-  heroEyebrow: 'Xavier Gueret — Ingénieur DevOps',
+  heroEyebrow: 'Xavier Gueret — Développeur backend & intégration applicative',
   heroHeadline1: 'Construire,',
   heroHeadline2: 'déployer,',
   heroHeadline3: 'automatiser.',
@@ -79,9 +79,9 @@ export default {
   aboutLabel: '02 — À propos',
   aboutTitle1: 'Du code',
   aboutTitle2: 'à l\'infra',
-  aboutP1: 'D\'abord développeur, j\'ai progressivement évolué vers l\'automatisation, l\'Infrastructure as Code et l\'environnement Linux au fil de mes missions. Lors des deux dernières, en ESN, je travaillais sur un poste sous Ubuntu pour l\'une et sous une distribution dérivée de Debian pour l\'autre, avec des tâches de création et de correction de paquets.',
-  aboutP2: 'Ces missions m\'ont aussi amené à l\'automatisation avec Ansible et au déploiement d\'applications et de microservices sur des plateformes cloud-native comme VMware Tanzu Application Service ou OpenShift. De là m\'est venue l\'envie d\'approfondir ces sujets.',
-  aboutP3: 'Mon homelab me sert de terrain d\'essai : ce qui finit en production a d\'abord pu être cassé et reconstruit chez moi. C\'est là que je mets tout ça en pratique et que je progresse.',
+  aboutP1: 'Mon parcours dans le développement backend m’a amené à travailler sur tout le chemin qui mène du code à la mise en service. Chez Pôle emploi, j’ai développé des traitements avec Spring Batch et Spring Cloud Task et accompagné les équipes produit dans la migration de leurs batchs, jusqu’à la livraison sur VMware Tanzu Application Service (TAS). Chez EDF, j’ai déployé des applications internes sur OpenShift, mis en place des pipelines GitLab CI, automatisé la configuration des environnements avec Ansible et écrit des tests OpenQA pour vérifier la distribution Linux avant chaque diffusion.',
+  aboutP2: 'Je poursuis ce travail dans mon homelab. J’y crée et configure mes environnements avec Terraform et Ansible, puis je teste mes déploiements sur Docker et Kubernetes. Je reconstruis mes environnements de zéro pour vérifier que ma configuration est reproductible.',
+  aboutP3: 'Je me forme également au développement agentique. J’utilise Claude Code au quotidien pour développer, écrire des rôles Ansible et préparer des configurations Terraform. Je lui fournis le contexte du projet et je relis systématiquement les changements proposés. J’explore aussi cette approche dans Agent Mission Workflow (AMW), un projet personnel qui structure le travail des agents de code, du cadrage d’une mission à la vérification du résultat.',
   aboutRow1Label: 'Reproductible',
   aboutRow1Text: 'Terraform et Ansible plutôt qu\'une configuration faite à la main une seule fois.',
   aboutRow2Label: 'Documenté',
@@ -106,11 +106,11 @@ export default {
 
   // CV section
   cvLabel: '03 — CV',
-  cvTagline: 'Ingénieur DevOps basé en Guadeloupe.',
+  cvTagline: 'Développeur backend & intégration applicative',
   cvDownload: 'Télécharger le CV (PDF)',
   cvProfileLabel: 'Profil',
-  cvProfileP1: 'Concevoir des environnements stables, documentés et faciles à maintenir, avec une approche DevOps : conteneurisation, CI/CD, pratiques Cloud-Native.',
-  cvProfileP2: 'Je cherche un contexte où ces pratiques sont portées par l\'équipe : y apporter mon expertise, et continuer à progresser sur ces sujets comme sur l\'IA appliquée (LLM, agents, MCP).',
+  cvProfileP1: 'Je souhaite développer des applications backend et contribuer à leur mise en production. J’aime aussi travailler sur ce qui facilite leur déploiement et leur maintenance au quotidien, qu’il s’agisse de conteneurisation, de pipelines CI/CD ou de documentation des environnements.',
+  cvProfileP2: 'Je cherche à rejoindre une équipe qui partage la responsabilité de ces pratiques. J’aimerais y apporter mon expérience en développement, en intégration et en automatisation, tout en approfondissant les usages concrets de l’IA dans le développement logiciel.',
   cvStackLabel: 'Stack',
   cvStackAutomation: 'Automatisation',
   cvStackCi: 'CI / CD',
