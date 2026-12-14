@@ -1,6 +1,6 @@
-# Xavier GUERET — DevOps Engineer based in Guadeloupe
+# Xavier GUERET — Backend Developer & Application Integration, based in Guadeloupe
 
-> Personal portfolio and technical blog by Xavier Gueret, a DevOps engineer based in Guadeloupe, about DevOps, Kubernetes, Ansible, Terraform, Python, applied AI (LLM, MCP), and automation.
+> Personal portfolio and technical blog by Xavier Gueret, a backend developer (application integration) based in Guadeloupe, about DevOps, Kubernetes, Ansible, Terraform, Python, applied AI (LLM, MCP), and automation.
 
 ## Site Information
 
@@ -8,7 +8,7 @@
 - site_url: https://xgueret.github.io
 - author: Xavier GUERET
 - location: Guadeloupe (France)
-- job_title: DevOps Engineer
+- job_title: Backend Developer & Application Integration
 - contact: https://xgueret.github.io/#tp-contact
 - language: fr, en
 - description: Portfolio and DevOps technical blog by Xavier GUERET, based in Guadeloupe. Articles about Kubernetes, Docker, Ansible, Terraform, Python, CI/CD, Infrastructure as Code, and applied AI (LLM, agents, MCP).

@@ -1,8 +1,8 @@
 import { type Locale, localePrefix } from '../i18n';
 
 const DESCRIPTION: Record<Locale, string> = {
-  fr: "Ingénieur DevOps basé en Guadeloupe, spécialisé en Kubernetes, Terraform, Ansible et Python, avec un intérêt marqué pour l'IA appliquée (LLM, MCP).",
-  en: 'DevOps Engineer based in Guadeloupe, specialized in Kubernetes, Terraform, Ansible and Python, with a strong interest in applied AI (LLM, MCP).',
+  fr: "Développeur backend & intégration applicative, basé en Guadeloupe, spécialisé en Kubernetes, Terraform, Ansible et Python, avec un intérêt marqué pour l'IA appliquée (LLM, MCP).",
+  en: 'Backend developer & application integration, based in Guadeloupe, specialized in Kubernetes, Terraform, Ansible and Python, with a strong interest in applied AI (LLM, MCP).',
 };
 
 /**
@@ -20,7 +20,7 @@ export function personLd(site: string, locale: Locale) {
     '@type': 'Person',
     name: 'Xavier GUERET',
     alternateName: 'Xavier Gueret',
-    jobTitle: 'DevOps Engineer',
+    jobTitle: 'Backend Developer & Application Integration',
     url: `${site}${localePrefix(locale)}/`,
     image: `${site}/images/moi.png`,
     description: DESCRIPTION[locale],

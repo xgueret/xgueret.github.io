@@ -301,11 +301,21 @@ export function startScene(caps: Capabilities): void {
   const total = String(cards.length).padStart(2, '0');
   const dir = new Vector3();
   const front = new Vector3();
+  // The drift runs on its own clock, which stands still while the plates are
+  // on screen: the camera holds where it was instead of snapping back to zero,
+  // and picks the drift up again from there once the projects range is left.
+  let driftT = 0;
+  let driftLast = 0;
 
-  const updateCamera = (t: number): void => {
+  const updateCamera = (now: number): void => {
     const drift = SCENE.drift;
     const p = cursor.pointer;
-    const baseZ = CAMERA_START_Z - state.workP * travelZ;
+    const w = state.workP;
+    const inWork = Math.min(1, w / 0.015) * (1 - Math.min(1, Math.max(0, (w - 0.99) / 0.01)));
+    driftT += (now - driftLast) * (1 - inWork);
+    driftLast = now;
+    const t = driftT;
+    const baseZ = CAMERA_START_Z - w * travelZ;
     camera.position.x = p.sx * 1.15 + fbm(t * 0.07) * 0.55 * drift;
     camera.position.y = p.sy * 0.75 + fbm(t * 0.06 + 31.7) * 0.42 * drift;
     camera.position.z = baseZ + fbm(t * 0.05 + 77.3) * 0.30 * drift;
@@ -337,9 +347,7 @@ export function startScene(caps: Capabilities): void {
       const hov = state.hovered === m && !state.focused ? 1 : 0;
       u.hover += (hov - u.hover) * 0.10;
       const uni = m.material.uniforms;
-      uni.uTime.value = t;
       uni.uHover.value = u.hover;
-      uni.uVel.value += (p.vel - uni.uVel.value) * 0.2;
 
       // depth of field: sharpness peaks at the focal plane
       const dz = Math.abs(u.base.z - focal);
@@ -362,7 +370,7 @@ export function startScene(caps: Capabilities): void {
       } else {
         m.position.copy(u.base);
         m.rotation.set(0, u.rotY, 0);
-        m.scale.setScalar(1 + 0.05 * u.hover);
+        m.scale.setScalar(1);
       }
       const other = state.focused && state.focused !== m ? Math.max(0, 1 - state.focused.userData.focus) : 1;
       uni.uOpacity.value = other * Math.max(appear, u.focus);
