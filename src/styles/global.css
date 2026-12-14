@@ -254,8 +254,14 @@
   border-color: var(--color-accent) !important;
 }
 
-/* Phones and tablets read the projects rather than fly through them: one
-   column, and the section is sized by its content. */
+/* Every width reads the projects rather than flies through them, so the section
+   is sized by its content. Set here rather than left to `revealProjectList`:
+   the server-rendered `190vh` would otherwise stand until the scene chunk loads. */
+#tp-work {
+  height: auto !important;
+}
+
+/* Phones and tablets: one column. */
 @media (max-width: 1024px) {
   .tp-projects-open {
     padding: 48px 28px 64px;
@@ -264,9 +270,20 @@
   .tp-projects-grid {
     grid-template-columns: 1fr !important;
   }
+}
 
-  #tp-work {
-    height: auto !important;
+/* Desktop: the inline auto-fit track sets the cells side by side; the section
+   takes the About section's measure and rhythm. */
+@media (min-width: 1025px) {
+  .tp-projects-open {
+    max-width: calc(1400px + 56px);
+    padding: 110px 28px;
+  }
+
+  /* The backdrop sits behind the row at this width; without a ground the
+     motif canvas, which paints its own, reads as a patch cut out of it. */
+  .tp-projects-open article {
+    background: rgb(var(--ground));
   }
 }
 
