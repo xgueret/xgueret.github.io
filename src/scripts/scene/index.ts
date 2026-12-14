@@ -385,8 +385,6 @@ export function startScene(caps: Capabilities): void {
       if (idxTitle) idxTitle.textContent = d.title;
       if (idxTag) idxTag.textContent = `${d.tag} — ${d.year}`;
     }
-
-    if (cue) cue.style.opacity = state.focused || state.progress > 0.05 ? '0' : '1';
   };
 
   const drawLayers = (): void => {
@@ -456,6 +454,9 @@ export function startScene(caps: Capabilities): void {
     cursor.update();
     updateCamera(t);
     updateCards(t);
+    // Outside `updateCards`: without plates it returns early, and the cue
+    // would then sit over every section down to the footer.
+    if (cue) cue.style.opacity = state.focused || state.progress > 0.05 ? '0' : '1';
     const p = cursor.pointer;
     // Reduced motion keeps the shapes but stops the stream drifting on its own.
     backdrop.update(caps.reduced ? 0 : t, state.stage, p.nx, p.ny, p.sx, p.sy);
