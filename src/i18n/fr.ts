@@ -18,6 +18,7 @@ export default {
   brand: 'Tipunchlabs',
   tokensLabel: 'Tokens',
   heroEyebrow: 'Xavier Gueret — Développeur backend & intégration applicative',
+  navRole: 'Xavier Gueret — Dev backend & intégration',
   heroHeadline1: 'Construire,',
   heroHeadline2: 'déployer,',
   heroHeadline3: 'automatiser.',

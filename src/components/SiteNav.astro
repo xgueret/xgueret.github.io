@@ -56,7 +56,7 @@ const links = [
     <span id="tp-logo-word">
       <span class="tp-logo-word-inner tp-label" style="letter-spacing:.24em;">
         <span class="tp-logo-brand">{t(locale, 'brand')}</span>
-        <span class="tp-logo-role">{t(locale, 'heroEyebrow')}</span>
+        <span class="tp-logo-role">{t(locale, 'navRole')}</span>
       </span>
     </span>
   </a>
@@ -223,8 +223,9 @@ const links = [
     #tp-logo-face.is-hopping { animation: none; }
   }
 
-  /* Below this width the role line would meet the links. */
-  @media (max-width: 1439px) {
+  /* Below this width the role line meets the links once the TOKENS counter
+     runs into the hundreds of millions. */
+  @media (max-width: 1365px) {
     .tp-logo-role { display: none; }
   }
 
