@@ -128,4 +128,4 @@ Le plus intéressant, c'est ce qu'on n'avait pas anticipé : les enfants se moti
 
 C'est aussi le genre de projet qui pousse à soigner les détails : l'offline doit vraiment marcher (pas juste en théorie), les animations doivent être fluides même sur un vieux téléphone, et l'interface doit être utilisable par un enfant de 6 ans.
 
-L'app est en ligne sur goodpoints.kemax.ovh.
+L'app est temporairement indisponible pendant la migration vers Supabase.

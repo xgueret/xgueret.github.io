@@ -128,4 +128,4 @@ The most interesting part is what we didn't anticipate: the kids motivate each o
 
 It's also the kind of project that pushes you to care about details: offline has to actually work (not just in theory), animations have to be smooth even on an old phone, and the interface has to be usable by a 6-year-old.
 
-The app is live at goodpoints.kemax.ovh.
+The app is temporarily unavailable while migrating to Supabase.
