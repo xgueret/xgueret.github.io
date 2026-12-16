@@ -14,13 +14,15 @@ categories:
 image: "/images/posts/goodpoints.png"
 ---
 
+> 🚧 **Migration vers Supabase en cours — de retour bientôt.**
+
 ## D'où vient l'idée
 
 À la maison, on avait un problème classique : les enfants oublient vite les règles, les parents ne sont pas toujours alignés sur les récompenses, et le tableau de bons points sur le frigo finit par ne plus être à jour au bout de trois jours.
 
 On voulait quelque chose de simple : un système où les enfants voient leurs points en temps réel, où les deux parents peuvent ajouter ou consulter depuis leur téléphone, et où les récompenses sont claires et motivantes. J'ai cherché des apps existantes, mais rien ne collait vraiment à ce qu'on avait en tête. Alors j'en ai fait une.
 
-Le résultat, c'est [Good Points](https://goodpoints.kemax.ovh/) — une PWA installable, offline-first, construite avec React et Firebase.
+Le résultat, c'est Good Points — une PWA installable, offline-first, construite avec React et Firebase.
 
 ## L'approche éducative
 
@@ -126,4 +128,4 @@ Le plus intéressant, c'est ce qu'on n'avait pas anticipé : les enfants se moti
 
 C'est aussi le genre de projet qui pousse à soigner les détails : l'offline doit vraiment marcher (pas juste en théorie), les animations doivent être fluides même sur un vieux téléphone, et l'interface doit être utilisable par un enfant de 6 ans.
 
-L'app est en ligne sur [goodpoints.kemax.ovh](https://goodpoints.kemax.ovh/).
+L'app est temporairement indisponible pendant la migration vers Supabase.

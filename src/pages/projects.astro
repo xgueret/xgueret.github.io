@@ -15,7 +15,8 @@ const projects: ProjectRow[] = entries
     description: e.data.description,
     category: e.data.category,
     tags: e.data.tags,
-    href: projectHref(e.data) ?? '#',
+    href: projectHref(e.data),
+    notice: e.data.notice,
   }));
 ---
 

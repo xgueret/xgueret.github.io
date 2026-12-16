@@ -8,4 +8,5 @@ order: 4
 featured: true
 motif: "columns"
 plateTag: "React / Firebase"
+notice: "Migration vers Supabase en cours — de retour bientôt"
 ---

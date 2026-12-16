@@ -11,6 +11,7 @@ export interface FeaturedProject {
   year: string;
   description: string;
   url: string;
+  notice?: string;
   motif: Motif;
 }
 
@@ -33,6 +34,7 @@ export async function getFeaturedProjects(locale: Locale): Promise<FeaturedProje
       year: t(locale, entry.data.category === 'github' ? 'projectOpenSource' : 'projectWebsite'),
       description: entry.data.description,
       url: projectHref(entry.data) ?? '',
+      notice: entry.data.notice,
       motif: entry.data.motif ?? 'rings',
     }));
 }

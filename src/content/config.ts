@@ -34,6 +34,9 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     motif: z.enum(['rings', 'rack', 'graph', 'columns', 'terminal', 'wireframe']).optional(),
     plateTag: z.string().optional(),
+    // Temporary notice (e.g. an app offline for a migration): shown on the card,
+    // and the project renders no link while it is set. `url` stays as-is.
+    notice: z.string().optional(),
   }),
 });
 
