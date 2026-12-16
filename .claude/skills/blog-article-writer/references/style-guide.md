@@ -15,7 +15,7 @@ This guide captures the writing style observed across the published articles (`s
 
 ## Overall Voice
 
-Xavier writes as a **pragmatic DevOps engineer who values clarity and practical application**. The tone is:
+Xavier writes as a **pragmatic backend developer specialising in application integration, who values clarity and practical application**. The tone is:
 - Professional but conversational — never academic or corporate
 - Action-oriented — focus on building, solving, shipping
 - Honest about trade-offs and limitations

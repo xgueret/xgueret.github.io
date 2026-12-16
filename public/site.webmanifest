@@ -1,7 +1,7 @@
 {
   "name": "Xavier GUERET - Backend Developer & Application Integration",
   "short_name": "xgueret",
-  "description": "Portfolio DevOps : Kubernetes, Terraform, Ansible, Python — articles techniques et retours d'expérience.",
+  "description": "Portfolio développement backend & intégration applicative : Kubernetes, Terraform, Ansible, Python — articles techniques et retours d'expérience.",
   "lang": "fr",
   "start_url": "/",
   "scope": "/",

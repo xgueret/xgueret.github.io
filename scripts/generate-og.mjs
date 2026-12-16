@@ -44,7 +44,7 @@ const card = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"
 
   <!-- Eyebrow: rule + small-caps label -->
   <rect x="100" y="100" width="48" height="2" fill="${COLORS.ocean}"/>
-  <text x="164" y="108" font-family="'DejaVu Sans Mono', monospace" font-size="16" fill="${COLORS.ocean}" letter-spacing="3">INGÉNIEUR DEVOPS · GUADELOUPE</text>
+  <text x="164" y="108" font-family="'DejaVu Sans Mono', monospace" font-size="16" fill="${COLORS.ocean}" letter-spacing="3">DÉVELOPPEUR BACKEND &amp; INTÉGRATION APPLICATIVE</text>
 
   <!-- 3-line serif headline -->
   <g font-family="'DejaVu Serif', serif" font-size="108" font-weight="700" fill="${COLORS.ink}">

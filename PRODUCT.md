@@ -8,7 +8,7 @@ brand
 
 Three audiences, in order of weight:
 
-1. **Tech recruiters and hiring managers** (FR primary, EN secondary) landing on the site from LinkedIn, GitHub, or a CV link. Skim the home, look for proof of DevOps competence, decide in under 60 seconds whether to read further or contact Xavier.
+1. **Tech recruiters and hiring managers** (FR primary, EN secondary) landing on the site from LinkedIn, GitHub, or a CV link. Skim the home, look for proof of backend development and application integration competence, decide in under 60 seconds whether to read further or contact Xavier.
 2. **DevOps peers and self-taught learners** arriving from search engines on a specific technical article (Kubernetes, Ansible, Terraform, Python, Linux). They read one article and may bookmark, share, or follow.
 3. **Potential collaborators and freelance clients** evaluating Xavier's profile before reaching out. They want to gauge tone, reliability, and whether he is approachable.
 
@@ -18,7 +18,7 @@ Context of use: desktop in working hours (recruiters), mobile during commute or 
 
 Xavier's public face on the web. The site exists to:
 
-- Make it obvious within one fold that Xavier is a credible DevOps engineer (Kubernetes, Ansible, Terraform, Python, automation).
+- Make it obvious within one fold that Xavier is a credible backend developer & application integration profile (backend development, application integration, Kubernetes, Ansible, Terraform, Python, automation).
 - Carry his personal voice — direct, honest, warm, with a real Guadeloupe accent in the copy — so visitors meet the person, not a template.
 - Surface a current, well-curated body of articles and projects that act as proof-of-work.
 - Provide a frictionless contact path for opportunities (availability pill, contact page).
