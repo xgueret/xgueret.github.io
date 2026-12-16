@@ -14,13 +14,15 @@ categories:
 image: "/images/posts/goodpoints.png"
 ---
 
+> 🚧 **Migrating to Supabase — back soon.**
+
 ## Where the idea came from
 
 At home, we had a classic problem: kids quickly forget the rules, parents aren't always aligned on rewards, and the good behavior chart on the fridge stops being updated after three days.
 
 We wanted something simple: a system where kids see their points in real time, where both parents can add or check from their phone, and where rewards are clear and motivating. I looked for existing apps, but nothing quite matched what we had in mind. So I built one.
 
-The result is [Good Points](https://goodpoints.kemax.ovh/) — an installable, offline-first PWA built with React and Firebase.
+The result is Good Points — an installable, offline-first PWA built with React and Firebase.
 
 ## The educational approach
 
@@ -126,4 +128,4 @@ The most interesting part is what we didn't anticipate: the kids motivate each o
 
 It's also the kind of project that pushes you to care about details: offline has to actually work (not just in theory), animations have to be smooth even on an old phone, and the interface has to be usable by a 6-year-old.
 
-The app is live at [goodpoints.kemax.ovh](https://goodpoints.kemax.ovh/).
+The app is live at goodpoints.kemax.ovh.

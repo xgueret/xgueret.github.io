@@ -35,9 +35,10 @@ const allIndex = String(plateCount(projects.length)).padStart(2, '0');
         <span data-cell-index class="font-mono" style="font-size:11px; letter-spacing:.24em; opacity:.74;">{String(p.index).padStart(2, '0')}</span>
         <div>
           <h3 class="uppercase" style="margin:0 0 8px; font-size:1.5rem; font-weight:500; letter-spacing:.02em;">
-            <a href={p.url} target="_blank" rel="noopener" data-cursor="link">{p.title}</a>
+            {p.url ? <a href={p.url} target="_blank" rel="noopener" data-cursor="link">{p.title}</a> : p.title}
           </h3>
           <p class="tp-label" style="margin:0; letter-spacing:.2em; opacity:.74;">{`${p.plateTag} — ${p.year}`}</p>
+          {p.notice && <p class="tp-label" style="margin:12px 0 0; letter-spacing:.2em; color:var(--color-accent);">{p.notice}</p>}
         </div>
       </article>
     ))}
