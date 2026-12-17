@@ -52,7 +52,9 @@ const meta = ['16°14′N 61°32′W', 'UTC−4', 'Infra as code'];
     #tp-hero {
       min-height: min(86vh, 680px);
       gap: clamp(24px, 4vh, 44px);
-      padding-top: clamp(48px, 7vh, 80px);
+      /* Never under the nav's mark (it ends at 68px): a short viewport, a
+         browser zoom or enlarged text leaves the copy no slack to centre in. */
+      padding-top: max(76px, clamp(48px, 7vh, 80px));
       padding-bottom: clamp(28px, 3.5vh, 44px);
     }
   }
