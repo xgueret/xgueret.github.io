@@ -270,6 +270,15 @@
   height: auto !important;
 }
 
+/* Up to 1024px the nav has a ground of its own once the page scrolls (see
+   SiteNav), 92px tall. A jump to a section stops under it, so the section's
+   label is not the line it hides; Lenis and native hash jumps both honour this. */
+@media (max-width: 1024px) {
+  #tp-main section[id] {
+    scroll-margin-top: 92px;
+  }
+}
+
 /* Phones and tablets: one column. */
 @media (max-width: 1024px) {
   .tp-projects-open {

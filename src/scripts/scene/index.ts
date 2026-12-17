@@ -183,9 +183,10 @@ export function startScene(caps: Capabilities): void {
       const el = document.querySelector<HTMLElement>(a.getAttribute('href') ?? '');
       if (!el) return;
       e.preventDefault();
-      // Lenis is only absent under reduced motion: jump, do not glide.
+      // Lenis is only absent under reduced motion: jump, do not glide. Both
+      // paths honour the section's scroll-margin (the nav's ground on phones).
       if (lenis) lenis.scrollTo(el, { offset: 0 });
-      else window.scrollTo({ top: el.offsetTop, behavior: 'auto' });
+      else el.scrollIntoView({ block: 'start', behavior: 'auto' });
     });
   });
 
