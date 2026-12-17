@@ -237,6 +237,10 @@
      phone, and the page scrolled sideways whenever the random draw picked it.
      The track decides the width; the title wraps inside it. */
   min-width: 0;
+  /* The backdrop runs behind the cells at every width; without a ground the
+     field shows through the titles, and the motif canvas, which paints its
+     own, reads as a patch cut out of it. */
+  background: rgb(var(--ground));
 }
 
 .tp-projects-open article h3 {
@@ -278,12 +282,6 @@
   .tp-projects-open {
     max-width: calc(1400px + 56px);
     padding: 110px 28px;
-  }
-
-  /* The backdrop sits behind the row at this width; without a ground the
-     motif canvas, which paints its own, reads as a patch cut out of it. */
-  .tp-projects-open article {
-    background: rgb(var(--ground));
   }
 }
 
