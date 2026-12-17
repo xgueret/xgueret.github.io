@@ -65,7 +65,7 @@ const links = [
     {home && (
       /* Decorative: ticks with the home backdrop, driven from scene/index.ts. */
       <span aria-hidden="true" style="white-space:nowrap;">
-        <span style="opacity:.62;">{t(locale, 'tokensLabel')}</span><span id="tp-tokens" class="text-tp-lime" style="margin-left:.6em; font-variant-numeric:tabular-nums;">0</span>
+        <span style="opacity:var(--tp-dim, .62);">{t(locale, 'tokensLabel')}</span><span id="tp-tokens" class="text-tp-lime" style="margin-left:.6em; font-variant-numeric:tabular-nums;">0</span>
       </span>
     )}
     {links.map((l) => (

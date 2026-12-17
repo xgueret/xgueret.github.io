@@ -132,7 +132,7 @@ const jsonLd = {
       <h1 class="uppercase" style="margin:0; font-size:clamp(1.9rem,4.5vw,3.6rem); font-weight:500; line-height:.95; letter-spacing:.01em; text-wrap:balance; max-width:22ch;" data-split="1">
         {title}
       </h1>
-      <div class="tp-label-sm flex flex-wrap items-baseline" style="gap:8px 18px; margin-top:22px; letter-spacing:.26em; opacity:.62;">
+      <div class="tp-label-sm flex flex-wrap items-baseline" style="gap:8px 18px; margin-top:22px; letter-spacing:.26em; opacity:var(--tp-dim, .62);">
         <time datetime={date.toISOString()}>{t(locale, 'publishedOn')} {formatDate(date, locale)}</time>
         {author && <span>{t(locale, 'by')} {author}</span>}
         {readingTime && <span>{readingTime} {t(locale, 'minRead')}</span>}

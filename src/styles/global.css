@@ -62,6 +62,11 @@
     --color-bg-alt: #e9e6df;
     --color-accent: #4f6f0a;
     --color-accent-hover: #3b520a;
+    /* Secondary text — meta, counts, the inactive language — is drawn at .5
+       to .62 of the ink, which on this ground measures 3.5 to 5.1:1. One
+       floor here, 6.7:1, still under the .72-.74 of the labels above it.
+       Dark leaves the variable unset: each rule falls back to its own value. */
+    --tp-dim: 0.7;
   }
 
   :root {

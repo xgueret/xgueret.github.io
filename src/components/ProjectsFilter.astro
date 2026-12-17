@@ -23,16 +23,16 @@ const chipStyle = 'gap:10px; padding:10px 16px; border:1px solid rgb(var(--ink) 
     keep the language switcher honest, for a list that fits on one screen. */}
 {groups.length > 1 && (
   <div class="mb-12" data-projects-filter role="group" aria-label={t(locale, 'categoriesCloud')}>
-    <p class="tp-label-sm" style="opacity:.62; margin:0 0 14px;">{t(locale, 'categoriesCloud')}</p>
+    <p class="tp-label-sm" style="opacity:var(--tp-dim, .62); margin:0 0 14px;">{t(locale, 'categoriesCloud')}</p>
     <div class="flex flex-wrap" style="gap:8px;">
       <button type="button" data-filter="all" aria-pressed="true" data-cursor="link" class={chip} style={chipStyle}>
         <span>{t(locale, 'categoriesAll')}</span>
-        <span style="opacity:.5;">{total}</span>
+        <span style="opacity:var(--tp-dim, .5);">{total}</span>
       </button>
       {groups.map((g) => (
         <button type="button" data-filter={g.key} aria-pressed="false" data-cursor="link" class={chip} style={chipStyle}>
           <span>{g.name}</span>
-          <span style="opacity:.5;">{g.count}</span>
+          <span style="opacity:var(--tp-dim, .5);">{g.count}</span>
         </button>
       ))}
     </div>

@@ -20,16 +20,16 @@ const chipStyle = 'gap:10px; padding:10px 16px; border:1px solid rgb(var(--ink) 
 
 {categories.length > 0 && (
   <nav class="mb-12" aria-label={t(locale, 'categoriesCloud')}>
-    <p class="tp-label-sm" style="opacity:.62; margin:0 0 14px;">{t(locale, 'categoriesCloud')}</p>
+    <p class="tp-label-sm" style="opacity:var(--tp-dim, .62); margin:0 0 14px;">{t(locale, 'categoriesCloud')}</p>
     <div class="flex flex-wrap" style="gap:8px;">
       <a href={`${localePrefix(locale)}/blog/`} data-cursor="link" class={`${chip} tp-chip`} style={`${chipStyle} border-color:rgb(var(--ink));`}>
         <span>{t(locale, 'categoriesAll')}</span>
-        <span style="opacity:.5;">{totalCount}</span>
+        <span style="opacity:var(--tp-dim, .5);">{totalCount}</span>
       </a>
       {categories.map((cat) => (
         <a href={cat.href} data-cursor="link" class={`${chip} tp-chip`} style={chipStyle}>
           <span>{cat.name}</span>
-          <span style="opacity:.5;">{cat.count}</span>
+          <span style="opacity:var(--tp-dim, .5);">{cat.count}</span>
         </a>
       ))}
     </div>

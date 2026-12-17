@@ -20,7 +20,7 @@ const fields: { name: string; type: 'text' | 'email'; label: string }[] = [
       <h2 class="tp-h2" data-split="1">{t(locale, 'contactHeadline')}</h2>
       <p style="margin:0; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.55; font-weight:300; opacity:.9; max-width:44ch; text-wrap:pretty;" data-split="1">{t(locale, 'contactDescription')}</p>
       <div class="flex flex-col" style="gap:16px; margin-top:8px;">
-        <span class="tp-label-sm" style="opacity:.62;">{t(locale, 'contactOrSocial')}</span>
+        <span class="tp-label-sm" style="opacity:var(--tp-dim, .62);">{t(locale, 'contactOrSocial')}</span>
         <div class="flex flex-wrap" style="gap:14px;">
           <a href="https://www.linkedin.com/in/xavier-gueret-47bb3019b/" target="_blank" rel="noopener" data-cursor="link" class="tp-social">
             <span class="flex items-center justify-center flex-none" style="width:22px; height:22px; background:#0A66C2; border-radius:3px;">
