@@ -76,8 +76,9 @@ export function startScene(caps: Capabilities): void {
   // --- layers -------------------------------------------------------------
   let theme = SCENE_THEME[getTheme()];
   renderer.setClearColor(theme.clear, 1);
+  // Reduced motion: the field does not answer the pointer (see `tick` too).
   const backdrop: Backdrop = createBackdrop(
-    caps.mobile ? SCENE.tokensLight : SCENE.tokens, renderer.getPixelRatio(), !caps.mobile, theme,
+    caps.mobile ? SCENE.tokensLight : SCENE.tokens, renderer.getPixelRatio(), !caps.mobile && !caps.reduced, theme,
   );
   const data = caps.plates ? selectPlates(readProjects(), MAX_PLATES) : [];
   const cards: Card[] = caps.plates ? createCards(scene, data, theme, caps.mobile) : [];
@@ -182,8 +183,9 @@ export function startScene(caps: Capabilities): void {
       const el = document.querySelector<HTMLElement>(a.getAttribute('href') ?? '');
       if (!el) return;
       e.preventDefault();
+      // Lenis is only absent under reduced motion: jump, do not glide.
       if (lenis) lenis.scrollTo(el, { offset: 0 });
-      else window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+      else window.scrollTo({ top: el.offsetTop, behavior: 'auto' });
     });
   });
 
@@ -458,13 +460,17 @@ export function startScene(caps: Capabilities): void {
     // would then sit over every section down to the footer.
     if (cue) cue.style.opacity = state.focused || state.progress > 0.05 ? '0' : '1';
     const p = cursor.pointer;
-    // Reduced motion keeps the shapes but stops the stream drifting on its own.
-    backdrop.update(caps.reduced ? 0 : t, state.stage, p.nx, p.ny, p.sx, p.sy);
-    if (tokens && t - tokensAt > 0.08) {
-      tokensAt = t;
-      tokens.textContent = Math.floor(1834217 + t * 1240000 + state.stage * 9e5).toLocaleString(numberLocale);
+    /* Reduced motion keeps the shapes, which follow the scroll, and holds
+       everything that would move on its own or with the pointer: the stream,
+       the pointer-driven turn, the grain and the token counter. */
+    const clock = caps.reduced ? 0 : t;
+    const still = caps.reduced ? 0 : 1;
+    backdrop.update(clock, state.stage, p.nx, p.ny, p.sx * still, p.sy * still);
+    if (tokens && (tokensAt < 0 || clock - tokensAt > 0.08)) {
+      tokensAt = clock;
+      tokens.textContent = Math.floor(1834217 + clock * 1240000 + state.stage * 9e5).toLocaleString(numberLocale);
     }
-    if (post) post.render(drawLayers, t); else drawLayers();
+    if (post) post.render(drawLayers, clock); else drawLayers();
   };
 
   requestAnimationFrame(tick);

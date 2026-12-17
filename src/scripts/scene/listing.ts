@@ -24,7 +24,7 @@ export function startListingBackdrop(canvas: HTMLCanvasElement, stage: number, c
   let theme = SCENE_THEME[getTheme()];
   renderer.setClearColor(theme.clear, 1);
   const backdrop = createBackdrop(
-    SCENE.tokensLight, renderer.getPixelRatio(), !caps.mobile, theme, LISTING_INTENSITY,
+    SCENE.tokensLight, renderer.getPixelRatio(), !caps.mobile && !caps.reduced, theme, LISTING_INTENSITY,
   );
 
   let themed = true;
@@ -74,8 +74,10 @@ export function startListingBackdrop(canvas: HTMLCanvasElement, stage: number, c
     }
     pointer.sx += (pointer.nx - pointer.sx) * 0.05;
     pointer.sy += (pointer.ny - pointer.sy) * 0.05;
+    // Reduced motion: no drift and no pointer-driven turn, as on the home.
     const t = caps.reduced ? 0 : (now - pausedOffset) * 0.001;
-    backdrop.update(t, stage, pointer.nx, pointer.ny, pointer.sx, pointer.sy, dissolve);
+    const still = caps.reduced ? 0 : 1;
+    backdrop.update(t, stage, pointer.nx, pointer.ny, pointer.sx * still, pointer.sy * still, dissolve);
     renderer.clear();
     renderer.render(backdrop.scene, backdrop.camera);
   };
