@@ -75,13 +75,25 @@ const { locale } = Astro.props;
   id="tp-scrollcue"
   aria-hidden="true"
   class="tp-label-sm fixed z-[60] flex items-center"
-  style="left:28px; bottom:28px; gap:14px; mix-blend-mode:difference; transition:opacity .5s ease; letter-spacing:.3em;"
+  style="left:28px; bottom:28px; gap:14px; transition:opacity .5s ease; letter-spacing:.3em;"
 >
   <span class="block bg-tp-white" style="width:1px; height:48px; animation:tpLine 2.4s cubic-bezier(.7,0,.3,1) infinite;"></span>
-  <span style="opacity:.82;">{t(locale, 'scrollCue')}</span>
+  <span style="opacity:var(--tp-dim, .82);">{t(locale, 'scrollCue')}</span>
 </div>
 
 <style>
+  /* White ink in `difference` stays white on black and inverts over a lit
+     glyph. On paper the ink is near-black and the difference with the ground
+     came out near-white: the cue measured 1.1:1. Paper draws it plainly, at
+     the secondary-text floor. */
+  #tp-scrollcue {
+    mix-blend-mode: difference;
+  }
+
+  :global(:root[data-theme='light']) #tp-scrollcue {
+    mix-blend-mode: normal;
+  }
+
   /* The cue was drawn for a full-bleed hero. On small screens the next
      section now reaches the first fold and a fixed cue lands on its heading;
      touch readers scroll by reflex anyway. */
