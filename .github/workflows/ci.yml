@@ -74,6 +74,8 @@ jobs:
           path: dist/
       - name: Check HTML structure, JSON-LD & internal links
         run: python3 scripts/check-html.py dist
+      - name: Check dimmed text contrast & project cards ground
+        run: python3 scripts/check-contrast.py dist
 
   check-i18n-links:
     name: Language switcher links
