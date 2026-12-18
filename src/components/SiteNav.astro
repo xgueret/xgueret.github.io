@@ -242,14 +242,12 @@ const links = [
     #tp-menu-toggle { display: inline-flex !important; }
   }
 
-  /* Phones and tablets: the copy column starts at the same 28px as the mark,
-     so once the page leaves the top the section labels ran under the logo.
-     The nav takes the page's ground from then on; the first view of the hero
-     keeps the backdrop running behind it. */
-  @media (max-width: 1024px) {
-    #tp-nav.is-scrolled {
-      background: rgb(var(--ground));
-    }
+  /* Once the page leaves the top the content scrolls under the nav: on narrow
+     screens the section labels ran under the logo, on wide ones the links ran
+     over the copy. The nav takes the page's ground from then on, at every
+     width; the first view of the hero keeps the backdrop running behind it. */
+  #tp-nav.is-scrolled {
+    background: rgb(var(--ground));
   }
 
   /* The panel rises from the bottom edge and drops back the same way. It stays
@@ -365,7 +363,7 @@ const links = [
     );
     observer.observe(sentinel);
 
-    // The nav's ground (narrow screens, see the styles) is needed from the
+    // The nav's ground (see the styles) is needed from the
     // first pixel of scroll, before the wordmark collapses.
     const nav = document.getElementById('tp-nav');
     const scrolled = new IntersectionObserver(
