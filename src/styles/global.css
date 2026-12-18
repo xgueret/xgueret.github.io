@@ -478,6 +478,22 @@
   #tp-cursor { display: none !important; }
 }
 
+/* The dot trails the pointer with inertia. Under reduced motion the reader
+   gets the system pointer back, as `Pause animations` does (`a11y.css`);
+   being a media query, it follows the setting live. */
+@media (prefers-reduced-motion: reduce) {
+  html.tp-cursor,
+  html.tp-cursor a,
+  html.tp-cursor button,
+  html.tp-cursor input,
+  html.tp-cursor textarea,
+  html.tp-cursor label {
+    cursor: revert;
+  }
+
+  #tp-cursor { display: none !important; }
+}
+
 /* ---- Home ------------------------------------------------------------- */
 /* Project grid stays in the accessibility tree while the 3D plates are drawn. */
 .tp-sr-grid {
