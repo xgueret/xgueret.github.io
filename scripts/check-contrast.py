@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard the static contrast of dimmed text and the project cards' ground in dist/.
 
-Two checks, standard library only, on the built site:
+Three checks, standard library only, on the built site:
 
 1. Dimmed text. Every text run in a page sits under some inline `opacity`
    values; their product, applied to `--ink` over `--ground`, must reach 4.5:1
@@ -9,8 +9,9 @@ Two checks, standard library only, on the built site:
    from the built CSS; `var(--tp-dim, x)` resolves per theme. Only ink text is
    checked: runs under an inline `color`, `aria-hidden` (decorative) or
    `mix-blend-mode` are skipped. Opacity set by class rules is not seen.
-2. Project cards. `.tp-projects-open article` must carry its `background`
+2. Project cards. `.tp-projects-open article` must carry an opaque ground
    outside any media query: the backdrop runs behind the cells at every width.
+3. `--tp-dim` stays light-only: the dark theme keeps each fallback opacity.
 
 The ground is the static page ground: text over the live canvas can measure
 lower, which this check does not model.
@@ -96,8 +97,29 @@ def read_theme(css: str) -> dict[str, dict[str, str]]:
         for prop, value in re.findall(r"(--[\w-]+)\s*:\s*([^;]+)", body):
             themes[name][prop] = value.strip()
     themes["light"] = {**themes["dark"], **themes["light"]}
-    themes["dark"].pop("--tp-dim", None)
     return themes
+
+
+OPAQUE = re.compile(
+    r"rgb\(\s*var\(--ground\)\s*\)|#[0-9a-f]{3}|#[0-9a-f]{6}|rgb\(\s*\d+[\s,]+\d+[\s,]+\d+\s*\)",
+    re.IGNORECASE,
+)
+
+
+def has_opaque_ground(css: str, selector: str = ".tp-projects-open article") -> bool:
+    """Whether a rule outside any media query gives `selector` an opaque ground.
+
+    The last `background`/`background-color` of the rule decides, and it must be
+    the ground variable or an opaque colour: `transparent`, `none`, an image or
+    an alpha value do not count.
+    """
+    for sel, body in top_level_rules(css):
+        if selector not in [s.strip() for s in sel.split(",")]:
+            continue
+        decls = re.findall(r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)", body)
+        if decls and OPAQUE.fullmatch(decls[-1].replace("!important", "").strip()):
+            return True
+    return False
 
 
 def luminance(rgb: tuple[float, float, float]) -> float:
@@ -220,20 +242,24 @@ def main() -> None:
         )
 
     print("=== Project cards ground ===")
-    grounded = any(
-        "background" in body
-        and ".tp-projects-open article" in [s.strip() for s in sel.split(",")]
-        for sel, body in top_level_rules(css)
-    )
-    if grounded:
+    if has_opaque_ground(css):
         print(
-            f"  {GREEN}✓{NC} .tp-projects-open article has a background at every width"
+            f"  {GREEN}✓{NC} .tp-projects-open article has an opaque ground at every width"
         )
     else:
         print(
-            f"  {RED}✗{NC} .tp-projects-open article has no background outside a media query"
+            f"  {RED}✗{NC} .tp-projects-open article has no opaque ground outside a media query"
         )
         errors += 1
+
+    print("=== --tp-dim scope ===")
+    if "--tp-dim" in themes["dark"]:
+        print(
+            f"  {RED}✗{NC} --tp-dim is declared on :root: it is meant for the light theme only"
+        )
+        errors += 1
+    else:
+        print(f"  {GREEN}✓{NC} --tp-dim is declared for the light theme only")
 
     if errors:
         print(f"\n{RED}{errors} contrast check(s) failed{NC}")
