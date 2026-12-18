@@ -1,3 +1,4 @@
+import { fontsSettled } from './ui/anchor';
 import { initCursor } from './ui/cursor';
 import { initSplitText } from './ui/split-text';
 
@@ -6,6 +7,6 @@ initSplitText();
 
 // Same readiness stamp as the home (see `home.ts`): no section changes height
 // after load here, so the web fonts are the last thing to settle.
-void document.fonts.ready.then(() => {
+void fontsSettled().then(() => {
   document.documentElement.dataset.tpReady = 'true';
 });
