@@ -64,7 +64,7 @@ const links = [
   <div id="tp-nav-links" class="tp-label items-center" style="display:flex; gap:28px; letter-spacing:.24em;">
     {home && (
       /* Decorative: ticks with the home backdrop, driven from scene/index.ts. */
-      <span aria-hidden="true" style="white-space:nowrap;">
+      <span class="tp-nav-meter" aria-hidden="true" style="white-space:nowrap;">
         <span style="opacity:var(--tp-dim, .62);">{t(locale, 'tokensLabel')}</span><span id="tp-tokens" class="text-tp-lime" style="margin-left:.6em; font-variant-numeric:tabular-nums;">0</span>
       </span>
     )}
@@ -227,6 +227,14 @@ const links = [
      runs into the hundreds of millions. */
   @media (max-width: 1365px) {
     .tp-logo-role { display: none; }
+  }
+
+  /* The counter is decorative, and from 821 px up to about 940 px it pushed
+     the last links (theme toggle, language) past the right edge. The links
+     win the row up to the tablet width, where the narrow layout ends anyway.
+     Enlarged text takes the same room at every width: see `a11y.css`. */
+  @media (max-width: 1024px) {
+    .tp-nav-meter { display: none; }
   }
 
   @media (max-width: 820px) {
