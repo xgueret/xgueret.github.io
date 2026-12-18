@@ -58,10 +58,16 @@ export function fontsSettled(): Promise<unknown> {
     .then(nextFrame);
 }
 
-/** Whether `el` sits where a jump to it stops: its top on its scroll margin. */
+/**
+ * Whether `el` sits where a jump to it stops: its top on its scroll margin, or
+ * below it with the page scrolled to the end (the last section, #tp-contact at
+ * 1024 px, cannot reach its margin).
+ */
 function onTarget(el: HTMLElement): boolean {
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-  return Math.abs(el.getBoundingClientRect().top - margin) <= 2;
+  const top = el.getBoundingClientRect().top;
+  const atEnd = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1;
+  return Math.abs(top - margin) <= 2 || (top > margin && atEnd);
 }
 
 const leftOnTargetKey = (): string => `tp-anchor:${location.pathname}${location.hash}`;
