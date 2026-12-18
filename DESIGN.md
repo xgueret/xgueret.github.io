@@ -72,6 +72,13 @@ list of cells over the backdrop, and each cell carries the page ground
 (`rgb(var(--ground))`, opaque) so the glyphs never run through the copy.
 `scripts/check-contrast.py` holds that rule.
 
+The nav floats on the backdrop at the top of a page and takes the page ground
+(`rgb(var(--ground))`, opaque, no border, blur or shadow) as soon as the page
+scrolls, at every width, so neither the copy nor the glyphs run under its
+links. A jump to a home section stops 92px down (`scroll-margin-top`), clear of
+that ground; a direct link to one (`/#tp-cv`) is landed again once the page's
+layout is final. `scripts/check-layout.py` holds both.
+
 Secondary text (meta, counts, the inactive language) is drawn at a reduced
 ink opacity, written `var(--tp-dim, x)`: each rule keeps its own value `x` in
 the dark theme, and the light theme sets `--tp-dim: 0.7` once, a floor that
