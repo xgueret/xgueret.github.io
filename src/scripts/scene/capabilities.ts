@@ -37,7 +37,14 @@ export function detectCapabilities(): Capabilities {
   };
 }
 
-/** Calls `cb` whenever the system reduced-motion setting changes while the page is open. */
-export function onReducedMotionChange(cb: (reduced: boolean) => void): void {
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => cb(e.matches));
+/**
+ * Calls `cb` whenever the system reduced-motion setting changes while the page
+ * is open. Returns the unsubscribe; the scene and the listings live as long as
+ * the document and have no teardown, so nothing calls it today.
+ */
+export function onReducedMotionChange(cb: (reduced: boolean) => void): () => void {
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const listener = (e: MediaQueryListEvent): void => cb(e.matches);
+  mq.addEventListener('change', listener);
+  return () => mq.removeEventListener('change', listener);
 }
