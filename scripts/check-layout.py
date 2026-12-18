@@ -11,19 +11,32 @@ or on the animation frame:
 1. Nav row. From 821 to 1600 px the desktop nav row stays inside the viewport
    and on one line, FR/EN, home and blog, at 100/115/130/150 % text, with the
    home's token counter forced to nine digits.
-2. Nav band. Up to 1024 px, no visible text or control of the page sits under
-   the logo, wordmark or menu button at any scroll step.
-3. Accessibility button. It covers no visible text or control of the page and
+2. Nav band. Phones to 1920 px, no visible text or control of the page sits
+   under the logo, wordmark, links or menu button at any scroll step.
+3. Nav ground. Transparent at the top of the page, the page's opaque ground
+   once scrolled, at 1025/1366/1920 px, both themes, home, blog, an article
+   and the projects page.
+4. Accessibility button. It covers no visible text or control of the page and
    no nav mark, phones to wide touch screens.
-4. Keyboard. Tab reaches the accessibility button, Enter opens the panel,
+5. Keyboard. Tab reaches the accessibility button, Enter opens the panel,
    Escape closes it and gives the focus back.
-5. Anchors. After a nav or menu click and after a hash URL, the section label
-   sits below the nav (reduced motion: native jumps).
-6. Project cards. The cells compute an opaque ground in both themes.
-7. Reduced motion. The custom cursor dot is not displayed and smooth scroll
+6. Anchors. After a nav or menu click and after a hash URL, the section is on
+   screen with its top at or under the nav's bottom edge.
+7. Direct links. /#tp-about and /#tp-cv, FR and EN, 1024/1025/1366/1920 px,
+   with and without reduced motion: on screen and clear of the nav once the
+   page says it is ready, and again after a reload.
+8. Project cards. The cells compute an opaque ground in both themes.
+9. Reduced motion. The custom cursor dot is not displayed and smooth scroll
    is off; flipping the system setting while the page is open applies at
-   once, both ways, and never releases `Pause animations`. The smooth-scroll
-   half needs the WebGL scene: on the fallback path it is reported, not run.
+   once, both ways, and never releases `Pause animations`. This half needs the
+   WebGL scene, and fails if it does not start.
+10. Fallback. With WebGL2 taken away the home still reads: no canvas, the
+   project list in the work section, the page ready, a direct link landed.
+
+Every page is measured once it stamps `<html data-tp-ready="true">` (layout
+final, direct link landed), not after a fixed delay. TP_LEGACY_WAIT=1 waits a
+fixed 900 ms instead: only to run these checks against builds older than the
+stamp, to show they catch those builds' defects.
 
 Usage: uv run scripts/check-layout.py dist
 """
@@ -32,17 +45,23 @@ from __future__ import annotations
 
 import functools
 import http.server
+import os
 import sys
 import threading
 from pathlib import Path
 
 from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 DIST_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
+LEGACY_WAIT = os.environ.get("TP_LEGACY_WAIT") == "1"
+ARTICLE = "/blog/ckad-dojo/"
+NO_WEBGL = (
+    "Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined });"
+)
 
 RED = "\033[0;31m"
 GREEN = "\033[0;32m"
-YELLOW = "\033[0;33m"
 NC = "\033[0m"
 
 VIS_JS = """
@@ -153,8 +172,9 @@ def page_at(
     reduced: bool = True,
     theme: str = "dark",
     font: str | None = None,
+    webgl: bool = True,
 ) -> Page:
-    """A fresh context on `path`, local requests only, theme and text size preset."""
+    """A fresh context on `path`, local requests only, theme and text size preset, once ready."""
     ctx = browser.new_context(
         viewport={"width": w, "height": h},
         device_scale_factor=2 if touch else 1,
@@ -169,6 +189,8 @@ def page_at(
         else " } catch (e) {}"
     )
     ctx.add_init_script(init)
+    if not webgl:
+        ctx.add_init_script(NO_WEBGL)
     page = ctx.new_page()
     page.route(
         "**/*",
@@ -180,8 +202,39 @@ def page_at(
     )
     page.goto(base + path, wait_until="load")
     page.add_script_tag(content=VIS_JS)
-    page.wait_for_timeout(900)
+    wait_ready(page)
     return page
+
+
+def wait_ready(page: Page) -> bool:
+    """Wait for the page's own readiness stamp; record a failure if it never comes."""
+    if LEGACY_WAIT:
+        page.wait_for_timeout(900)
+        return True
+    try:
+        page.wait_for_function(
+            "document.documentElement.dataset.tpReady === 'true'", timeout=15000
+        )
+        return True
+    except PlaywrightTimeout:
+        report(False, f"{page.url}: no data-tp-ready after 15 s")
+        return False
+
+
+def settle(page: Page) -> None:
+    """Wait until a glide or jump has stopped: the same scrollY twice, 100 ms apart."""
+    last = None
+    for _ in range(40):
+        y = page.evaluate("scrollY")
+        if y == last:
+            return
+        last = y
+        page.wait_for_timeout(100)
+
+
+ON_SCREEN_JS = """(id) => { const r = document.getElementById(id).getBoundingClientRect();
+  const nav = document.getElementById('tp-nav').getBoundingClientRect().bottom;
+  return r.top >= nav - 1 && r.top < innerHeight - 40 ? null : `top ${Math.round(r.top)} (nav ends ${Math.round(nav)}, viewport ${innerHeight})`; }"""
 
 
 def scroll_scan(page: Page, js: str, step: int = 80) -> tuple[int, str | None]:
@@ -220,8 +273,8 @@ def check_nav_row(browser: Browser, base: str) -> None:
 
 
 def check_nav_band(browser: Browser, base: str) -> None:
-    """2. Up to 1024 px no page content scrolls under the nav marks."""
-    print("=== Nav band (<= 1024 px) ===")
+    """2. No page content scrolls under the nav marks, phones to 1920 px."""
+    print("=== Nav band ===")
     for name, w, h, touch, path, font in [
         ("390", 390, 844, True, "/", None),
         ("390 EN", 390, 844, True, "/en/", None),
@@ -230,6 +283,11 @@ def check_nav_band(browser: Browser, base: str) -> None:
         ("1024", 1024, 768, False, "/", None),
         ("390 text 150 %", 390, 844, True, "/", "150"),
         ("390 /blog/", 390, 844, True, "/blog/", None),
+        ("1025", 1025, 768, False, "/", None),
+        ("1366", 1366, 768, False, "/", None),
+        ("1366 EN", 1366, 768, False, "/en/", None),
+        ("1920", 1920, 1080, False, "/", None),
+        ("1366 article", 1366, 768, False, ARTICLE, None),
     ]:
         page = page_at(browser, base, path, w, h, touch=touch, font=font)
         steps, problem = scroll_scan(page, BAND_JS)
@@ -237,8 +295,47 @@ def check_nav_band(browser: Browser, base: str) -> None:
         page.context.close()
 
 
+def check_nav_ground(browser: Browser, base: str) -> None:
+    """3. The nav is transparent at the top and takes the page's ground once scrolled."""
+    print("=== Nav ground (>= 1025 px) ===")
+    js = """() => { const nav = document.getElementById('tp-nav');
+      const bg = (getComputedStyle(nav).backgroundColor.match(/[\\d.]+/g) || []).map(Number);
+      const ground = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim().split(/[\\s,]+/).map(Number);
+      return { alpha: bg.length === 3 ? 1 : (bg[3] ?? 0), same: ground.length === 3 && ground.every((v, i) => v === bg[i]),
+        bg: getComputedStyle(nav).backgroundColor }; }"""
+    for theme in ("dark", "light"):
+        for path in ("/", "/en/", "/blog/", ARTICLE, "/projects/"):
+            bad = []
+            for w, h in ((1025, 768), (1366, 768), (1920, 1080)):
+                page = page_at(browser, base, path, w, h, theme=theme)
+                top = page.evaluate(js)
+                if top["alpha"] > 0.05:
+                    bad.append(f"{w} px opaque at the top ({top['bg']})")
+                page.evaluate("window.scrollTo({ top: 400, behavior: 'instant' })")
+                try:
+                    page.wait_for_function(
+                        "document.getElementById('tp-nav').classList.contains('is-scrolled')",
+                        timeout=3000,
+                    )
+                except PlaywrightTimeout:
+                    bad.append(f"{w} px never marked scrolled")
+                down = page.evaluate(js)
+                if down["alpha"] < 1 or not down["same"]:
+                    bad.append(f"{w} px scrolled ground {down['bg']}")
+                page.context.close()
+            report(
+                not bad,
+                f"{theme} {path}: "
+                + (
+                    bad[0]
+                    if bad
+                    else "transparent at the top, page ground once scrolled"
+                ),
+            )
+
+
 def check_button(browser: Browser, base: str) -> None:
-    """3. The accessibility button covers neither content nor nav marks."""
+    """4. The accessibility button covers neither content nor nav marks."""
     print("=== Accessibility button placement ===")
     for name, w, h, touch, path in [
         ("390", 390, 844, True, "/"),
@@ -256,7 +353,7 @@ def check_button(browser: Browser, base: str) -> None:
 
 
 def check_keyboard(browser: Browser, base: str) -> None:
-    """4. Tab, Enter and Escape on the accessibility button."""
+    """5. Tab, Enter and Escape on the accessibility button."""
     print("=== Keyboard path to the accessibility panel ===")
     for name, w, h, touch in [
         ("390", 390, 844, True),
@@ -287,10 +384,8 @@ def check_keyboard(browser: Browser, base: str) -> None:
 
 
 def check_anchors(browser: Browser, base: str) -> None:
-    """5. Section labels land below the nav after a jump."""
-    print("=== Anchor jumps clear the nav ===")
-    label = """(id) => { const l = document.getElementById(id).querySelector('.tp-label').getBoundingClientRect();
-      return l.top >= document.getElementById('tp-nav').getBoundingClientRect().bottom - 1; }"""
+    """6. A hash URL or a nav/menu click puts the section on screen, clear of the nav."""
+    print("=== Anchor jumps land on screen, clear of the nav ===")
     for name, w, h, touch in [
         ("390", 390, 844, True),
         ("768", 768, 1024, True),
@@ -299,9 +394,9 @@ def check_anchors(browser: Browser, base: str) -> None:
         bad = []
         for target in ("tp-about", "tp-cv", "tp-contact"):
             page = page_at(browser, base, f"/#{target}", w, h, touch=touch)
-            page.wait_for_timeout(600)
-            if not page.evaluate(label, target):
-                bad.append(f"hash #{target}")
+            problem = page.evaluate(ON_SCREEN_JS, target)
+            if problem:
+                bad.append(f"hash #{target} {problem}")
             page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
             if page.is_visible("#tp-menu-toggle"):
                 page.click("#tp-menu-toggle")
@@ -309,19 +404,51 @@ def check_anchors(browser: Browser, base: str) -> None:
                 page.click(f'#tp-menu a[href$="#{target}"]')
             else:
                 page.click(f'#tp-nav-links a[href$="#{target}"]')
-            page.wait_for_timeout(700)
-            if not page.evaluate(label, target):
-                bad.append(f"click #{target}")
+            page.wait_for_timeout(300)
+            settle(page)
+            problem = page.evaluate(ON_SCREEN_JS, target)
+            if problem:
+                bad.append(f"click #{target} {problem}")
             page.context.close()
-        report(
-            not bad,
-            f"{name}: "
-            + (", ".join(bad) + " under the nav" if bad else "6 jumps clear"),
-        )
+        report(not bad, f"{name}: " + (bad[0] if bad else "6 jumps on screen"))
+
+
+def check_direct_links(browser: Browser, base: str) -> None:
+    """7. A shared /#tp-about or /#tp-cv lands on screen, clear of the nav, and again on reload."""
+    print("=== Direct links (1024/1025/1366/1920 px) ===")
+    for reduced in (True, False):
+        for loc in ("/", "/en/"):
+            bad = []
+            for w, h in ((1024, 768), (1025, 768), (1366, 768), (1920, 1080)):
+                for target in ("tp-about", "tp-cv"):
+                    page = page_at(
+                        browser, base, f"{loc}#{target}", w, h, reduced=reduced
+                    )
+                    settle(page)
+                    problem = page.evaluate(ON_SCREEN_JS, target)
+                    if problem:
+                        bad.append(f"{w} px #{target} {problem}")
+                    page.reload(wait_until="load")
+                    wait_ready(page)
+                    settle(page)
+                    problem = page.evaluate(ON_SCREEN_JS, target)
+                    if problem:
+                        bad.append(f"{w} px #{target} after reload {problem}")
+                    page.context.close()
+            mode = "reduced motion" if reduced else "motion"
+            report(
+                not bad,
+                f"{loc} {mode}: "
+                + (
+                    f"{bad[0]} (+{len(bad) - 1} more)"
+                    if bad
+                    else "16 landings on screen"
+                ),
+            )
 
 
 def check_cards(browser: Browser, base: str) -> None:
-    """6. The project cells compute an opaque ground."""
+    """8. The project cells compute an opaque ground."""
     print("=== Project cards ground ===")
     js = """() => { const a = [...document.querySelectorAll('.tp-projects-open article')];
       if (!a.length) return 'no open project cells';
@@ -339,7 +466,7 @@ def check_cards(browser: Browser, base: str) -> None:
 
 
 def check_reduced_motion(browser: Browser, base: str) -> None:
-    """7. Reduced motion at load and flipped live, against Pause animations."""
+    """9. Reduced motion at load and flipped live, against Pause animations."""
     print("=== Reduced motion ===")
     state = """() => ({ dot: getComputedStyle(document.getElementById('tp-cursor')).display,
       lenis: document.documentElement.classList.contains('lenis'),
@@ -360,12 +487,11 @@ def check_reduced_motion(browser: Browser, base: str) -> None:
         )
         page.context.close()
     page = page_at(browser, base, "/", 1366, 768, reduced=False)
-    scene = page.evaluate("document.documentElement.classList.contains('lenis')")
-    if not scene:
-        print(
-            f"  {YELLOW}-{NC} / smooth-scroll flips not run: the WebGL scene did not start (fallback path)"
-        )
-    else:
+    scene = page.evaluate(
+        "document.documentElement.classList.contains('lenis') && getComputedStyle(document.getElementById('tp-gl')).display !== 'none'"
+    )
+    report(scene, "/ the WebGL scene started (smooth scroll on, canvas shown)")
+    if scene:
         page.emulate_media(reduced_motion="reduce")
         page.wait_for_timeout(300)
         s = page.evaluate(state)
@@ -392,6 +518,32 @@ def check_reduced_motion(browser: Browser, base: str) -> None:
     page.context.close()
 
 
+def check_fallback(browser: Browser, base: str) -> None:
+    """10. Without WebGL2 the home reads as a page: list shown, ready, link landed."""
+    print("=== Fallback without WebGL2 ===")
+    state = """() => { const g = document.getElementById('tp-projects');
+      return { lenis: document.documentElement.classList.contains('lenis'),
+        canvas: getComputedStyle(document.getElementById('tp-gl')).display,
+        list: !!(g && g.classList.contains('tp-projects-open') && g.closest('#tp-work')),
+        cells: g ? g.querySelectorAll('article').length : 0 }; }"""
+    for loc in ("/", "/en/"):
+        page = page_at(
+            browser, base, f"{loc}#tp-cv", 1366, 768, reduced=False, webgl=False
+        )
+        s = page.evaluate(state)
+        landed = page.evaluate(ON_SCREEN_JS, "tp-cv")
+        report(
+            not s["lenis"]
+            and s["canvas"] == "none"
+            and s["list"]
+            and s["cells"] > 0
+            and landed is None,
+            f"{loc}: smooth scroll {s['lenis']}, canvas {s['canvas']}, list in #tp-work {s['list']} "
+            f"({s['cells']} cells), #tp-cv {landed or 'on screen'}",
+        )
+        page.context.close()
+
+
 def main() -> None:
     """Serve dist/, run every check in one browser, exit non-zero on any failure."""
     if not DIST_DIR.is_dir():
@@ -404,11 +556,14 @@ def main() -> None:
             for check in (
                 check_nav_row,
                 check_nav_band,
+                check_nav_ground,
                 check_button,
                 check_keyboard,
                 check_anchors,
+                check_direct_links,
                 check_cards,
                 check_reduced_motion,
+                check_fallback,
             ):
                 check(browser, base)
             browser.close()
