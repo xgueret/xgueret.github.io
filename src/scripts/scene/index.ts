@@ -207,7 +207,7 @@ export function startScene(caps: Capabilities): void {
       e.preventDefault();
       // Lenis is only absent under reduced motion (see `syncScroll`): jump, do
       // not glide. Both paths honour the section's scroll-margin (the nav's
-      // ground on phones).
+      // ground).
       if (lenis) lenis.scrollTo(el, { offset: 0 });
       else el.scrollIntoView({ block: 'start', behavior: 'auto' });
     });

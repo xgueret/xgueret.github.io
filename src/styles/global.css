@@ -270,13 +270,19 @@
   height: auto !important;
 }
 
-/* Up to 1024px the nav has a ground of its own once the page scrolls (see
-   SiteNav), 92px tall. A jump to a section stops under it, so the section's
+/* The nav has a ground of its own once the page scrolls (see SiteNav), about
+   90px tall at every width. A jump to a section stops under it, so the section's
    label is not the line it hides; Lenis and native hash jumps both honour this. */
-@media (max-width: 1024px) {
-  #tp-main section[id] {
-    scroll-margin-top: 92px;
-  }
+#tp-main section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* The list moves: it is served after #tp-main and `revealProjectList()` puts it
+   inside #tp-work. A cell picked as the scroll anchor that Chrome saves for a
+   reload or a back/forward then resolves to the served place, at the bottom of
+   the page. Never anchor on it. */
+#tp-projects {
+  overflow-anchor: none;
 }
 
 /* Phones and tablets: one column. */
