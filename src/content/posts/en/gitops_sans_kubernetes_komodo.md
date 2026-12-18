@@ -23,8 +23,6 @@ A Git repository and an agent that reads it are not enough to call it GitOps. Th
 
 **Komodo** is an open source tool that deploys and monitors Docker containers on one or more servers. In my homelab, it deploys one app, **kandidat**, from a Docker Compose file versioned in a Git repository, with no Kubernetes. I describe the real setup and one observed deployment, then hold them up against the four **OpenGitOps** principles. The result: one principle met, two partly met, one not met at all.
 
----
-
 ## GitOps: four principles, not a tool
 
 The **OpenGitOps** project, hosted by the CNCF, defines GitOps with four principles ([version 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md)):
@@ -48,8 +46,6 @@ None of the principles mentions Kubernetes. Argo CD and Flux are the best-known 
 
 Triggers deserve the same care. A **webhook** tells the agent there is something new. A **periodic sync** has the agent check Git at a fixed interval. **Reconciliation** compares the actual state with the desired state. **Drift correction** reverts a change made outside Git. The first two are about Git, the last two about what is running.
 
----
-
 ## The setup in my homelab
 
 The starting point was simple: I wanted a GitOps approach for my Docker containers. Komodo was a suggestion from the AI agent I was working with at the time. I did not compare it with Portainer, or with k3s plus Argo CD or Flux, before adopting it. This article does, after the fact, the evaluation I had not done.
@@ -63,60 +59,48 @@ Everything sits on one Proxmox virtual machine used as a Docker host. It runs th
 These three containers are deployed by an **Ansible** role that I run myself. So Komodo is not managed with GitOps: it is configuration as code, pushed from my machine. The Git repository, its protection rules and Komodo's read token are created by **Terraform**.
 
 <figure class="tp-diagram">
-<svg viewBox="0 0 420 610" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 340 600" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="fig1-title">Architecture: from the app's CI to the containers</title>
-<desc id="fig1-desc">Top to bottom. The app's CI builds the image, then opens and merges a merge request on the homelab-gitops repository, which holds one compose.yaml per stack. Komodo Core, on the Docker host, reads that repository every ten minutes through a scheduled procedure: the arrow goes from Komodo to Git, it is a pull. Komodo Core stores its state in MongoDB and hands the deployment to Komodo Periphery, which runs docker compose up. The app container and its database container are the result. On the right, outside the loop, Terraform creates the GitLab project, its protected branch and the read token, and Ansible deploys Komodo itself: both tools are run by hand.</desc>
-<defs><marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<desc id="fig1-desc">Top to bottom. The app's CI builds the image, then opens and merges a merge request on the homelab-gitops repository, which holds one compose.yaml per stack. On the Docker host, Komodo Core, with its MongoDB database, reads that repository every ten minutes through a scheduled procedure: the arrow goes from Komodo to Git, it is a pull. Komodo Core hands the deployment to Komodo Periphery, which runs docker compose up -d. The app container and its database container are the result. At the bottom, outside the loop and run by hand: Terraform creates the GitLab project and the read token, and Ansible deploys Komodo itself.</desc>
+<defs><marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="fig1-arrow-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" class="tp-acc"/></marker></defs>
 <g fill="none" stroke="currentColor" stroke-width="1.5">
-<rect x="10" y="10" width="260" height="62" rx="6"/>
-<rect x="10" y="120" width="260" height="62" rx="6" class="tp-acc"/>
-<rect x="4" y="226" width="410" height="376" rx="10" stroke-dasharray="5 4" class="tp-dim"/>
-<rect x="20" y="262" width="250" height="62" rx="6"/>
-<rect x="290" y="262" width="110" height="62" rx="6"/>
-<rect x="20" y="384" width="250" height="62" rx="6"/>
-<rect x="20" y="506" width="250" height="78" rx="6"/>
-<rect x="290" y="10" width="120" height="78" rx="6" stroke-dasharray="3 3" class="tp-dim"/>
-<rect x="290" y="120" width="120" height="78" rx="6" stroke-dasharray="3 3" class="tp-dim"/>
+<rect x="10" y="10" width="320" height="56" rx="6"/>
+<rect x="10" y="100" width="320" height="56" rx="6" class="tp-acc"/>
+<rect x="4" y="200" width="332" height="300" rx="10" stroke-dasharray="5 4" class="tp-dim"/>
+<rect x="20" y="234" width="300" height="56" rx="6"/>
+<rect x="20" y="324" width="300" height="56" rx="6"/>
+<rect x="20" y="414" width="300" height="70" rx="6"/>
+<rect x="10" y="516" width="320" height="76" rx="6" stroke-dasharray="3 3" class="tp-dim"/>
 </g>
-<g stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#fig1-arrow)">
-<line x1="140" y1="72" x2="140" y2="116"/>
-<line x1="140" y1="260" x2="140" y2="186" class="tp-acc"/>
-<line x1="272" y1="293" x2="286" y2="293"/>
-<line x1="145" y1="324" x2="145" y2="380"/>
-<line x1="145" y1="446" x2="145" y2="502"/>
-<line x1="300" y1="88" x2="274" y2="140" stroke-dasharray="3 3" class="tp-dim"/>
-<line x1="350" y1="198" x2="350" y2="222" stroke-dasharray="3 3" class="tp-dim"/>
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<line x1="60" y1="66" x2="60" y2="96" marker-end="url(#fig1-arrow)"/>
+<line x1="170" y1="232" x2="170" y2="160" stroke-width="2" class="tp-acc" marker-end="url(#fig1-arrow-acc)"/>
+<line x1="170" y1="290" x2="170" y2="320" marker-end="url(#fig1-arrow)"/>
+<line x1="170" y1="380" x2="170" y2="410" marker-end="url(#fig1-arrow)"/>
 </g>
 <g fill="currentColor" font-family="inherit" font-size="13">
-<text x="20" y="34" font-weight="600">App CI</text>
-<text x="20" y="54">builds the image, opens</text>
-<text x="20" y="68">and merges a merge request</text>
-<text x="148" y="100" class="tp-dim">merged MR</text>
-<text x="20" y="144" font-weight="600">homelab-gitops repository</text>
-<text x="20" y="164">one compose.yaml per stack</text>
-<text x="148" y="212" class="tp-acc">pull, every 10 min</text>
-<text x="16" y="250" class="tp-dim">Docker host (local network)</text>
-<text x="30" y="286" font-weight="600">Komodo Core</text>
-<text x="30" y="306">scheduled procedure</text>
-<text x="300" y="286" font-weight="600">MongoDB</text>
-<text x="300" y="306">Komodo state</text>
-<text x="30" y="408" font-weight="600">Komodo Periphery</text>
-<text x="30" y="428">docker compose up -d</text>
-<text x="30" y="530" font-weight="600">Containers</text>
-<text x="30" y="550">app + database</text>
-<text x="30" y="568" class="tp-dim">dedicated Postgres container</text>
-<text x="300" y="34" font-weight="600">Terraform</text>
-<text x="300" y="54">GitLab project,</text>
-<text x="300" y="70">read token</text>
-<text x="300" y="144" font-weight="600">Ansible</text>
-<text x="300" y="164">deploys Komodo</text>
-<text x="300" y="180" class="tp-dim">both run by hand</text>
+<text x="22" y="34" font-weight="600">App CI</text>
+<text x="22" y="54">builds the image, merges the MR</text>
+<text x="70" y="86" class="tp-dim">merged MR</text>
+<text x="22" y="124" font-weight="600">homelab-gitops repository</text>
+<text x="22" y="144">one compose.yaml per stack</text>
+<text x="180" y="186" class="tp-acc">pull, every 10 min</text>
+<text x="14" y="222" class="tp-dim">Docker host (local network)</text>
+<text x="32" y="258" font-weight="600">Komodo Core + MongoDB</text>
+<text x="32" y="278">scheduled procedure, state</text>
+<text x="32" y="348" font-weight="600">Komodo Periphery</text>
+<text x="32" y="368">docker compose up -d</text>
+<text x="32" y="440" font-weight="600">Containers</text>
+<text x="32" y="460">app + database</text>
+<text x="22" y="538" class="tp-dim">Outside the loop, run by hand:</text>
+<text x="22" y="560">Terraform: GitLab project, read token</text>
+<text x="22" y="580">Ansible: deploys Komodo</text>
 </g>
 </svg>
 <figcaption>Figure 1. The only arrow from the host to Git is a pull. Ansible and Terraform stay outside the loop: I run them myself.</figcaption>
 </figure>
 
-The `homelab-gitops` repository holds one folder per **Stack**, Komodo's name for a Docker Compose project. It holds three, but only one active app goes through Komodo today: **kandidat**, my job application tracker. Another stack is abandoned, and the third was never deployed. The rest of the host is deployed by other means.
+The `homelab-gitops` repository holds one folder per **Stack**, Komodo's name for a Docker Compose project. It holds three, but only one active app goes through Komodo: **kandidat**, my job application tracker. Another stack is abandoned, and the third is not deployed. The rest of the host is deployed by other means.
 
 ### From push-based to pull-based deployment
 
@@ -146,11 +130,9 @@ A single action, `BatchDeployStackIfChanged`, applied to the stacks whose name m
 
 The UI confirms the cadence: every run leaves a "Run Procedure" entry, ten minutes apart.
 
----
-
 ## A real deployment, end to end
 
-Here is the stack's Compose file, anonymized (image names, paths and ports replaced):
+Here is the stack's Compose file, simplified and anonymized (image names, paths and ports replaced, secondary settings removed):
 
 ```yaml
 services:
@@ -201,7 +183,7 @@ DB_PASSWORD=[[DB_PASSWORD]]
 
 The values live in Komodo, as **variables** marked secret. The `[[NAME]]` syntax injects them into the stack's environment. At deploy time, a `.env` file is written next to `compose.yaml` on the host, and Compose reads `${SECRET_KEY}` and `${DB_PASSWORD}` from it.
 
-The export only lists the settings that differ from the defaults. Whatever is missing therefore takes Komodo 2.3.4's default: branch `main`, no extra arguments for Compose, no image polling or automatic image updates (`poll_for_updates` and `auto_update` off), and the stack's webhook **enabled**.
+The export only lists the settings that differ from the defaults. Whatever is missing therefore takes Komodo 2.3.4's default: branch `main`, no extra arguments for Compose, no image polling or automatic image updates (`poll_for_updates` and `auto_update` off), and the stack's webhook **enabled**. For the latter, that is the default given by the version 2.3.4 source code: I deduce it from the key's absence in the export.
 
 An app update follows this path:
 
@@ -227,7 +209,7 @@ Third-party images take another path. Postgres is pinned by **tag and digest**. 
 
 The containers are described declaratively in `compose.yaml`: images, volumes, dependencies, health checks. Komodo itself is described in the Ansible templates.
 
-But what makes the loop work is in none of my repositories: the stack definition (which repository, which branch, which server), the scheduled procedure and the variables. I created them in Komodo's UI, and they live in its MongoDB database. The procedure can be exported to TOML, as shown above, but that export lives nowhere in Git. So the Git content is not "sufficient to recreate the system". If I lose that database with no backup, I recreate the stack and the procedure by hand.
+But what makes the loop work is in none of my repositories: the stack definition (which repository, which branch, which server), the scheduled procedure and the variables. I created them in Komodo's UI, and they live in its MongoDB database. The procedure and the stack can be exported to TOML, as shown above, but those exports are in no repository. So the Git content is not "sufficient to recreate the system". If I lose that database with no backup, I recreate the stack and the procedure by hand.
 
 ### Versioned and Immutable: partly met
 
@@ -259,32 +241,29 @@ So the procedure reacts to a **change in Git**, not to a **divergence of the act
 ## What the loop does not see
 
 <figure class="tp-diagram">
-<svg viewBox="0 0 420 330" role="img" aria-labelledby="fig2-title fig2-desc" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 340 352" role="img" aria-labelledby="fig2-title fig2-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="fig2-title">What the Komodo procedure compares</title>
-<desc id="fig2-desc">Three boxes. Top left, compose.yaml in Git. Top right, the deployed contents, recorded in the Komodo database at the last deployment. A solid double arrow links them: this is the only comparison made every ten minutes; if they differ, Komodo redeploys. At the bottom, the containers running on the host. Komodo observes their status, shown by a dashed line, but no arrow brings that observation back into the decision to deploy: a stopped container, an orphan container or a file edited by hand on the host trigger nothing.</desc>
-<defs><marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<desc id="fig2-desc">Three stacked boxes. At the top, Git: compose.yaml, the desired state. In the middle, the Komodo database: the contents recorded at the last deployment. A solid double arrow links the two: this is the only comparison, made every ten minutes; if they differ, Komodo redeploys. At the bottom, the running containers. Komodo observes their status, shown by a dashed line, but that observation does not feed the decision to deploy: a container stopped by hand, an orphan container or a file edited on the host trigger nothing.</desc>
+<defs><marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker><marker id="fig2-arrow-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor" class="tp-acc"/></marker></defs>
 <g fill="none" stroke="currentColor" stroke-width="1.5">
-<rect x="10" y="10" width="170" height="78" rx="6"/>
-<rect x="240" y="10" width="170" height="78" rx="6"/>
-<rect x="60" y="214" width="300" height="96" rx="6" class="tp-dim"/>
+<rect x="10" y="10" width="320" height="56" rx="6"/>
+<rect x="10" y="124" width="320" height="56" rx="6"/>
+<rect x="10" y="246" width="320" height="96" rx="6" class="tp-dim"/>
 </g>
-<line x1="184" y1="49" x2="236" y2="49" stroke="currentColor" stroke-width="2" class="tp-acc" marker-start="url(#fig2-arrow)" marker-end="url(#fig2-arrow)"/>
-<line x1="325" y1="92" x2="300" y2="210" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" class="tp-dim"/>
+<line x1="40" y1="70" x2="40" y2="120" stroke="currentColor" stroke-width="2" class="tp-acc" marker-start="url(#fig2-arrow-acc)" marker-end="url(#fig2-arrow-acc)"/>
+<line x1="40" y1="184" x2="40" y2="242" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" class="tp-dim"/>
 <g fill="currentColor" font-family="inherit" font-size="13">
-<text x="22" y="36" font-weight="600">Git</text>
-<text x="22" y="56">compose.yaml</text>
-<text x="22" y="74" class="tp-dim">the desired state</text>
-<text x="252" y="36" font-weight="600">Komodo database</text>
-<text x="252" y="56">deployed contents</text>
-<text x="252" y="74" class="tp-dim">at the last deployment</text>
-<text x="100" y="128" class="tp-acc">only comparison:</text>
-<text x="100" y="146" class="tp-acc">different? redeploy</text>
-<text x="322" y="160" class="tp-dim">status observed,</text>
-<text x="322" y="176" class="tp-dim">not compared</text>
-<text x="76" y="240" font-weight="600">Running containers</text>
-<text x="76" y="262">stopped by hand: nothing</text>
-<text x="76" y="280">orphan: nothing</text>
-<text x="76" y="298">file edited on the host: nothing</text>
+<text x="22" y="34" font-weight="600">Git</text>
+<text x="22" y="54">compose.yaml: the desired state</text>
+<text x="56" y="92" class="tp-acc">only comparison:</text>
+<text x="56" y="110" class="tp-acc">different? redeploy</text>
+<text x="22" y="148" font-weight="600">Komodo database</text>
+<text x="22" y="168">contents of the last deployment</text>
+<text x="56" y="218" class="tp-dim">status observed, not compared</text>
+<text x="22" y="270" font-weight="600">Running containers</text>
+<text x="22" y="292">stopped by hand: nothing</text>
+<text x="22" y="312">orphan: nothing</text>
+<text x="22" y="332">file edited on the host: nothing</text>
 </g>
 </svg>
 <figcaption>Figure 2. The procedure compares Git with what Komodo deployed, not with what is running. Whatever drifts on the container side has no effect until Git changes.</figcaption>
@@ -304,16 +283,14 @@ Komodo does watch the containers' state: it polls the host every fifteen seconds
 
 For comparison, **Argo CD** offers the two settings missing here: `selfHeal`, which reverts changes made outside Git, and `prune`, which deletes resources removed from Git. Both are off by default ([automated sync](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)). Even on Kubernetes, continuous reconciliation is a configuration choice, not a given.
 
----
-
-## What I could add
+### What I could add
 
 None of what follows is in place. These are options, with what they cost.
 
 - **Add `--remove-orphans` to the stack's arguments.** It is the simplest change, and it would have avoided the manual removal.
 - **Describe the Komodo resources in Git.** Komodo can declare its stacks, procedures and non-secret variables in TOML files, with **Resource Syncs** ([documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/sync-resources.md)). It is the direct answer to principle 1. The `managed` mode, which also writes changes made in the UI back to the file, turns on deletion of undeclared resources: enable it knowingly.
 - **Schedule a forced deployment**, every night for instance, with `DeployStack` instead of `DeployStackIfChanged`. Git would be re-applied even without a new commit, which would restart a stopped service. The exact behaviour on unchanged containers needs checking before making it a rule.
-- **Disable the stack's webhook.** It is on by default and serves no purpose here: one less open door.
+- **Disable the stack's webhook.** It is on by default and serves no purpose here. A call must present the webhook secret, but an unused entry point is still an entry point.
 - **Configure an Alerter** on the stacks' state. That gains detection, not correction.
 - **Pin the app image by digest** in the `bump` job, like Postgres.
 - **Forbid direct pushes** to the main branch, if I want the merge request to be a rule and not a habit.
@@ -322,13 +299,11 @@ None of what follows is in place. These are options, with what they cost.
 
 I can also accept the limit. For one host, one app and one operator, "a deployment pulled from Git, plus an alert" may be the right level.
 
----
-
 ## The role of vibecoding in this project
 
 The setup was built iteratively with **Claude Code**. The choice of Komodo came from it: I was looking for a GitOps approach for Docker, it suggested Komodo, and I went with it.
 
-For the kandidat migration, the roles were clearly split. Claude Code produced the artefacts: the stack's Compose file, the CI, the cutover plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly.
+For the kandidat migration, the roles were clearly split. Claude Code produced the artefacts: the stack's Compose file, the CI's `bump` job, the migration plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly.
 
 This way of working left a blind spot that this article makes up for: nobody compared Komodo with other options before adopting it, and the check against the GitOps principles comes after the fact.
 
@@ -338,7 +313,7 @@ This way of working left a blind spot that this article makes up for: nobody com
 
 Komodo gives me a deployment pulled from Git, with no Kubernetes and nothing exposed to the Internet. The app's CI never touches the host: it changes a file in a repository, and the host fetches it. For a homelab app, that is already a lot.
 
-That does not make it GitOps in the OpenGitOps sense. Two principles are partly met, because Komodo's configuration lives outside Git. The fourth is not met, because the loop compares Git with Git, never with what is running. The right name for my setup, today, is **continuous deployment pulled from Git**. Resource Syncs, `--remove-orphans` and a scheduled forced deployment would bring it closer to GitOps, still without Kubernetes.
+That does not make it GitOps in the OpenGitOps sense. Two principles are partly met, because Komodo's configuration lives outside Git. The fourth is not met, because the loop compares Git with Git, never with what is running. The right name for my setup is **continuous deployment pulled from Git**. Resource Syncs, `--remove-orphans` and a scheduled forced deployment would bring it closer to GitOps, still without Kubernetes.
 
 To go further:
 
