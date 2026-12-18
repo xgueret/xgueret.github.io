@@ -107,19 +107,26 @@ OPAQUE = re.compile(
 
 
 def has_opaque_ground(css: str, selector: str = ".tp-projects-open article") -> bool:
-    """Whether a rule outside any media query gives `selector` an opaque ground.
+    """Whether the rules outside any media query leave `selector` an opaque ground.
 
-    The last `background`/`background-color` of the rule decides, and it must be
-    the ground variable or an opaque colour: `transparent`, `none`, an image or
-    an alpha value do not count.
+    Every matching rule is read in source order and the effective
+    `background`/`background-color` wins as in the cascade: the last one, unless
+    an earlier one is `!important` and the later one is not. It must be the
+    ground variable or an opaque colour: `transparent`, `none`, an image or an
+    alpha value do not count.
     """
+    effective, important = None, False
     for sel, body in top_level_rules(css):
         if selector not in [s.strip() for s in sel.split(",")]:
             continue
-        decls = re.findall(r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)", body)
-        if decls and OPAQUE.fullmatch(decls[-1].replace("!important", "").strip()):
-            return True
-    return False
+        for decl in re.findall(r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)", body):
+            is_important = "!important" in decl
+            if is_important or not important:
+                effective, important = (
+                    decl.replace("!important", "").strip(),
+                    is_important,
+                )
+    return effective is not None and OPAQUE.fullmatch(effective) is not None
 
 
 def luminance(rgb: tuple[float, float, float]) -> float:
