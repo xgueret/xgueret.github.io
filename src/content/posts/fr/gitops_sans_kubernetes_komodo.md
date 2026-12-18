@@ -126,7 +126,7 @@ executions = [
 
 Une seule action, `BatchDeployStackIfChanged`, appliquée aux stacks dont le nom correspond au motif `kandidat`, toutes les dix minutes, sans webhook ([documentation des procédures](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)).
 
-![Page de la procédure gitops-reconcile dans l'interface de Komodo : statut OK, une étape, prochaine exécution indiquée ; dans le panneau Updates, quatre exécutions « Run Procedure » espacées de dix minutes ; dans la configuration, l'étape « Reconcile GitOps stacks » activée, avec une seule exécution « Batch Deploy Stack If Changed » ciblant kandidat](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
+![Panneau Updates de la procédure gitops-reconcile dans l'interface de Komodo : quatre exécutions « Run Procedure » réussies, espacées de dix minutes](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
 
 L'interface confirme la cadence : chaque passage laisse une entrée « Run Procedure », à dix minutes d'intervalle.
 
@@ -192,10 +192,6 @@ Une mise à jour de l'application suit ce chemin :
 3. Le job `bump` de cette CI clone `homelab-gitops`, remplace le tag de l'image dans `compose.yaml` avec `yq`, ouvre une merge request et la fusionne par l'API de GitLab. Ce job n'appelle jamais Komodo.
 4. Au passage suivant de la procédure, Komodo voit que le `compose.yaml` du dépôt diffère de celui qu'il a déployé, met à jour le clone du dépôt sur l'hôte et lance `docker compose up -d`.
 5. Compose recrée le conteneur de l'application. La base de données, inchangée, n'est pas touchée.
-
-![Page du stack kandidat dans l'interface de Komodo, anonymisée : statut RUNNING, deux services, le serveur, le dépôt et le commit déployé masqués ; dans le panneau Updates, une liste d'entrées « Deploy Stack » réussies](/images/posts/gitops_sans_kubernetes_komodo-stack.png)
-
-Côté stack, chaque déploiement laisse une entrée « Deploy Stack ». Le serveur, le dépôt et le commit déployé sont masqués sur cette capture.
 
 Lors du dernier déploiement que j'ai vérifié, le conteneur a été recréé **huit minutes et vingt secondes** après la fusion de la merge request. Le conteneur de base de données a gardé sa date de démarrage. Aucun job de CI ne vise ce stack, et si son webhook est actif côté Komodo, rien ne l'appelle : GitLab.com ne peut pas joindre une instance qui n'est pas exposée. Le délai colle à la procédure qui passe toutes les dix minutes, mais je n'ai pas lu la trace Komodo qui la nommerait comme auteur du déploiement : c'est une déduction cohérente, pas une preuve.
 

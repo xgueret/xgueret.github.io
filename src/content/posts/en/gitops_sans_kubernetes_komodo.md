@@ -126,7 +126,7 @@ executions = [
 
 A single action, `BatchDeployStackIfChanged`, applied to the stacks whose name matches the pattern `kandidat`, every ten minutes, with no webhook ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)).
 
-![The gitops-reconcile procedure page in the Komodo UI: status OK, one stage, next run shown; in the Updates panel, four "Run Procedure" runs ten minutes apart; in the config, the "Reconcile GitOps stacks" stage enabled, with a single "Batch Deploy Stack If Changed" execution targeting kandidat](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
+![Updates panel of the gitops-reconcile procedure in the Komodo UI: four successful "Run Procedure" runs, ten minutes apart](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
 
 The UI confirms the cadence: every run leaves a "Run Procedure" entry, ten minutes apart.
 
@@ -192,10 +192,6 @@ An app update follows this path:
 3. The CI's `bump` job clones `homelab-gitops`, replaces the image tag in `compose.yaml` with `yq`, opens a merge request and merges it through the GitLab API. This job never calls Komodo.
 4. On the procedure's next run, Komodo sees that the repository's `compose.yaml` differs from the one it deployed, updates the repository clone on the host and runs `docker compose up -d`.
 5. Compose recreates the app container. The database, unchanged, is left alone.
-
-![The kandidat stack page in the Komodo UI, anonymized: status RUNNING, two services, the server, repository and deployed commit masked; in the Updates panel, a list of successful "Deploy Stack" entries](/images/posts/gitops_sans_kubernetes_komodo-stack.png)
-
-On the stack side, every deployment leaves a "Deploy Stack" entry. The server, repository and deployed commit are masked in this screenshot.
 
 On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge request was merged. The database container kept its start time. No CI job targets this stack, and while its webhook is enabled on Komodo's side, nothing calls it: GitLab.com cannot reach an instance that is not exposed. The delay fits the procedure that runs every ten minutes, but I did not read the Komodo trace that would name it as the author of the deployment: it is a consistent deduction, not proof.
 
