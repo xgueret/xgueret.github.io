@@ -12,9 +12,13 @@
    comes back off it. Landing again is only right if the reader had not moved
    away, and the browser must then not restore on top of it. So `pagehide` sets
    the history entry's `scrollRestoration`: `manual` when the view still sits on
-   the target, `auto` otherwise. The entry keeps it, so a reload or a trip back
-   to it knows which: `manual` is landed again, `auto` is the browser's own
-   restoration, untouched.
+   the target, `auto` otherwise. Chrome keeps it on the entry, but Firefox
+   applies a value set during `pagehide` one reload late (the next document
+   reads the one before). So the answer is also kept in sessionStorage under
+   the page's path and fragment, and that mark decides; the entry's mode is
+   only read when storage is refused. A reload or a trip back then knows which:
+   on the target is landed again, elsewhere is the browser's own restoration,
+   untouched.
 
    The hold ends for good on the first wheel, touch, key or pointer press, and on
    any scroll the page did not make itself (a scrollbar drag): the visitor is on
@@ -60,12 +64,31 @@ function onTarget(el: HTMLElement): boolean {
   return Math.abs(el.getBoundingClientRect().top - margin) <= 2;
 }
 
+const leftOnTargetKey = (): string => `tp-anchor:${location.pathname}${location.hash}`;
+
 /** On leaving, hand restoration to the page only if the view still sits on the fragment. */
 function recordOnLeave(id: string): void {
   window.addEventListener('pagehide', () => {
     const el = document.getElementById(id);
-    history.scrollRestoration = el && hashTarget() === id && onTarget(el) ? 'manual' : 'auto';
+    const on = !!el && hashTarget() === id && onTarget(el);
+    history.scrollRestoration = on ? 'manual' : 'auto';
+    try {
+      sessionStorage.setItem(leftOnTargetKey(), on ? '1' : '0');
+    } catch {
+      // Storage refused: Chrome still has the entry's scrollRestoration.
+    }
   });
+}
+
+/** Whether this page was last left sitting on its fragment: the stored mark, else the entry's mode. */
+function leftOnTarget(): boolean {
+  try {
+    const mark = sessionStorage.getItem(leftOnTargetKey());
+    if (mark !== null) return mark === '1';
+  } catch {
+    // Storage refused: fall back to the entry's scrollRestoration.
+  }
+  return history.scrollRestoration === 'manual';
 }
 
 /**
@@ -80,7 +103,7 @@ export async function landHashOnce(layoutReady: Promise<unknown>): Promise<void>
   const id = hashTarget();
   if (id) recordOnLeave(id);
   const fresh = !nav || nav.type === 'navigate';
-  if (!id || !(fresh || history.scrollRestoration === 'manual')) {
+  if (!id || !(fresh || leftOnTarget())) {
     await Promise.all([layoutReady, fontsSettled()]);
     return;
   }
