@@ -71,7 +71,9 @@ function recordOnLeave(id: string): void {
 /**
  * Land the URL's #fragment again once `layoutReady` has settled and the web
  * fonts are in, then hold it there until the visitor acts. Resolves after that
- * first landing, or as soon as it is called off; the hold outlives it.
+ * first landing, or as soon as it is called off; the hold outlives it. Without
+ * a landing to make it still waits for both, so the readiness stamped after it
+ * means the same on every page.
  */
 export async function landHashOnce(layoutReady: Promise<unknown>): Promise<void> {
   const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
@@ -79,7 +81,7 @@ export async function landHashOnce(layoutReady: Promise<unknown>): Promise<void>
   if (id) recordOnLeave(id);
   const fresh = !nav || nav.type === 'navigate';
   if (!id || !(fresh || history.scrollRestoration === 'manual')) {
-    await layoutReady;
+    await Promise.all([layoutReady, fontsSettled()]);
     return;
   }
   const root = document.documentElement;
