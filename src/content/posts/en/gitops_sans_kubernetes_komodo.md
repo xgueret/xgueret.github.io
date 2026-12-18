@@ -13,6 +13,7 @@ tags:
 categories:
   - "DevOps"
   - "Personal Projects"
+  - "vibecoding"
 image: "/images/posts/gitops_sans_kubernetes_komodo.png"
 imageAlt: "Illustration: a Git repository on the left, with a pull arrow leading to a Docker host holding containers; a dashed feedback loop leaves the containers and breaks off before reaching the repository"
 draft: false
@@ -141,6 +142,10 @@ executions = [
 
 A single action, `BatchDeployStackIfChanged`, applied to the stacks whose name matches the pattern `kandidat`, every ten minutes, with no webhook ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)).
 
+![The gitops-reconcile procedure page in the Komodo UI: status OK, one stage, next run shown; in the Updates panel, four "Run Procedure" runs ten minutes apart; in the config, the "Reconcile GitOps stacks" stage enabled, with a single "Batch Deploy Stack If Changed" execution targeting kandidat](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
+
+The UI confirms the cadence: every run leaves a "Run Procedure" entry, ten minutes apart.
+
 ---
 
 ## A real deployment, end to end
@@ -174,7 +179,29 @@ volumes:
   kandidat-db:
 ```
 
-No secret lives in the repository. The values live in Komodo, as **variables** marked secret and injected into the stack's environment. At deploy time, a `.env` file is written next to `compose.yaml` on the host, and Compose reads `${SECRET_KEY}` and `${DB_PASSWORD}` from it.
+No secret lives in the repository. The stack itself is defined in Komodo. Its TOML export, anonymized, shows how the secrets get in:
+
+```toml
+[[stack]]
+name = "kandidat"
+[stack.config]
+server = "<server>"
+git_provider = "gitlab.com"
+git_account = "<account>"
+repo = "<group>/homelab-gitops"
+run_directory = "kandidat"
+file_paths = ["compose.yaml"]
+registry_provider = "<registry>"
+registry_account = "<deploy token>"
+environment = """
+SECRET_KEY=[[SECRET_KEY]]
+DB_PASSWORD=[[DB_PASSWORD]]
+"""
+```
+
+The values live in Komodo, as **variables** marked secret. The `[[NAME]]` syntax injects them into the stack's environment. At deploy time, a `.env` file is written next to `compose.yaml` on the host, and Compose reads `${SECRET_KEY}` and `${DB_PASSWORD}` from it.
+
+The export only lists the settings that differ from the defaults. Whatever is missing therefore takes Komodo 2.3.4's default: branch `main`, no extra arguments for Compose, no image polling or automatic image updates (`poll_for_updates` and `auto_update` off), and the stack's webhook **enabled**.
 
 An app update follows this path:
 
@@ -184,7 +211,11 @@ An app update follows this path:
 4. On the procedure's next run, Komodo sees that the repository's `compose.yaml` differs from the one it deployed, updates the repository clone on the host and runs `docker compose up -d`.
 5. Compose recreates the app container. The database, unchanged, is left alone.
 
-On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge request was merged. The database container kept its start time. No CI job or webhook was wired to this stack. The delay fits the procedure that runs every ten minutes, but I did not read the Komodo trace that would name it as the author of the deployment: it is a consistent deduction, not proof.
+![The kandidat stack page in the Komodo UI, anonymized: status RUNNING, two services, the server, repository and deployed commit masked; in the Updates panel, a list of successful "Deploy Stack" entries](/images/posts/gitops_sans_kubernetes_komodo-stack.png)
+
+On the stack side, every deployment leaves a "Deploy Stack" entry. The server, repository and deployed commit are masked in this screenshot.
+
+On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge request was merged. The database container kept its start time. No CI job targets this stack, and while its webhook is enabled on Komodo's side, nothing calls it: GitLab.com cannot reach an instance that is not exposed. The delay fits the procedure that runs every ten minutes, but I did not read the Komodo trace that would name it as the author of the deployment: it is a consistent deduction, not proof.
 
 Third-party images take another path. Postgres is pinned by **tag and digest**. A weekly **Renovate** job opens merge requests for new minor versions, never for major ones, which need a data migration. These merge requests are never merged automatically, for a simple reason: in this repository, merging means deploying. Komodo's documentation itself recommends Renovate for pinned tags ([automatic updates](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/deploy/auto-update.md)).
 
@@ -206,7 +237,7 @@ Three caveats. The protection lets a maintainer push directly, without a merge r
 
 ### Pulled Automatically: met
 
-No external trigger targets kandidat. Komodo, on my local network, reads the repository with a read-only token. Nobody outside has write access to the host.
+No external trigger targets kandidat: the stack's webhook is enabled by default, but GitLab.com cannot reach Komodo and no CI job calls it. Komodo, on my local network, reads the repository with a read-only token. Nobody outside has write access to the host.
 
 The procedure's configuration confirms it: one run every ten minutes, no webhook. One caveat I prefer to state plainly: for the observed deployment, I did not read the Komodo trace that would name the procedure as its author. The delay and the absence of any other trigger point to it. The price of this model is the delay: up to ten minutes between a merge and a deployment, in exchange for a Komodo instance that is never exposed.
 
@@ -282,12 +313,24 @@ None of what follows is in place. These are options, with what they cost.
 - **Add `--remove-orphans` to the stack's arguments.** It is the simplest change, and it would have avoided the manual removal.
 - **Describe the Komodo resources in Git.** Komodo can declare its stacks, procedures and non-secret variables in TOML files, with **Resource Syncs** ([documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/sync-resources.md)). It is the direct answer to principle 1. The `managed` mode, which also writes changes made in the UI back to the file, turns on deletion of undeclared resources: enable it knowingly.
 - **Schedule a forced deployment**, every night for instance, with `DeployStack` instead of `DeployStackIfChanged`. Git would be re-applied even without a new commit, which would restart a stopped service. The exact behaviour on unchanged containers needs checking before making it a rule.
+- **Disable the stack's webhook.** It is on by default and serves no purpose here: one less open door.
 - **Configure an Alerter** on the stacks' state. That gains detection, not correction.
 - **Pin the app image by digest** in the `bump` job, like Postgres.
 - **Forbid direct pushes** to the main branch, if I want the merge request to be a rule and not a habit.
 - **Test the rollback** once, for real, with a `git revert`.
+- **Play the drift scenarios.** I have never tested them: stop a container, edit `compose.yaml` on the host, then watch what Komodo does on its next run. It is the simplest way to check what I deduced from the code, and a good exercise if you run a similar setup.
 
 I can also accept the limit. For one host, one app and one operator, "a deployment pulled from Git, plus an alert" may be the right level.
+
+---
+
+## The role of vibecoding in this project
+
+The setup was built iteratively with **Claude Code**. The choice of Komodo came from it: I was looking for a GitOps approach for Docker, it suggested Komodo, and I went with it.
+
+For the kandidat migration, the roles were clearly split. Claude Code produced the artefacts: the stack's Compose file, the CI, the cutover plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly.
+
+This way of working left a blind spot that this article makes up for: nobody compared Komodo with other options before adopting it, and the check against the GitOps principles comes after the fact.
 
 ---
 
