@@ -288,6 +288,12 @@
   .tp-projects-grid {
     grid-template-columns: 1fr !important;
   }
+
+  /* The cells stack 2px apart; the ground under them closes the seam the
+     backdrop showed through. One column, so no empty track gets painted. */
+  .tp-projects-open .tp-projects-grid {
+    background: rgb(var(--ground));
+  }
 }
 
 /* Desktop: the inline auto-fit track sets the cells side by side; the section
