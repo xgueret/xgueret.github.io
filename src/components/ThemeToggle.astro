@@ -52,7 +52,7 @@ const { locale } = Astro.props;
     width: 20px;
     height: 20px;
     color: inherit;
-    opacity: 0.6;
+    opacity: var(--tp-dim, 0.6);
     transition: opacity 0.3s ease, color 0.3s ease;
   }
 

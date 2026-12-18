@@ -313,10 +313,33 @@ const CATEGORIES = [
       width: 100%;
       border-left: 0;
     }
+  }
 
+  /* Wherever the copy runs to the page's 28px gutter, a tab on the edge sits
+     over the end of its lines. Up to 820px the nav row has room beside the
+     burger, and from the first pixel of scroll a ground of its own (both in
+     SiteNav: 24px from the top, 28px from the edge, a 44px burger), so the
+     button joins it there. Wider, the tab stays on the edge but inside the
+     gutter, for touch too: 28px wide, 48px high, above the 24px minimum. */
+  @media (max-width: 820px) {
     .tp-a11y-open {
+      top: 24px;
+      right: calc(28px + 44px + 12px);
+      transform: none;
       width: 44px;
       height: 44px;
+      border-right: 1px solid rgb(var(--ink) / 0.35);
+    }
+  }
+
+  @media (min-width: 821px) {
+    .tp-a11y-open {
+      width: 28px;
+    }
+
+    .tp-a11y-open svg {
+      width: 20px;
+      height: 20px;
     }
   }
 </style>

@@ -64,8 +64,8 @@ const links = [
   <div id="tp-nav-links" class="tp-label items-center" style="display:flex; gap:28px; letter-spacing:.24em;">
     {home && (
       /* Decorative: ticks with the home backdrop, driven from scene/index.ts. */
-      <span aria-hidden="true" style="white-space:nowrap;">
-        <span style="opacity:.62;">{t(locale, 'tokensLabel')}</span><span id="tp-tokens" class="text-tp-lime" style="margin-left:.6em; font-variant-numeric:tabular-nums;">0</span>
+      <span class="tp-nav-meter" aria-hidden="true" style="white-space:nowrap;">
+        <span style="opacity:var(--tp-dim, .62);">{t(locale, 'tokensLabel')}</span><span id="tp-tokens" class="text-tp-lime" style="margin-left:.6em; font-variant-numeric:tabular-nums;">0</span>
       </span>
     )}
     {links.map((l) => (
@@ -229,9 +229,25 @@ const links = [
     .tp-logo-role { display: none; }
   }
 
+  /* The counter is decorative, and from 821 px up to about 940 px it pushed
+     the last links (theme toggle, language) past the right edge. The links
+     win the row up to the tablet width, where the narrow layout ends anyway.
+     Enlarged text takes the same room at every width: see `a11y.css`. */
+  @media (max-width: 1024px) {
+    .tp-nav-meter { display: none; }
+  }
+
   @media (max-width: 820px) {
     #tp-nav-links { display: none !important; }
     #tp-menu-toggle { display: inline-flex !important; }
+  }
+
+  /* Once the page leaves the top the content scrolls under the nav: on narrow
+     screens the section labels ran under the logo, on wide ones the links ran
+     over the copy. The nav takes the page's ground from then on, at every
+     width; the first view of the hero keeps the backdrop running behind it. */
+  #tp-nav.is-scrolled {
+    background: rgb(var(--ground));
   }
 
   /* The panel rises from the bottom edge and drops back the same way. It stays
@@ -346,5 +362,16 @@ const links = [
       { threshold: 0 }
     );
     observer.observe(sentinel);
+
+    // The nav's ground (see the styles) is needed from the
+    // first pixel of scroll, before the wordmark collapses.
+    const nav = document.getElementById('tp-nav');
+    const scrolled = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) nav?.classList.toggle('is-scrolled', entry.intersectionRatio < 1);
+      },
+      { threshold: 1 }
+    );
+    scrolled.observe(sentinel);
   }
 </script>

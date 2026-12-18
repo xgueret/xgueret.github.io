@@ -33,6 +33,29 @@ html.tp-a11y-font-115 { font-size: 115%; }
 html.tp-a11y-font-130 { font-size: 130%; }
 html.tp-a11y-font-150 { font-size: 150%; }
 
+/* The nav row is sized for 100% text. Enlarged, it ran past the right edge
+   at nearly every desktop width (measured 821-1600 px, home and listings):
+   the decorative token counter and the logo's role line go first, and at
+   130% and 150% the row hands over to the menu button up to the tablet
+   width, as it does on phones. `SiteNav.astro` hides both pieces with
+   scoped rules and puts the menu button inline, hence `!important`. */
+html[class*='tp-a11y-font-'] .tp-nav-meter,
+html[class*='tp-a11y-font-'] .tp-logo-role {
+  display: none !important;
+}
+
+@media (min-width: 821px) and (max-width: 1024px) {
+  html.tp-a11y-font-130 #tp-nav-links,
+  html.tp-a11y-font-150 #tp-nav-links {
+    display: none !important;
+  }
+
+  html.tp-a11y-font-130 #tp-menu-toggle,
+  html.tp-a11y-font-150 #tp-menu-toggle {
+    display: inline-flex !important;
+  }
+}
+
 /* ---- Line height ---------------------------------------------------------
    1.55 and 1.7 are the site's own body and prose values; the class multiplies
    them rather than replacing them. Headings carry inline `line-height` from the

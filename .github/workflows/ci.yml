@@ -74,6 +74,32 @@ jobs:
           path: dist/
       - name: Check HTML structure, JSON-LD & internal links
         run: python3 scripts/check-html.py dist
+      - name: Self-test the contrast check
+        run: python3 scripts/test-check-contrast.py
+      - name: Check dimmed text contrast & project cards ground
+        run: python3 scripts/check-contrast.py dist
+
+  check-layout:
+    name: Layout & motion preferences
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Download dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      # CI-only: the pinned Playwright the script declares, and its Chromium.
+      - name: Install Chromium for Playwright
+        run: uv run --with playwright==1.66.0 playwright install --with-deps chromium
+      - name: Check nav, accessibility button, anchors, cards and reduced motion
+        run: uv run scripts/check-layout.py dist
 
   check-i18n-links:
     name: Language switcher links

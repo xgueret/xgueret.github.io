@@ -62,6 +62,11 @@
     --color-bg-alt: #e9e6df;
     --color-accent: #4f6f0a;
     --color-accent-hover: #3b520a;
+    /* Secondary text — meta, counts, the inactive language — is drawn at .5
+       to .62 of the ink, which on this ground measures 3.5 to 5.1:1. One
+       floor here, 6.7:1, still under the .72-.74 of the labels above it.
+       Dark leaves the variable unset: each rule falls back to its own value. */
+    --tp-dim: 0.7;
   }
 
   :root {
@@ -237,6 +242,10 @@
      phone, and the page scrolled sideways whenever the random draw picked it.
      The track decides the width; the title wraps inside it. */
   min-width: 0;
+  /* The backdrop runs behind the cells at every width; without a ground the
+     field shows through the titles, and the motif canvas, which paints its
+     own, reads as a patch cut out of it. */
+  background: rgb(var(--ground));
 }
 
 .tp-projects-open article h3 {
@@ -261,6 +270,21 @@
   height: auto !important;
 }
 
+/* The nav has a ground of its own once the page scrolls (see SiteNav), about
+   90px tall at every width. A jump to a section stops under it, so the section's
+   label is not the line it hides; Lenis and native hash jumps both honour this. */
+#tp-main section[id] {
+  scroll-margin-top: 92px;
+}
+
+/* The list moves: it is served after #tp-main and `revealProjectList()` puts it
+   inside #tp-work. A cell picked as the scroll anchor that Chrome saves for a
+   reload or a back/forward then resolves to the served place, at the bottom of
+   the page. Never anchor on it. */
+#tp-projects {
+  overflow-anchor: none;
+}
+
 /* Phones and tablets: one column. */
 @media (max-width: 1024px) {
   .tp-projects-open {
@@ -270,6 +294,12 @@
   .tp-projects-grid {
     grid-template-columns: 1fr !important;
   }
+
+  /* The cells stack 2px apart; the ground under them closes the seam the
+     backdrop showed through. One column, so no empty track gets painted. */
+  .tp-projects-open .tp-projects-grid {
+    background: rgb(var(--ground));
+  }
 }
 
 /* Desktop: the inline auto-fit track sets the cells side by side; the section
@@ -278,12 +308,6 @@
   .tp-projects-open {
     max-width: calc(1400px + 56px);
     padding: 110px 28px;
-  }
-
-  /* The backdrop sits behind the row at this width; without a ground the
-     motif canvas, which paints its own, reads as a patch cut out of it. */
-  .tp-projects-open article {
-    background: rgb(var(--ground));
   }
 }
 
@@ -457,6 +481,22 @@
 }
 
 @media (hover: none) {
+  #tp-cursor { display: none !important; }
+}
+
+/* The dot trails the pointer with inertia. Under reduced motion the reader
+   gets the system pointer back, as `Pause animations` does (`a11y.css`);
+   being a media query, it follows the setting live. */
+@media (prefers-reduced-motion: reduce) {
+  html.tp-cursor,
+  html.tp-cursor a,
+  html.tp-cursor button,
+  html.tp-cursor input,
+  html.tp-cursor textarea,
+  html.tp-cursor label {
+    cursor: revert;
+  }
+
   #tp-cursor { display: none !important; }
 }
 

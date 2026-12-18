@@ -98,7 +98,7 @@ const articles = posts.map((post) => {
     <header class="mb-12 flex flex-col" style="gap:22px;">
       <p class="tp-label" style="opacity:.8; margin:0;" data-split="1">{t(locale, 'categoriesCloud')}</p>
       <h1 class="tp-h2" data-split="1">{categoryName}</h1>
-      <p class="tp-label-sm" style="opacity:.62; margin:0;">{totalPosts} {totalPosts === 1 ? t(locale, 'article') : t(locale, 'articles')}</p>
+      <p class="tp-label-sm" style="opacity:var(--tp-dim, .62); margin:0;">{totalPosts} {totalPosts === 1 ? t(locale, 'article') : t(locale, 'articles')}</p>
     </header>
 
     <CategoriesCloud categories={categories} locale={locale} />

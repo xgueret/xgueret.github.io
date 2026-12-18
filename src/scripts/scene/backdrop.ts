@@ -16,6 +16,11 @@ export interface Backdrop {
    */
   update(t: number, stage: number, nx: number, ny: number, sx: number, sy: number, dissolve?: number): void;
   setTheme(theme: SceneTheme): void;
+  /**
+   * Whether the field answers the pointer (needs `mouse` at creation). Off
+   * drops the glow at once: under reduced motion it must not ease away.
+   */
+  setPointer(on: boolean): void;
   dispose(): void;
 }
 
@@ -265,10 +270,11 @@ export function createBackdrop(
 
   let hover = 0;
   let pointerIn = false;
+  let pointerOn = true;
   // The page is on screen before three.js arrives: the field fades in over it
   // rather than popping on. Wall clock, so it runs even when `t` is pinned.
   let born = -1;
-  const onMove = (): void => { pointerIn = true; };
+  const onMove = (): void => { pointerIn = pointerOn; };
   const onLeave = (): void => { pointerIn = false; };
   if (mouse) {
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -300,6 +306,10 @@ export function createBackdrop(
       (u.uRot.value as Vector2).set(0.18 - sy * 0.15 + m * 0.3, t * 0.035 + m * 1.1 + sx * 0.25);
       (u.uMouse.value as Vector2).set(nx, ny);
       (u.uOff.value as Vector2).set(ox * 0.55, 0);
+    },
+    setPointer(on) {
+      pointerOn = on;
+      if (!on) { pointerIn = false; hover = 0; }
     },
     setTheme(next) {
       baseAlpha = (next.paper ? LIGHT_ALPHA : DARK_ALPHA) * intensity;
