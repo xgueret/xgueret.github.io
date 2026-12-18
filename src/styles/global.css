@@ -609,7 +609,7 @@
    theme; `.tp-acc` marks the accent, `.tp-dim` secondary strokes and text. */
 .prose figure.tp-diagram {
   margin: 2rem auto;
-  max-width: 34rem;
+  max-width: 28rem;
   color: var(--color-text);
 }
 
