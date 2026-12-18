@@ -36,3 +36,8 @@ export function detectCapabilities(): Capabilities {
     plates: false,
   };
 }
+
+/** Calls `cb` whenever the system reduced-motion setting changes while the page is open. */
+export function onReducedMotionChange(cb: (reduced: boolean) => void): void {
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => cb(e.matches));
+}

@@ -2,7 +2,7 @@ import { WebGLRenderer } from 'three';
 import { onA11yChange } from '../ui/a11y';
 import { getTheme, onThemeChange } from '../ui/theme';
 import { createBackdrop } from './backdrop';
-import type { Capabilities } from './capabilities';
+import { onReducedMotionChange, type Capabilities } from './capabilities';
 import { SCENE, SCENE_THEME } from './config';
 
 /** Listings sit behind copy the reader came for: the home stays the showcase. */
@@ -24,8 +24,16 @@ export function startListingBackdrop(canvas: HTMLCanvasElement, stage: number, c
   let theme = SCENE_THEME[getTheme()];
   renderer.setClearColor(theme.clear, 1);
   const backdrop = createBackdrop(
-    SCENE.tokensLight, renderer.getPixelRatio(), !caps.mobile && !caps.reduced, theme, LISTING_INTENSITY,
+    SCENE.tokensLight, renderer.getPixelRatio(), !caps.mobile, theme, LISTING_INTENSITY,
   );
+  // Followed live, as on the home: see `scene/index.ts` for the hold.
+  let reduced = caps.reduced;
+  backdrop.setPointer(!reduced);
+  onReducedMotionChange((next) => {
+    reduced = next;
+    backdrop.setPointer(!reduced);
+  });
+  const held = { reduced, clock: 0, spent: 0, sx: 0, sy: 0 };
 
   let themed = true;
   onThemeChange((next) => {
@@ -63,7 +71,7 @@ export function startListingBackdrop(canvas: HTMLCanvasElement, stage: number, c
     requestAnimationFrame(tick);
     if (paused || hidden || document.hidden) return;
     const target = Math.min(1, window.scrollY / (window.innerHeight * DISSOLVE_SPAN));
-    dissolve = caps.reduced ? target : dissolve + (target - dissolve) * 0.12;
+    dissolve = reduced ? target : dissolve + (target - dissolve) * 0.12;
     // Fully dissolved: one last (empty) frame, then nothing to draw until the
     // reader scrolls back up.
     if (dissolve > 0.999) {
@@ -75,9 +83,21 @@ export function startListingBackdrop(canvas: HTMLCanvasElement, stage: number, c
     pointer.sx += (pointer.nx - pointer.sx) * 0.05;
     pointer.sy += (pointer.ny - pointer.sy) * 0.05;
     // Reduced motion: no drift and no pointer-driven turn, as on the home.
-    const t = caps.reduced ? 0 : (now - pausedOffset) * 0.001;
-    const still = caps.reduced ? 0 : 1;
-    backdrop.update(t, stage, pointer.nx, pointer.ny, pointer.sx * still, pointer.sy * still, dissolve);
+    const t = (now - pausedOffset) * 0.001;
+    if (reduced !== held.reduced) {
+      if (reduced) {
+        held.clock = t - held.spent;
+        held.sx = pointer.sx;
+        held.sy = pointer.sy;
+      } else {
+        held.spent = t - held.clock;
+        pointer.sx = held.sx;
+        pointer.sy = held.sy;
+      }
+      held.reduced = reduced;
+    }
+    const clock = reduced ? held.clock : t - held.spent;
+    backdrop.update(clock, stage, pointer.nx, pointer.ny, reduced ? held.sx : pointer.sx, reduced ? held.sy : pointer.sy, dissolve);
     renderer.clear();
     renderer.render(backdrop.scene, backdrop.camera);
   };

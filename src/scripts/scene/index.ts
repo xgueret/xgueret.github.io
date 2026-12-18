@@ -6,7 +6,7 @@ import { initCursor, type Cursor } from '../ui/cursor';
 import { onA11yChange } from '../ui/a11y';
 import { getTheme, onThemeChange } from '../ui/theme';
 import { createBackdrop, type Backdrop } from './backdrop';
-import type { Capabilities } from './capabilities';
+import { onReducedMotionChange, type Capabilities } from './capabilities';
 import { createCards, readProjects, rethemeCards, selectPlates, type Card } from './cards';
 import { hideProjectList, revealProjectList } from './fallback';
 import { CAMERA_START_Z, cameraTravelZ, MAX_PLATES, SCENE, SCENE_THEME } from './config';
@@ -78,8 +78,9 @@ export function startScene(caps: Capabilities): void {
   renderer.setClearColor(theme.clear, 1);
   // Reduced motion: the field does not answer the pointer (see `tick` too).
   const backdrop: Backdrop = createBackdrop(
-    caps.mobile ? SCENE.tokensLight : SCENE.tokens, renderer.getPixelRatio(), !caps.mobile && !caps.reduced, theme,
+    caps.mobile ? SCENE.tokensLight : SCENE.tokens, renderer.getPixelRatio(), !caps.mobile, theme,
   );
+  backdrop.setPointer(!caps.reduced);
   const data = caps.plates ? selectPlates(readProjects(), MAX_PLATES) : [];
   const cards: Card[] = caps.plates ? createCards(scene, data, theme, caps.mobile) : [];
   // Without plates the camera has nothing to fly through, so it holds still.
@@ -114,19 +115,33 @@ export function startScene(caps: Capabilities): void {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     state.progressTarget = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
   };
+  /* Reduced motion is followed live, not only at load: the system setting can
+     change while the page is open. It and `Pause animations` are two separate
+     flags; neither ever writes the other, and each place that cares reads both. */
+  let reduced = caps.reduced;
   let lenis: Lenis | null = null;
-  if (!caps.reduced) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true, lerp: 0.085 });
-    lenis.on('scroll', setProgress);
-  } else {
-    window.addEventListener('scroll', setProgress, { passive: true });
-  }
-  setProgress();
-
   // Captured before pausing ever touches them, so releasing the toggle
   // restores exactly what Lenis was constructed with.
-  const lenisSmoothWheel = lenis?.options.smoothWheel ?? true;
-  const lenisSyncTouch = lenis?.options.syncTouch ?? false;
+  let lenisSmoothWheel = true;
+  let lenisSyncTouch = false;
+  // Lenis only exists without reduced motion; the native listener stands in for it.
+  const syncScroll = (): void => {
+    if (!reduced && !lenis) {
+      window.removeEventListener('scroll', setProgress);
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, lerp: 0.085 });
+      lenis.on('scroll', setProgress);
+      lenisSmoothWheel = lenis.options.smoothWheel;
+      lenisSyncTouch = lenis.options.syncTouch;
+      if (paused) {
+        lenis.options.smoothWheel = false;
+        lenis.options.syncTouch = false;
+      }
+    } else if (reduced && lenis) {
+      lenis.destroy();
+      lenis = null;
+    }
+    if (!lenis) window.addEventListener('scroll', setProgress, { passive: true });
+  };
 
   /* The reader can freeze the scene from the accessibility panel. It is frozen,
      not torn down: the RAF loop and Lenis both keep running so releasing the
@@ -149,6 +164,13 @@ export function startScene(caps: Capabilities): void {
   let paused = false;
   let pausedAt = 0;
   let pausedOffset = 0;
+  syncScroll();
+  setProgress();
+  onReducedMotionChange((next) => {
+    reduced = next;
+    syncScroll();
+    backdrop.setPointer(!reduced);
+  });
   onA11yChange((s) => {
     if (paused === s.pause) return;
     paused = s.pause;
@@ -183,8 +205,9 @@ export function startScene(caps: Capabilities): void {
       const el = document.querySelector<HTMLElement>(a.getAttribute('href') ?? '');
       if (!el) return;
       e.preventDefault();
-      // Lenis is only absent under reduced motion: jump, do not glide. Both
-      // paths honour the section's scroll-margin (the nav's ground on phones).
+      // Lenis is only absent under reduced motion (see `syncScroll`): jump, do
+      // not glide. Both paths honour the section's scroll-margin (the nav's
+      // ground on phones).
       if (lenis) lenis.scrollTo(el, { offset: 0 });
       else el.scrollIntoView({ block: 'start', behavior: 'auto' });
     });
@@ -295,6 +318,8 @@ export function startScene(caps: Capabilities): void {
   const tokens = byId('tp-tokens');
   const numberLocale = document.documentElement.lang || 'fr';
   let tokensAt = -1;
+  // Where the reduced-motion hold stands: see the backdrop call in `tick`.
+  const held = { reduced: caps.reduced, clock: 0, spent: 0, sx: 0, sy: 0 };
   // Each one opens the next backdrop shape as its top comes into view.
   const stageStarts = ['tp-work', 'tp-about', 'tp-cv'];
   const work = byId('tp-work');
@@ -438,7 +463,7 @@ export function startScene(caps: Capabilities): void {
       if (!el) return;
       stage += Math.min(1, Math.max(0, (window.innerHeight - el.getBoundingClientRect().top) / window.innerHeight));
     });
-    state.stage = caps.reduced ? stage : state.stage + (stage - state.stage) * 0.06;
+    state.stage = reduced ? stage : state.stage + (stage - state.stage) * 0.06;
     // The layers stage parks the field on the left: the scrim swaps sides.
     const wR = Math.max(0, 1 - Math.abs(state.stage - 2) * 1.6);
     if (scrim) scrim.style.opacity = (1 - wR).toFixed(3);
@@ -463,10 +488,24 @@ export function startScene(caps: Capabilities): void {
     const p = cursor.pointer;
     /* Reduced motion keeps the shapes, which follow the scroll, and holds
        everything that would move on its own or with the pointer: the stream,
-       the pointer-driven turn, the grain and the token counter. */
-    const clock = caps.reduced ? 0 : t;
-    const still = caps.reduced ? 0 : 1;
-    backdrop.update(clock, state.stage, p.nx, p.ny, p.sx * still, p.sy * still);
+       the pointer-driven turn, the grain and the token counter. Turned on
+       mid-visit, they hold where they stand rather than snap back to their
+       start; turned off, the clock resumes from there and the turn eases back
+       toward the pointer from the held angle. */
+    if (reduced !== held.reduced) {
+      if (reduced) {
+        held.clock = t - held.spent;
+        held.sx = p.sx;
+        held.sy = p.sy;
+      } else {
+        held.spent = t - held.clock;
+        p.sx = held.sx;
+        p.sy = held.sy;
+      }
+      held.reduced = reduced;
+    }
+    const clock = reduced ? held.clock : t - held.spent;
+    backdrop.update(clock, state.stage, p.nx, p.ny, reduced ? held.sx : p.sx, reduced ? held.sy : p.sy);
     if (tokens && (tokensAt < 0 || clock - tokensAt > 0.08)) {
       tokensAt = clock;
       tokens.textContent = Math.floor(1834217 + clock * 1240000 + state.stage * 9e5).toLocaleString(numberLocale);
