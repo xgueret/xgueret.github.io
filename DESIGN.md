@@ -63,7 +63,19 @@ Monochrome system ported from the "TiPunch Labs v5" mockup. Pure black ground,
 white type, a single lime accent, hairline rules in white alpha. Space Grotesk
 carries display and body; JetBrains Mono carries labels, HUD, navigation,
 buttons and code. No border radius anywhere. Motion: split-text blur reveals,
-custom cursor, Lenis smooth scroll, three.js backdrop and cards on home pages.
+custom cursor, Lenis smooth scroll and the three.js token backdrop on home
+pages. Under reduced motion, followed live, the backdrop holds still, smooth
+scroll is off and the system pointer replaces the custom cursor.
+
+Projects are not drawn as 3D plates any more: at every width they read as a
+list of cells over the backdrop, and each cell carries the page ground
+(`rgb(var(--ground))`, opaque) so the glyphs never run through the copy.
+`scripts/check-contrast.py` holds that rule.
+
+Secondary text (meta, counts, the inactive language) is drawn at a reduced
+ink opacity, written `var(--tp-dim, x)`: each rule keeps its own value `x` in
+the dark theme, and the light theme sets `--tp-dim: 0.7` once, a floor that
+measures 6.7:1 on its ground. `--tp-dim` belongs to the light theme only.
 
 `src/styles/global.css` is the implementation; this file and
 `.impeccable/design.json` are the contract. Change a token in all three.
