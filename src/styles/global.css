@@ -605,6 +605,34 @@
   overscroll-behavior-x: contain;
 }
 
+/* Inline SVG diagrams in posts: drawn in currentColor so they follow the
+   theme; `.tp-acc` marks the accent, `.tp-dim` secondary strokes and text. */
+.prose figure.tp-diagram {
+  margin: 2rem auto;
+  max-width: 28rem;
+  color: var(--color-text);
+}
+
+.prose figure.tp-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prose figure.tp-diagram .tp-acc {
+  color: var(--color-accent);
+}
+
+.prose figure.tp-diagram .tp-dim {
+  color: var(--color-text-light);
+}
+
+.prose figure.tp-diagram figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
 /* Inline code must wrap rather than push the page wider than the viewport.
    Code blocks (pre code) are excluded — they keep one line and scroll. */
 .prose :not(pre) > code {
