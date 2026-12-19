@@ -23,7 +23,7 @@ draft: false
 
 ## Le point de départ : chercher un poste en Guadeloupe
 
-En Guadeloupe, les offres d'emploi dans le DevOps sont rares. Je jongle entre les quelques postes sur place, les offres en télétravail et les candidatures spontanées. Chaque piste compte : je dois relancer au bon moment et adapter mon CV à chaque offre. Avec de simples notes, je finissais par perdre le fil.
+En Guadeloupe, les offres d'emploi en DevOps, en développement backend ou en intégration applicative sont rares. Je jongle entre les quelques postes sur place, les offres en télétravail et les candidatures spontanées. Chaque piste compte : je dois relancer au bon moment et adapter mon CV à chaque offre. Avec de simples notes, je finissais par perdre le fil.
 
 Je voulais un outil qui regroupe les candidatures, les entreprises que je vise, les contacts et les documents, et qui m'aide à adapter mon CV à chaque poste. J'ai décidé de le concevoir moi-même. Je l'ai développé avec [Claude Code](https://code.claude.com/docs), l'assistant de programmation d'Anthropic, puis je l'ai déployé sur mon [homelab](/blog/homelab/) avec une approche DevOps : tests, intégration continue et déploiement automatisé.
 

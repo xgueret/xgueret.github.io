@@ -23,7 +23,7 @@ draft: false
 
 ## The starting point: job hunting in Guadeloupe
 
-In Guadeloupe, DevOps job openings are rare. I juggle the few local positions, remote offers and unsolicited applications. Every lead counts: I have to follow up at the right time and tailor my CV to each offer. With plain notes, I ended up losing track.
+In Guadeloupe, job openings in DevOps, backend development or application integration are rare. I juggle the few local positions, remote offers and unsolicited applications. Every lead counts: I have to follow up at the right time and tailor my CV to each offer. With plain notes, I ended up losing track.
 
 I wanted a tool that brings together applications, the companies I target, contacts and documents, and that helps me tailor my CV to each position. I decided to design it myself. I built it with [Claude Code](https://code.claude.com/docs), Anthropic's coding assistant, then deployed it on my [homelab](/en/blog/homelab/) with a DevOps approach: tests, continuous integration and automated deployment.
 
