@@ -1,8 +1,8 @@
 ---
-title: "Faire du GitOps sans Kubernetes : mon retour d'expérience avec Komodo dans mon homelab"
+title: "Une approche GitOps pour mes conteneurs Docker : mon retour d'expérience avec Komodo"
 date: "2026-12-18"
 author: "Xavier GUERET"
-description: "Komodo déploie une application de mon homelab depuis un dépôt Git, avec Docker Compose et sans Kubernetes. Je confronte cette installation réelle aux quatre principes OpenGitOps : ce qui est respecté, ce qui ne l'est qu'en partie, et ce que la boucle ne voit pas."
+description: "Komodo déploie une application de mon homelab depuis un dépôt Git, avec Docker Compose. Je confronte cette installation réelle aux quatre principes OpenGitOps : ce qui est respecté, ce qui ne l'est qu'en partie, et ce que la boucle ne voit pas."
 tags:
   - "GitOps"
   - "Komodo"
@@ -14,7 +14,7 @@ categories:
   - "DevOps"
   - "Projets Personnels"
   - "vibecoding"
-image: "/images/posts/gitops_sans_kubernetes_komodo.png"
+image: "/images/posts/gitops_docker_komodo.png"
 imageAlt: "Illustration : à gauche, l'historique d'un dépôt Git et un fichier ; à droite, un hôte Docker avec quatre conteneurs ; une flèche verte part de l'hôte vers le dépôt, le pull ; en bas, une ligne en pointillés repart de l'hôte vers le dépôt et s'interrompt sur une croix"
 draft: false
 toc: true
@@ -34,7 +34,7 @@ Le projet [OpenGitOps](https://opengitops.dev/), hébergé par la CNCF, définit
 
 Le [glossaire](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) ajoute deux exigences qui comptent pour la suite : le contenu de Git doit **suffire à recréer le système**, et l'agent doit réagir **à toute divergence**, qu'elle vienne d'un nouveau commit ou d'une modification faite à côté.
 
-Aucun principe ne parle de Kubernetes. [Argo CD](https://argo-cd.readthedocs.io/) et [Flux](https://fluxcd.io/) en sont les outils les plus connus, mais rien n'empêche d'appliquer ces principes à Docker Compose. Dans mon homelab, le GitOps côtoie d'autres formes d'automatisation, qu'il vaut mieux distinguer :
+Ces principes ne dépendent d'aucun outil. Dans la suite, je prends [Argo CD](https://argo-cd.readthedocs.io/) comme point de comparaison ; [Flux](https://fluxcd.io/) est un autre outil GitOps connu. Rien n'empêche d'appliquer ces principes à Docker Compose. Dans mon homelab, le GitOps côtoie d'autres formes d'automatisation, qu'il vaut mieux distinguer :
 
 | Notion | Chez moi |
 |---|---|
@@ -109,7 +109,7 @@ executions = [{ execution.type = "BatchDeployStackIfChanged", execution.params.p
 
 Komodo n'est pas exposé sur Internet, et n'a pas besoin de l'être : c'est lui qui va chercher les changements, personne ne vient le prévenir. L'interface garde une trace de chaque passage.
 
-![Panneau Updates de la procédure gitops-reconcile dans l'interface de Komodo : trois exécutions « Run Procedure » réussies, à 19:00, 19:10 et 19:20](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
+![Panneau Updates de la procédure gitops-reconcile dans l'interface de Komodo : trois exécutions « Run Procedure » réussies, à 19:00, 19:10 et 19:20](/images/posts/gitops_docker_komodo-procedure.png)
 
 ## Un déploiement réel, de bout en bout
 
@@ -212,7 +212,7 @@ Komodo réagit donc à un **changement dans Git**, pas à un **écart sur l'hôt
 
 **Déduit du code, non testé : une modification à la main sur l'hôte.** Si j'édite le fichier Compose directement sur l'hôte, Komodo ne le voit pas. La modification reste en place jusqu'au prochain déploiement.
 
-Komodo affiche pourtant l'état des conteneurs dans son interface. Mais cette information sert à l'affichage et aux alertes, pas à la décision de redéployer, et aucune alerte n'était configurée quand j'ai mis la procédure en place. À titre de comparaison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) sait corriger ce genre d'écart, mais seulement si on active ses options `selfHeal` et `prune`, désactivées par défaut. Avec Kubernetes aussi, la réconciliation continue doit donc être activée.
+Komodo affiche pourtant l'état des conteneurs dans son interface. Mais cette information sert à l'affichage et aux alertes, pas à la décision de redéployer, et aucune alerte n'était configurée quand j'ai mis la procédure en place. À titre de comparaison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) sait corriger ce genre d'écart, mais seulement si on active ses options `selfHeal` et `prune`, désactivées par défaut. Avec Argo CD aussi, la réconciliation continue doit donc être activée.
 
 ### Ce que je pourrais ajouter
 
@@ -238,13 +238,13 @@ Aujourd'hui, je passerais par [Agent Mission Workflow](/blog/agent_mission_workf
 
 ## Ce que j'en retiens
 
-Komodo me donne un déploiement tiré depuis Git, sans Kubernetes et sans rien exposer sur Internet. La CI de l'application ne touche jamais l'hôte : elle modifie un fichier dans un dépôt, et l'hôte va le chercher. Pour une application de homelab, c'est déjà beaucoup.
+Komodo me donne un déploiement tiré depuis Git, sans rien exposer sur Internet. La CI de l'application ne touche jamais l'hôte : elle modifie un fichier dans un dépôt, et l'hôte va le chercher. Pour une application de homelab, c'est déjà beaucoup.
 
-Au sens d'OpenGitOps, en revanche, mon installation reste incomplète : une partie de la configuration vit hors de Git, et la boucle compare Git à Git, jamais à ce qui tourne. Je la décrirais plutôt comme un **déploiement continu tiré depuis Git**. Quelques réglages, décrits plus haut, la rapprocheraient du GitOps, toujours sans Kubernetes.
+Au sens d'OpenGitOps, en revanche, mon installation reste incomplète : une partie de la configuration vit hors de Git, et la boucle compare Git à Git, jamais à ce qui tourne. Je la décrirais plutôt comme un **déploiement continu tiré depuis Git**. Quelques réglages, décrits plus haut, la rapprocheraient du GitOps.
 
 Pour aller plus loin :
 
 - [Les principes OpenGitOps 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md) et [le glossaire](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md)
 - [Komodo](https://komo.do/) et [son code source, version 2.3.4](https://github.com/moghtech/komodo/tree/v2.3.4)
 - [`docker compose up`](https://docs.docker.com/reference/cli/docker/compose/up/)
-- [Mon homelab, de Proxmox à Kubernetes](/blog/homelab/) et [kandidat, l'application déployée ici](/blog/kandidat/)
+- [Mon homelab](/blog/homelab/) et [kandidat, l'application déployée ici](/blog/kandidat/)
