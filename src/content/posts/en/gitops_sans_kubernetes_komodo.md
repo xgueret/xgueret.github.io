@@ -46,7 +46,7 @@ None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedoc
 
 ## The setup in my homelab
 
-Komodo answers my need: it can deploy a Docker Compose project from a Git repository, and redeploy it when the repository changes. I did not compare it with other solutions before adopting it; this article does, after the fact, the evaluation I had not done.
+Komodo answers my need: it can deploy a Docker Compose project from a Git repository, and redeploy it when the repository changes.
 
 Komodo runs on that same virtual machine, as three containers: **Komodo Core** (the web UI and the scheduler), its **MongoDB** database, and **Komodo Periphery**, the agent that runs Docker commands. Komodo itself is installed by an **Ansible** role I run by hand, and the Git repository is created by **Terraform**.
 
@@ -231,8 +231,6 @@ I can also accept the limit. For one host, one app and one person in charge, "a 
 ## The role of vibecoding in this project
 
 The setup was built iteratively with **Claude Code**. For the kandidat migration, it produced the files: the Compose file, the CI job that updates the image, the migration plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly.
-
-That way of working left a blind spot: I did not take the time to compare Komodo with other options before adopting it.
 
 Today, I would go through [Agent Mission Workflow](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/), the workflow I built to have coding agents work on my projects. A pilot agent prepares and hands out the work, an agent from another model reviews it, and I keep only the decisions.
 
