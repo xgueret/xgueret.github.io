@@ -110,7 +110,7 @@ Kandidat tourne dans un conteneur Docker sur une machine virtuelle de mon homela
 2. L'étape `bump` inscrit cette image dans le fichier Compose de Kandidat, rangé dans un dépôt de déploiement à part. Elle passe par une merge request, qu'elle fusionne elle-même.
 3. Sur le homelab, [Komodo](https://komo.do/) consulte ce dépôt toutes les dix minutes et redéploie Kandidat quand son fichier Compose a changé.
 
-La CI ne se connecte donc plus à la machine qui fait tourner l'application. Je décris cette installation, et ce qu'elle vaut au regard des principes GitOps, dans [mon article sur Komodo](/blog/gitops_sans_kubernetes_komodo/).
+La CI ne se connecte donc plus à la machine qui fait tourner l'application. Je décris cette installation, et ce qu'elle vaut au regard des principes GitOps, dans [mon article sur Komodo](/blog/gitops_docker_komodo/).
 
 ### Infrastructure as Code
 

@@ -1,8 +1,8 @@
 ---
-title: "GitOps without Kubernetes: my hands-on experience with Komodo in my homelab"
+title: "A GitOps approach for my Docker containers: my hands-on experience with Komodo"
 date: "2026-12-18"
 author: "Xavier GUERET"
-description: "Komodo deploys an app in my homelab from a Git repository, with Docker Compose and no Kubernetes. I hold this real setup up against the four OpenGitOps principles: what holds, what only partly holds, and what the loop does not see."
+description: "Komodo deploys an app in my homelab from a Git repository, with Docker Compose. I hold this real setup up against the four OpenGitOps principles: what holds, what only partly holds, and what the loop does not see."
 tags:
   - "GitOps"
   - "Komodo"
@@ -14,12 +14,12 @@ categories:
   - "DevOps"
   - "Personal Projects"
   - "vibecoding"
-image: "/images/posts/gitops_sans_kubernetes_komodo.png"
+image: "/images/posts/gitops_docker_komodo.png"
 imageAlt: "Illustration: on the left, a Git repository history and a file; on the right, a Docker host with four containers; a green arrow runs from the host to the repository, the pull; at the bottom, a dashed line runs back from the host towards the repository and breaks off at a cross"
 draft: false
 toc: true
 ---
-In my homelab, a virtual machine runs my Docker containers. I wanted to manage them with a GitOps approach, without setting up a Kubernetes cluster for it. So I put [Komodo](https://komo.do/) in place, an open source tool that deploys and monitors Docker containers. It deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository.
+In my homelab, a virtual machine runs my Docker containers. I wanted to manage them with a GitOps approach. So I put [Komodo](https://komo.do/) in place, an open source tool that deploys and monitors Docker containers. It deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository.
 
 The open question is whether what I built really deserves the name GitOps. To answer it, I describe the setup and a real deployment, then I hold them up against the four [OpenGitOps](https://opengitops.dev/) principles. Of the four, one is met, two are partly met and the last one is not.
 
@@ -34,7 +34,7 @@ The [OpenGitOps](https://opengitops.dev/) project, hosted by the CNCF, defines G
 
 The [glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) adds two requirements that matter here: the content of Git must be **enough to recreate the system**, and the agent must react to **any divergence**, whether it comes from a new commit or from a change made on the side.
 
-None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedocs.io/) and [Flux](https://fluxcd.io/) are the best-known tools, but nothing prevents applying these principles to Docker Compose. In my homelab, GitOps sits next to other kinds of automation, which are worth telling apart:
+These principles do not depend on any tool: nothing prevents applying them to Docker Compose. In my homelab, GitOps sits next to other kinds of automation, which are worth telling apart:
 
 | Notion | In my homelab |
 |---|---|
@@ -109,7 +109,7 @@ executions = [{ execution.type = "BatchDeployStackIfChanged", execution.params.p
 
 Komodo is not exposed to the Internet, and does not need to be: it fetches the changes itself, nobody has to notify it. The UI keeps a trace of every run.
 
-![Updates panel of the gitops-reconcile procedure in the Komodo UI: three successful "Run Procedure" runs, at 19:00, 19:10 and 19:20](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
+![Updates panel of the gitops-reconcile procedure in the Komodo UI: three successful "Run Procedure" runs, at 19:00, 19:10 and 19:20](/images/posts/gitops_docker_komodo-procedure.png)
 
 ## A real deployment, end to end
 
@@ -212,7 +212,7 @@ So Komodo reacts to a **change in Git**, not to a **drift on the host**. And tha
 
 **Deduced from the code, not tested: a manual change on the host.** If I edit the Compose file directly on the host, Komodo does not see it. The change stays in place until the next deployment.
 
-Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. For comparison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) can correct this kind of drift, but only if you turn on its `selfHeal` and `prune` options, which are off by default. With Kubernetes too, continuous reconciliation has to be turned on.
+Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. Meeting the fourth principle takes an explicit setting, even in a tool built for GitOps: [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) only corrects this kind of drift if you turn on its `selfHeal` and `prune` options, which are off by default.
 
 ### What I could add
 
@@ -238,13 +238,13 @@ Today, I would go through [Agent Mission Workflow](/en/blog/agent_mission_workfl
 
 ## What I take away
 
-Komodo gives me a deployment pulled from Git, with no Kubernetes and nothing exposed to the Internet. The app's CI never touches the host: it changes a file in a repository, and the host fetches it. For a homelab app, that is already a lot.
+Komodo gives me a deployment pulled from Git, with nothing exposed to the Internet. The app's CI never touches the host: it changes a file in a repository, and the host fetches it. For a homelab app, that is already a lot.
 
-In the OpenGitOps sense, though, my setup falls short: part of the configuration lives outside Git, and the loop compares Git with Git, never with what is running. I would rather describe it as **continuous deployment pulled from Git**. A few settings, described above, would bring it closer to GitOps, still without Kubernetes.
+In the OpenGitOps sense, though, my setup falls short: part of the configuration lives outside Git, and the loop compares Git with Git, never with what is running. I would rather describe it as **continuous deployment pulled from Git**. A few settings, described above, would bring it closer to GitOps.
 
 To go further:
 
 - [The OpenGitOps principles 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md) and [the glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md)
 - [Komodo](https://komo.do/) and [its source code, version 2.3.4](https://github.com/moghtech/komodo/tree/v2.3.4)
 - [`docker compose up`](https://docs.docker.com/reference/cli/docker/compose/up/)
-- [My homelab, from Proxmox to Kubernetes](/en/blog/homelab/) and [kandidat, the app deployed here](/en/blog/kandidat/)
+- [My homelab](/en/blog/homelab/) and [kandidat, the app deployed here](/en/blog/kandidat/)

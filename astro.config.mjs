@@ -19,6 +19,9 @@ export default defineConfig({
     '/en/cv': '/en/#tp-cv',
     '/en/contact': '/en/#tp-contact',
     '/en/training': '/en/',
+    // The Komodo article went live under its first slug before its retitling.
+    '/blog/gitops_sans_kubernetes_komodo': '/blog/gitops_docker_komodo/',
+    '/en/blog/gitops_sans_kubernetes_komodo': '/en/blog/gitops_docker_komodo/',
     // Legacy French URLs from the Hugo site and the first Astro builds, with the
     // successor validated by the owner (mission 2026-12-08-legacy-routes, D-TABLE).
     '/categories/devops/page/1': '/categories/devops/',
