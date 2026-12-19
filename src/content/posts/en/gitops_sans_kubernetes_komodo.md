@@ -234,6 +234,8 @@ The setup was built iteratively with **Claude Code**. For the kandidat migration
 
 That way of working left a blind spot: I did not take the time to compare Komodo with other options before adopting it.
 
+Today, I would go through [Agent Mission Workflow](/en/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/), the workflow I built to have coding agents work on my projects. A pilot agent prepares and hands out the work, an agent from another model reviews it, and I keep only the decisions.
+
 ---
 
 ## What I take away

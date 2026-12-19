@@ -234,6 +234,8 @@ La mise en place s'est faite par itérations avec **Claude Code**. Pour la migra
 
 Cette façon de travailler a laissé un angle mort : je n'ai pas pris le temps de comparer Komodo à d'autres options avant de l'adopter.
 
+Aujourd'hui, je passerais par [Agent Mission Workflow](/blog/agent_mission_workflow_quand_une_mission_a_besoin_de_moi/), le workflow que j'ai construit pour faire travailler des agents de code sur mes projets. Un agent pilote y prépare et distribue le travail, un agent d'un autre modèle le relit, et je ne garde que les décisions.
+
 ---
 
 ## Ce que j'en retiens
