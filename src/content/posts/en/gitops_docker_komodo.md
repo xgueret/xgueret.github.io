@@ -19,7 +19,7 @@ imageAlt: "Illustration: on the left, a Git repository history and a file; on th
 draft: false
 toc: true
 ---
-In my homelab, a virtual machine runs my Docker containers. I wanted to manage them with a GitOps approach, without setting up a Kubernetes cluster for it. So I put [Komodo](https://komo.do/) in place, an open source tool that deploys and monitors Docker containers. It deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository.
+In my homelab, a virtual machine runs my Docker containers. I wanted to manage them with a GitOps approach. So I put [Komodo](https://komo.do/) in place, an open source tool that deploys and monitors Docker containers. It deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository.
 
 The open question is whether what I built really deserves the name GitOps. To answer it, I describe the setup and a real deployment, then I hold them up against the four [OpenGitOps](https://opengitops.dev/) principles. Of the four, one is met, two are partly met and the last one is not.
 

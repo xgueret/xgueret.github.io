@@ -19,7 +19,7 @@ imageAlt: "Illustration : à gauche, l'historique d'un dépôt Git et un fichier
 draft: false
 toc: true
 ---
-Dans mon homelab, une machine virtuelle fait tourner mes conteneurs Docker. Je voulais les gérer avec une approche GitOps, sans monter un cluster Kubernetes pour autant. J'ai donc mis en place [Komodo](https://komo.do/), un outil open source qui déploie et surveille des conteneurs Docker. Il déploie mon application [kandidat](/blog/kandidat/) à partir d'un fichier Docker Compose rangé dans un dépôt Git.
+Dans mon homelab, une machine virtuelle fait tourner mes conteneurs Docker. Je voulais les gérer avec une approche GitOps. J'ai donc mis en place [Komodo](https://komo.do/), un outil open source qui déploie et surveille des conteneurs Docker. Il déploie mon application [kandidat](/blog/kandidat/) à partir d'un fichier Docker Compose rangé dans un dépôt Git.
 
 Reste à savoir si ce que j'ai construit mérite vraiment le nom de GitOps. Pour y répondre, je décris l'installation et un déploiement réel, puis je les confronte aux quatre principes d'[OpenGitOps](https://opengitops.dev/). Sur les quatre, un est respecté, deux le sont en partie et le dernier ne l'est pas.
 
