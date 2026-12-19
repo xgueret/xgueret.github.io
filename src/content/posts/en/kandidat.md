@@ -1,8 +1,9 @@
 ---
 title: "Kandidat — I needed an application tracker, so I designed and deployed it the DevOps way"
 date: "2026-03-31"
+updatedDate: "2026-12-19"
 author: "Xavier GUERET"
-description: "I needed a tool to structure my job search in Guadeloupe. I designed and built it with Claude Code as support, then automated its deployment on my homelab by putting DevOps culture into practice."
+description: "I needed a tool to organize my job search in Guadeloupe. I designed it, built it with Claude Code, then deployed it on my homelab with a DevOps approach."
 tags:
   - "Python"
   - "claude-code"
@@ -22,145 +23,117 @@ draft: false
 
 ## The starting point: job hunting in Guadeloupe
 
-When you're looking for a DevOps position in Guadeloupe, the market is tight. Local openings can be counted on one hand, so you end up juggling between the few on-site positions, remote opportunities, and unsolicited applications. Every lead matters, and that's precisely why you need to stay organized: don't miss anything, follow up at the right time, tailor your CV to each context. My notes weren't cutting it anymore.
+In Guadeloupe, DevOps job openings are rare. I juggle the few local positions, remote offers and unsolicited applications. Every lead counts: I have to follow up at the right time and tailor my CV to each offer. With plain notes, I ended up losing track.
 
-I needed a tool that centralizes everything: applications, target companies, contacts, attached files, and most importantly one that helps me **adapt my CV** to each role. Rather than searching for yet another SaaS, I decided to design it myself, build it with **Claude Code** as support, and automate its deployment on my homelab by putting into practice the **DevOps culture** I apply every day.
+I wanted a tool that brings together applications, the companies I target, contacts and documents, and that helps me tailor my CV to each position. I decided to design it myself. I built it with [Claude Code](https://code.claude.com/docs), Anthropic's coding assistant, then deployed it on my [homelab](/en/blog/homelab/) with a DevOps approach: tests, continuous integration and automated deployment.
 
-That's how **Kandidat** was born.
+That tool is called Kandidat.
 
 ---
 
 ## What Kandidat does
 
-Kandidat is a local web application for tracking job applications. No SaaS, no account to create, no third-party dependency. Data stays on my machine — SQLite in development, PostgreSQL in production.
+Kandidat is a web application I host myself. My data stays on my machines, in a PostgreSQL database in production and SQLite during development.
 
-### Application management
+### Tracking applications
 
-- Dashboard with a filterable, sortable table (status, type, priority, category)
-- Detailed view per application: metadata, status history timeline, Markdown content, attached files
-- State machine for status transitions: draft → sent → followed-up → interview → accepted/rejected → archived
-- File attachments: CVs, cover letters, job offers, notes
+A dashboard lists my applications, which I can filter and sort by status, type, priority or category. Each application has its own page, with its status history, Markdown notes and attached files: CV, cover letter, job offer. Statuses follow a defined path, from draft to archived, through sent, followed up and interview.
 
-### Target companies and contacts
+### Companies and contacts
 
-- Company pool organized by category (large groups, IT consulting firms, recruitment agencies, associations)
-- Associated contact cards (name, role, email, phone, LinkedIn)
-- Drag-and-drop reordering
-- Automated enrichment via web search (Tavily) + LLM extraction
+I keep a list of the companies I'm interested in, grouped by category (large groups, IT consulting firms, recruitment agencies, associations), with their contacts. Kandidat can fill in a company page: it searches the web with [Tavily](https://tavily.com/), then a language model picks out what matters.
 
-### AI-powered CV adaptation
+### Tailoring the CV with AI
 
-This is the feature that motivated me the most. From a reference CV in HTML, Kandidat generates a version tailored to the target position and company. The system uses an interchangeable LLM provider — **Claude** (via the Anthropic API) or **Ollama** (locally) — to rephrase and reorganize content based on context.
+This is the feature that motivated me the most. From a reference CV, Kandidat produces a version tailored to the position and the company. The language model is my choice: Claude, through the [Anthropic API](https://docs.anthropic.com/), or a local model served by [Ollama](https://ollama.com/). The tailored CV exports to PDF or Word, with a layout that recruiters' screening software can read.
 
-The adapted CV can then be exported as **PDF** (via WeasyPrint) or **DOCX** (via python-docx), preserving an ATS-friendly structure.
+### Search and statistics
 
-### Search and analytics
-
-- Hybrid full-text search (database + Markdown files on disk)
-- Analytics dashboard: breakdown by status, type, priority, company category
+Search covers both the database and the Markdown files. A statistics page breaks applications down by status, type, priority and company category.
 
 ---
 
-## Technical architecture
+## How the application is built
 
-The project follows a classic layered architecture, deliberately simple and readable:
+The application is organized in layers that are easy to follow:
 
 ```
-Frontend (Jinja2 + Vanilla CSS/JS)
+Interface (Jinja2 templates, CSS and JavaScript without a framework)
         │
-  APIFlask (HTML routes + REST API)
+  APIFlask (HTML pages + REST API)
         │
-  Services (business logic, Pydantic)
+  Services (business logic, Pydantic validation)
         │
-  SQLAlchemy (SQLite dev / PostgreSQL prod)
+  SQLAlchemy (SQLite in dev / PostgreSQL in prod)
 ```
 
-### Backend stack
+### Server side
 
-- **APIFlask** (Flask enhanced with auto-generated OpenAPI/Swagger)
-- **SQLAlchemy** for ORM, **Pydantic** for validation
-- **WeasyPrint** + **python-docx** for document generation
-- **httpx** for HTTP calls (Ollama, Tavily)
-- LLM provider abstracted via a Python **Protocol** — adding a new provider means implementing two methods
+The server is written in Python with [APIFlask](https://apiflask.com/), a layer on top of [Flask](https://flask.palletsprojects.com/) that generates the REST API documentation. SQLAlchemy handles database access and Pydantic validates the data. Every language model provider goes through the same interface: adding one means writing two methods.
 
-### Frontend stack
+### Interface side
 
-No JS framework. **Jinja2** server-side templates, native CSS with a 4-theme design system (Precision, Dim, Dark, Pastel), and vanilla JavaScript. The interface is responsive and functional, without bloat.
+Pages are rendered by the server, with hand-written CSS and JavaScript and no framework. The interface adapts to mobile and offers four color themes.
 
-### MCP server
+### An MCP server, since removed
 
-Kandidat also exposes an **MCP server** (Model Context Protocol) in TypeScript, with 22 tools accessible from Claude Desktop or Claude Code. You can manage your applications in natural language: create an application, search, adapt a CV, enrich a company — all through an LLM agent connected to the REST API.
+Kandidat also had an [MCP](https://modelcontextprotocol.io/) (Model Context Protocol) server, which let you drive the application in natural language from Claude Code or from an agent. My Hermes agent used it for an [automated job watch](/en/blog/hermes_veille_emploi_kandidat/). Once no tool used it anymore, I removed it from the repository. The REST API is still there.
 
 ---
 
-## DevOps culture applied to the project
+## The DevOps approach
 
-Building the application wasn't enough. I wanted to treat it like a real product: code quality, tests, security, automated deployment. Not for show, but because that's how I work.
+I wanted to treat Kandidat like a real product, with checked code, tests, security analysis and automated deployment.
 
 ### Code quality
 
-- **Ruff** for linting and formatting
-- **Bandit** for security analysis
-- **pytest** with 81% coverage
-- **Pre-commit hooks** to enforce quality on every commit
+[Ruff](https://docs.astral.sh/ruff/) checks style and formatting. [Bandit](https://bandit.readthedocs.io/) looks for common security flaws. [pytest](https://docs.pytest.org/) runs the tests, and the repository reports 81% coverage. [pre-commit](https://pre-commit.com/) hooks run these checks before every commit.
 
-### Documentation and technical decision tracking
+### Documentation
 
-A product without documentation is a product nobody else can pick up. I pay particular attention to documenting not just the *how*, but especially the *why* behind technical choices. The repository contains structured documentation:
+I mostly document the *why* behind technical choices. The repository's `docs/` folder describes the architecture, configuration, deployment and development. Each important decision has its own record: why APIFlask rather than FastAPI, why a shared interface for language models, why PostgreSQL in production and SQLite in development. These answers are written in the repository, so I don't have to remember them.
 
-- `doc/architecture.md` — architecture overview, application layers, database schema
-- `doc/deployment.md` — production infrastructure, deployment strategy, network configuration
-- `doc/configuration.md` — environment variables, LLM settings, customization options
-- `doc/development.md` — developer guide, conventions, contribution workflow
-- `doc/mcp-architecture-proposal.md` — detailed MCP server architecture proposal, design decision rationale
+### Continuous integration with GitLab CI
 
-Each document explains the decisions made and their motivations. Why APIFlask over FastAPI? Why a Python Protocol for LLM abstraction? Why PostgreSQL in production and SQLite in dev? These answers live in the documentation, not in the developer's head. It's a habit I consider essential in a DevOps approach: code tells the *what*, documentation tells the *why*.
-
-### CI/CD pipeline (GitLab CI)
-
-The pipeline has 5 stages:
+The [GitLab CI](https://docs.gitlab.com/ci/) pipeline has six stages:
 
 | Stage | Purpose |
 |-------|---------|
-| **lint** | Style and formatting checks (Ruff) |
-| **test** | Unit and integration tests (pytest, SQLite in-memory) |
+| **lint** | Style and formatting (Ruff) |
+| **test** | Tests (pytest) |
 | **security** | Security analysis (Bandit) |
-| **build** | Multi-stage Docker build, push to registry |
-| **deploy** | Deployment via Ansible to the homelab (manual gate) |
+| **build** | Builds the [Docker](https://www.docker.com/) image and pushes it to the registry |
+| **release** | Versioned image, when I push a version tag |
+| **bump** | Updates the image in the deployment repository |
 
-### Homelab deployment
+### Deployment on the homelab
 
-The deployment targets a **dockhost** VM on my Proxmox homelab. The process is fully automated:
+Kandidat runs in a Docker container on a virtual machine in my homelab, next to its PostgreSQL database. The homelab is the one that fetches changes from Git:
 
-1. The GitLab runner (hosted on the bastion) executes the Ansible playbook
-2. Ansible pulls the Docker image from the registry
-3. The container is deployed alongside PostgreSQL 17 on a shared Docker network
-4. Data persists via a mounted volume
+1. I merge a change into the main branch. The CI builds a new image.
+2. The `bump` stage writes this image into Kandidat's Compose file, kept in a separate deployment repository. It goes through a merge request, which it merges itself.
+3. On the homelab, [Komodo](https://komo.do/) checks this repository every ten minutes and redeploys Kandidat when its Compose file has changed.
 
-```
-Developer → GitLab CI → Bastion (runner) → Ansible → Dockhost (container)
-```
-
-No cloud deployment. Everything runs on my local infrastructure, managed like a real production environment. If you want to learn more about this setup, I wrote a detailed article about [my homelab](/en/blog/homelab/).
+So the CI no longer connects to the machine that runs the application. I describe this setup, and how it measures up to the GitOps principles, in [my Komodo article](/en/blog/gitops_sans_kubernetes_komodo/).
 
 ### Infrastructure as Code
 
-The GitLab and GitHub repositories are themselves managed by **Terraform** — project configuration, branch protection, CI variables, everything is versioned.
+The configuration of the GitLab and GitHub repositories, such as branch protection and CI variables, is described with [Terraform](https://developer.hashicorp.com/terraform) and versioned.
 
 ---
 
 ## The role of vibecoding in this project
 
-Kandidat was largely developed through vibecoding with **Claude Code**. The entire Flask backend — routes, services, SQLAlchemy models, Pydantic schemas, state machine — was built conversationally: I described the expected feature, Claude produced the code, I tested and iterated.
+I built Kandidat largely through vibecoding with Claude Code. I described the feature I wanted, Claude wrote the code, I tested it and asked for fixes. Most of the server was built that way: routes, services, data models, validation and the status path.
 
-Vibecoding was particularly effective on the more mechanical parts: CRUD operations for applications and companies, Pydantic validation, HTML parsing for DOCX conversion, and LLM provider integration. The TypeScript MCP server was also largely generated by Claude Code, leveraging the protocol documentation.
+It worked very well on the most repetitive parts: creating and editing applications and companies, validating data, converting the CV to Word, plugging in the language model providers. The MCP server had also been written largely by Claude Code.
 
-My role was to design the product, define the architecture, validate every technical choice, and bring the DevOps expertise for the CI/CD pipeline and Ansible deployment. AI is a support tool, not a pilot. What would have taken weeks of solo development was completed in a few days, with a level of test coverage and documentation I probably wouldn't have achieved in the same timeframe.
+On my side, I designed the product, chose the architecture, validated every technical choice and handled the DevOps part: the pipeline, then the deployment. What would have taken me weeks alone took a few days, with more tests and documentation than I would have written in the same time.
 
 ---
 
 ## What this project brings me
 
-Kandidat helps me daily in my job search. But building it also allowed me to put into practice, end to end, what I do every day as a DevOps engineer: start from a need, design a product, build it with the right tools — including AI —, test it, document it, and ship it to production on infrastructure I manage myself.
+I use Kandidat every day for my job search. Building it also let me carry a project from end to end: start from a need, design the tool, build it with help from AI, test it, document it and run it on infrastructure I manage myself.
 
-The repository is available on GitHub: **[Kandidat](https://github.com/TiPunchLabs/kandidat)**
+The code is on GitHub: [Kandidat](https://github.com/TiPunchLabs/kandidat).

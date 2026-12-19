@@ -96,7 +96,7 @@ The `homelab-gitops` repository holds one folder per app, with its `compose.yaml
 
 ### From push-based to pull-based deployment
 
-When I introduced [kandidat](/en/blog/kandidat/), its deployment was pushed: a CI job ran an Ansible playbook against the host. With Komodo, it is the other way round. A Komodo **procedure**, a scheduled task, runs every ten minutes and redeploys the app if its Compose file has changed in Git ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). Its export, trimmed to the essentials:
+At first, kandidat's deployment was pushed: a CI job ran an Ansible playbook against the host. With Komodo, it is the other way round. A Komodo **procedure**, a scheduled task, runs every ten minutes and redeploys the app if its Compose file has changed in Git ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). Its export, trimmed to the essentials:
 
 ```toml
 [[procedure]]

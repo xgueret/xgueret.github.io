@@ -96,7 +96,7 @@ Le dépôt `homelab-gitops` contient un dossier par application, avec son fichie
 
 ### Du déploiement poussé au déploiement tiré
 
-Quand j'ai présenté [kandidat](/blog/kandidat/), son déploiement était poussé : un job de CI lançait un playbook Ansible sur l'hôte. Avec Komodo, c'est l'inverse. Une **procédure** Komodo, une tâche planifiée, passe toutes les dix minutes et redéploie l'application si son fichier Compose a changé dans Git ([documentation des procédures](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). Son export, réduit à l'essentiel :
+Au départ, le déploiement de kandidat était poussé : un job de CI lançait un playbook Ansible sur l'hôte. Avec Komodo, c'est l'inverse. Une **procédure** Komodo, une tâche planifiée, passe toutes les dix minutes et redéploie l'application si son fichier Compose a changé dans Git ([documentation des procédures](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). Son export, réduit à l'essentiel :
 
 ```toml
 [[procedure]]
