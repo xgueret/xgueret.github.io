@@ -21,20 +21,20 @@ toc: true
 ---
 A Git repository and an agent that reads it are not enough to call it GitOps. The agent also has to correct whatever drifts away from the repository.
 
-**Komodo** is an open source tool that deploys and monitors Docker containers on one or more servers. In my homelab, it deploys one app, **kandidat**, from a Docker Compose file versioned in a Git repository, with no Kubernetes. I describe the real setup and one observed deployment, then hold them up against the four **OpenGitOps** principles. The result: one principle met, two partly met, one not met at all.
+[Komodo](https://komo.do/) is an open source tool that deploys and monitors Docker containers. In my homelab, it deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository, with no Kubernetes. I describe how it is set up and how a deployment goes, then I hold the whole thing up against the four [OpenGitOps](https://opengitops.dev/) principles. The result: one principle met, two partly, one not at all.
 
 ## GitOps: four principles, not a tool
 
-The **OpenGitOps** project, hosted by the CNCF, defines GitOps with four principles ([version 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md)):
+The [OpenGitOps](https://opengitops.dev/) project, hosted by the CNCF, defines GitOps with four principles ([version 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md)):
 
-1. **Declarative**: a system managed by GitOps has its desired state expressed declaratively.
-2. **Versioned and Immutable**: desired state is stored in a way that enforces immutability and versioning, and keeps a complete version history.
-3. **Pulled Automatically**: software agents automatically pull the desired state declarations from the source.
-4. **Continuously Reconciled**: software agents continuously observe actual system state and attempt to apply the desired state.
+1. **Declarative**: you describe the desired state of the system, not the steps to get there.
+2. **Versioned and Immutable**: that desired state is stored with its full history, and cannot be rewritten.
+3. **Pulled Automatically**: an agent fetches that desired state from the source by itself.
+4. **Continuously Reconciled**: the agent watches what is actually running and brings it back to the desired state when it drifts.
 
-The [glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) adds two points that matter here. The desired state must be **sufficient to recreate the system**. And reconciliation is triggered **whenever there is a divergence**, whether it comes from a new commit or from the actual state drifting unintentionally.
+The [glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) adds two requirements that matter here: the content of Git must be **enough to recreate the system**, and the agent must react to **any divergence**, whether it comes from a new commit or from a change made on the side.
 
-None of the principles mentions Kubernetes. Argo CD and Flux are the best-known implementations, but nothing prevents applying the principles to Docker Compose. It just takes separating notions that are easy to mix up:
+None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedocs.io/) and [Flux](https://fluxcd.io/) are the best-known tools, but nothing prevents applying these principles to Docker Compose. It just takes not confusing GitOps with automation in general:
 
 | Notion | In my homelab |
 |---|---|
@@ -44,19 +44,11 @@ None of the principles mentions Kubernetes. Argo CD and Flux are the best-known 
 | Push-based CD | the former Ansible deployment |
 | Pull-based GitOps | Komodo, for kandidat |
 
-The same goes for triggers. A **webhook** tells the agent there is something new. A **periodic sync** has the agent check Git at a fixed interval. **Reconciliation** compares the actual state with the desired state. **Drift correction** reverts a change made outside Git. The first two are about Git, the last two about what is running.
-
 ## The setup in my homelab
 
-The starting point was simple: I wanted a GitOps approach for my Docker containers. Komodo was a suggestion from the AI agent I was working with at the time. I did not compare it with Portainer, or with k3s plus Argo CD or Flux, before adopting it. This article does, after the fact, the evaluation I had not done.
+I wanted a GitOps approach for my Docker containers, without setting up a Kubernetes cluster for it. Komodo answers that need: it can deploy a Docker Compose project from a Git repository, and redeploy it when the repository changes. I did not compare it with other solutions before adopting it; this article does, after the fact, the evaluation I had not done.
 
-Everything sits on one Proxmox virtual machine used as a Docker host. It runs three containers for Komodo itself:
-
-- **Komodo Core** (version 2.3.4): the web UI, the API and the scheduler;
-- **MongoDB**: the database where Komodo keeps its resources and the history of its actions;
-- **Komodo Periphery** (version 2.3.4): the agent that runs Docker commands on the host.
-
-These three containers are deployed by an **Ansible** role that I run myself: Komodo itself is not managed with GitOps. The Git repository, its protection rules and Komodo's read token are created by **Terraform**.
+Everything sits on one virtual machine used as a Docker host. Komodo runs there as three containers: **Komodo Core** (the web UI and the scheduler), its **MongoDB** database, and **Komodo Periphery**, the agent that runs Docker commands. Komodo itself is installed by an **Ansible** role I run by hand, and the Git repository is created by **Terraform**.
 
 <figure class="tp-diagram">
 <svg viewBox="0 0 340 600" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
@@ -100,103 +92,51 @@ These three containers are deployed by an **Ansible** role that I run myself: Ko
 <figcaption>Figure 1. The only arrow from the host to Git is a pull. Ansible and Terraform stay outside the loop: I run them myself.</figcaption>
 </figure>
 
-The `homelab-gitops` repository holds one folder per **Stack**, Komodo's name for a Docker Compose project. It holds three, but only one active app goes through Komodo: **kandidat**, my job application tracker. Another stack is abandoned, and the third is not deployed.
+The `homelab-gitops` repository holds one folder per app, with its `compose.yaml` file. Komodo calls each of these Docker Compose projects a *Stack*. Only one app goes through Komodo: kandidat, my job application tracker.
 
 ### From push-based to pull-based deployment
 
-When I introduced kandidat in [its own article](/en/blog/kandidat/), a CI job ran an Ansible playbook against the host: classic push-based CD.
-
-The move to Komodo first kept a trigger coming from CI: a job, run by a GitLab runner on my local network, called Komodo's webhook address, shaped like `/listener/gitlab/stack/<id>/deploy` ([webhook documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/webhooks.md)). Komodo is not exposed to the Internet, and GitLab.com cannot call it directly: hence the local runner.
-
-That trigger was later replaced by a scheduled Komodo **procedure**. Here is its TOML export, trimmed to the useful fields:
+When I introduced [kandidat](/en/blog/kandidat/), its deployment was pushed: a CI job ran an Ansible playbook against the host. With Komodo, it is the other way round. A Komodo **procedure**, a scheduled task, runs every ten minutes and redeploys the app if its Compose file has changed in Git ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). Its export, trimmed to the essentials:
 
 ```toml
 [[procedure]]
 name = "gitops-reconcile"
-config.webhook_enabled = false
-config.schedule_format = "Cron"
-config.schedule = "0 */10 * * * *"   # six-field cron, seconds included: every ten minutes
+config.schedule = "0 */10 * * * *"   # every ten minutes
 
 [[procedure.config.stage]]
-name = "Reconcile GitOps stacks"
-executions = [
-  { execution.type = "BatchDeployStackIfChanged", execution.params.pattern = "kandidat" }
-]
+executions = [{ execution.type = "BatchDeployStackIfChanged", execution.params.pattern = "kandidat" }]
 ```
 
-A single action, `BatchDeployStackIfChanged`, applied to the `kandidat` stack every ten minutes ([procedures documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)). The UI keeps a trace of it: one "Run Procedure" entry per run.
+Komodo is not exposed to the Internet, and does not need to be: it fetches the changes itself, nobody has to notify it. The UI keeps a trace of every run.
 
 ![Updates panel of the gitops-reconcile procedure in the Komodo UI: three successful "Run Procedure" runs, at 19:00, 19:10 and 19:20](/images/posts/gitops_sans_kubernetes_komodo-procedure.png)
 
 ## A real deployment, end to end
 
-Here is the stack's Compose file, simplified and anonymized (image, path and digest replaced; ports, network and secondary settings removed):
+Here is an excerpt of kandidat's Compose file, trimmed to the lines that matter here and anonymized:
 
 ```yaml
 services:
   kandidat:
     image: registry.example.com/kandidat:<sha>   # updated by the app's CI
-    restart: always
     environment:
-      SECRET_KEY: "${SECRET_KEY}"
-      FT_DATA_DIR: "/app/data"
-      DATABASE_URL: "postgresql+psycopg://kandidat:${DB_PASSWORD}@db:5432/kandidat"
-    volumes:
-      - "/srv/kandidat/data:/app/data"
-    depends_on:
-      db:
-        condition: service_healthy
+      SECRET_KEY: "${SECRET_KEY}"                # value supplied by Komodo
   db:
-    # Tag + digest: immutable. Renovate proposes minor updates.
-    image: postgres:17.11@sha256:<digest>
-    restart: always
-    environment:
-      POSTGRES_DB: "kandidat"
-      POSTGRES_USER: "kandidat"
-      POSTGRES_PASSWORD: "${DB_PASSWORD}"
-    volumes:
-      - "kandidat-db:/var/lib/postgresql/data"
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kandidat -d kandidat"]
-volumes:
-  kandidat-db:
+    image: postgres:17.11@sha256:<digest>        # version and digest pinned
 ```
 
-No secret lives in the repository. The stack itself is defined in Komodo; its TOML export, anonymized, shows how the secrets get in:
+No secret lives in the repository. The secrets are stored in Komodo, as secret variables, and Komodo writes them to a `.env` file on the host at deploy time.
 
-```toml
-[[stack]]
-name = "kandidat"
-[stack.config]
-server = "<server>"
-git_provider = "gitlab.com"
-git_account = "<account>"
-repo = "<group>/homelab-gitops"
-run_directory = "kandidat"
-file_paths = ["compose.yaml"]
-registry_provider = "<registry>"
-registry_account = "<deploy token>"
-environment = """
-SECRET_KEY=[[SECRET_KEY]]
-DB_PASSWORD=[[DB_PASSWORD]]
-"""
-```
+An update of kandidat goes like this:
 
-The values live in Komodo, as **variables** marked secret, which the `[[NAME]]` syntax injects into the stack's environment. At deploy time, a `.env` file is written next to `compose.yaml` on the host, and Compose reads `${SECRET_KEY}` and `${DB_PASSWORD}` from it.
+1. I merge a change into the kandidat repository. The CI builds the new image.
+2. A job in that CI updates the image tag in the `compose.yaml` of the `homelab-gitops` repository, through a merge request merged automatically. It never contacts Komodo.
+3. On the procedure's next run, Komodo sees that the file has changed and runs `docker compose up -d`.
+4. Docker recreates the app container. The database, unchanged, is left alone.
 
-The export only lists what differs from Komodo 2.3.4's defaults, which I checked in its source code. So the stack follows branch `main`, with no extra arguments for Compose and no automatic image updates. Its webhook, on the other hand, is **enabled** by default, but nothing calls it: no CI job targets this stack, and GitLab.com cannot reach Komodo.
+On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge, and the database did not restart.
 
-An app update follows this path:
-
-1. I merge a change into the main branch of the kandidat repository.
-2. The CI builds the image and tags it with the commit SHA.
-3. The CI's `bump` job clones `homelab-gitops`, replaces the image tag in `compose.yaml` with `yq`, opens a merge request and merges it through the GitLab API. This job never calls Komodo.
-4. On the procedure's next run, Komodo sees that the repository's `compose.yaml` differs from the one it deployed, updates the repository clone on the host and runs `docker compose up -d`.
-5. Compose recreates the app container. The database, unchanged, is left alone.
-
-On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge request was merged, and the database container kept its start time.
-
-Third-party images take another path. Postgres is pinned by **tag and digest**. A weekly **Renovate** job opens merge requests for new minor versions, never for major ones, which need a data migration. These merge requests are never merged automatically: in this repository, merging means deploying. Komodo's documentation itself recommends Renovate for pinned tags ([automatic updates](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/deploy/auto-update.md)).
+Third-party images, like Postgres, take another path. They are pinned to a precise version, and a **Renovate** job opens a merge request every week when a new minor version comes out. It is never merged automatically: in this repository, merging means deploying.
 
 ---
 
@@ -204,27 +144,25 @@ Third-party images take another path. Postgres is pinned by **tag and digest**. 
 
 ### Declarative: partly met
 
-The containers are described declaratively in `compose.yaml`, and Komodo itself in the Ansible templates.
-
-But what makes the loop work is in none of my repositories: the stack definition, the scheduled procedure and the variables. I created them in Komodo's UI, and they live in its MongoDB database. They can be exported to TOML, as shown above, but those exports are versioned nowhere. So the Git content is not "sufficient to recreate the system": if I lose that database with no backup, I recreate the stack and the procedure by hand.
+The containers are described in `compose.yaml`. But what makes the loop run is in no repository: the *Stack* (which repository, which server), the scheduled procedure and the secret variables. I created them in Komodo's UI, and they live in its database. So Git is not enough to recreate the system: if I lose that database with no backup, I redo those settings by hand.
 
 ### Versioned and Immutable: partly met
 
-Every change to `compose.yaml` has its commit, and the planned rollback is a `git revert`. The main branch refuses history rewrites, and Postgres is pinned by digest.
+Every change to `compose.yaml` has its commit, and going back is a `git revert`. The main branch's history cannot be rewritten.
 
-Three limits, though. A maintainer can push directly to the main branch: in practice everything goes through merge requests, but nothing enforces it. The app image is pinned by tag, not by digest, and a registry tag can be overwritten. Finally, the Komodo resources are not versioned. As for the `git revert`, it has never been used for real, and it would not bring back an image deleted from the registry.
+Three limits, though. A maintainer can push directly to the main branch, without a merge request: in practice everything goes through merge requests, but nothing enforces it. The kandidat image is referenced by a tag, which could in theory be overwritten in the registry, while Postgres is pinned by its digest. And the settings made in Komodo have no history.
 
 ### Pulled Automatically: met
 
-Komodo, on my local network, reads the repository every ten minutes with a read-only token. Nobody outside has write access to the host.
+Komodo, on my local network, reads the repository every ten minutes, with read-only access. Nobody outside can write to the host.
 
-One caveat: for the observed deployment, I did not read the Komodo trace that would name the procedure as its author. The eight-minute delay and the absence of any other trigger point to it, without proving it. The price of the model is that delay: up to ten minutes between a merge and a deployment, in exchange for an instance that is never exposed.
+One caveat: for the observed deployment, I did not read the Komodo trace that would name the procedure as its author. The eight-minute delay and the absence of any other trigger point to it, without proving it. The price of this model is precisely that delay: up to ten minutes between a merge and a deployment.
 
 ### Continuously Reconciled: not met
 
-I read the code of `DeployStackIfChanged` in [Komodo version 2.3.4](https://github.com/moghtech/komodo/blob/v2.3.4/bin/core/src/api/execute/stack.rs), the one I run. The action refreshes the repository contents, then compares two things: the Compose files in Git, and those Komodo recorded at the last deployment. If they match, it stops with "Deploy cancelled after no changes detected". The running containers are not part of the comparison.
+This is the deciding point. I read the [code of the action in use](https://github.com/moghtech/komodo/blob/v2.3.4/bin/core/src/api/execute/stack.rs), in the Komodo version I run. It compares the Compose file in Git with the one Komodo deployed last time. If they match, it stops. What is actually running on the host never enters the comparison.
 
-So the procedure reacts to a **change in Git**, not to a **divergence of the actual state**, while principle 4 asks to observe the actual state and act when it drifts. One could call it "partly" met, since Git is re-applied on every change; but that is already principle 3.
+So Komodo reacts to a **change in Git**, not to a **drift on the host**. And that is precisely what the fourth principle asks for.
 
 | Principle | Level |
 |---|---|
@@ -266,39 +204,35 @@ So the procedure reacts to a **change in Git**, not to a **divergence of the act
 <figcaption>Figure 2. The procedure compares Git with what Komodo deployed, not with what is running. Whatever drifts on the container side has no effect until Git changes.</figcaption>
 </figure>
 
-**Observed: an orphan container.** I removed a service that was no longer needed from `compose.yaml`, an MCP server that exposed kandidat's API. The procedure did update the file on the host and ran `docker compose up -d` again, but the removed service's container kept running: without the `--remove-orphans` option, Compose leaves containers that are no longer declared in place and only prints a warning ([Compose documentation](https://docs.docker.com/compose/how-tos/environment-variables/envvars/#compose_remove_orphans)). I had it removed by hand.
+**Observed: a forgotten container.** I removed a service that was no longer needed from `compose.yaml`. Komodo did redeploy, but the removed container kept running: by default, Docker Compose leaves containers that are no longer declared in place, with a mere warning ([`--remove-orphans` option](https://docs.docker.com/compose/how-tos/environment-variables/envvars/#compose_remove_orphans)). I had it removed by hand.
 
-**Observed: commits with no effect are not pulled.** Commits that only touched the repository's documentation never reached the clone on the host: with no difference in the Compose files, the action stops before updating the clone.
+**Observed: commits with no effect are not pulled.** Commits that only touched the repository's documentation never reached the host: with no change to the Compose file, Komodo does nothing.
 
-**Deduced from the code, not tested: a stopped container stays stopped.** If I stop the app container with `docker stop`, Git and the deployed contents stay identical, and the procedure does nothing. Docker's `restart: always` policy restarts a container that crashes, and restarts the containers when the Docker daemon restarts, but not a container stopped on purpose. That is supervision by Docker, not GitOps reconciliation.
+**Deduced from the code, not tested: a stopped container stays stopped.** If I stop kandidat by hand, Git does not change, and Komodo does nothing. Docker restarts a container that crashes, and restarts the containers when it restarts itself, but not a container stopped on purpose.
 
-**Deduced from the code, not tested: a manual change on the host.** If I edit the cloned `compose.yaml` on the host, the comparison sees nothing. The change would stay in place until the next deployment, which would overwrite it.
+**Deduced from the code, not tested: a manual change on the host.** If I edit the Compose file directly on the host, Komodo does not see it. The change stays in place until the next deployment.
 
-Komodo does watch the containers' state: it polls the host every fifteen seconds and shows it in its UI. But that observation feeds the display, and alerts if you configure any, not the decision to deploy. No **Alerter** was configured when I set up the procedure: a stopped container showed up in the UI, and nowhere else.
-
-For comparison, **Argo CD** offers the two settings missing here: `selfHeal`, which reverts changes made outside Git, and `prune`, which deletes resources removed from Git. Both are off by default ([automated sync](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)). Even on Kubernetes, continuous reconciliation is a configuration choice.
+Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. For comparison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) can correct this kind of drift, but only if you turn on its `selfHeal` and `prune` options, which are off by default. Even with Kubernetes, continuous reconciliation is a choice.
 
 ### What I could add
 
 None of what follows is in place.
 
-- **Add `--remove-orphans` to the stack's arguments.** The simplest change, and it would have avoided the manual removal.
-- **Describe the Komodo resources in Git**, with **Resource Syncs**: stacks, procedures and non-secret variables in TOML ([documentation](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/sync-resources.md)). It is the direct answer to principle 1. The `managed` mode, which also writes changes made in the UI back to the file, turns on deletion of undeclared resources: enable it knowingly.
-- **Schedule a forced deployment**, every night for instance, with `DeployStack` instead of `DeployStackIfChanged`. Git would be re-applied even without a new commit, which would restart a stopped service. Its behaviour on unchanged containers still needs checking.
-- **Disable the stack's webhook**: it is on by default, protected by a secret, and has no reason to be.
-- **Configure an Alerter** on the stacks' state: that gains detection, not correction.
-- **Pin the app image by digest** in the `bump` job, like Postgres.
-- **Forbid direct pushes** to the main branch, so that the merge request to be a rule and not a habit.
-- **Test the rollback** once, for real.
-- **Play the drift scenarios** I have never tested: stop a container, edit `compose.yaml` on the host, then watch Komodo's next run. It is also a good exercise if you run a similar setup.
+- **Add `--remove-orphans`** to the deployment, so that containers removed from the file go away with it.
+- **Describe Komodo's settings in Git**, with its [Resource Syncs](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/sync-resources.md). It is the direct answer to the first principle.
+- **Force a redeployment every night**, even with no change in Git, which would restart a stopped service. Its effect on unchanged containers still needs checking.
+- **Configure an alert** on the containers' state: that gains detection, not correction.
+- **Disable the *Stack*'s webhook**, on by default while nothing uses it.
+- **Forbid direct pushes** to the main branch, and **pin the kandidat image by its digest**, like Postgres.
+- **Play the drift scenarios** I have never tested: stop a container, edit the file on the host, and watch what Komodo does on its next run. It is also a good exercise if you run a similar setup.
 
-I can also accept the limit. For one host, one app and one operator, "a deployment pulled from Git, plus an alert" may be the right level.
+I can also accept the limit. For one host, one app and one person in charge, "a deployment pulled from Git, plus an alert" may be the right level.
 
 ## The role of vibecoding in this project
 
-The setup was built iteratively with **Claude Code**. The choice of Komodo came from it: I was looking for a GitOps approach for Docker, it suggested Komodo, and I went with it.
+The setup was built iteratively with **Claude Code**. For the kandidat migration, it produced the files: the Compose file, the CI job that updates the image, the migration plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly.
 
-For the kandidat migration, Claude Code produced the artefacts: the stack's Compose file, the CI's `bump` job, the migration plan. I ran the actions on Komodo, GitLab and the host myself, since the agent could not reach them directly. That split left a blind spot: nobody compared Komodo with other options before adopting it.
+That way of working left a blind spot: I did not take the time to compare Komodo with other options before adopting it.
 
 ---
 
@@ -306,12 +240,11 @@ For the kandidat migration, Claude Code produced the artefacts: the stack's Comp
 
 Komodo gives me a deployment pulled from Git, with no Kubernetes and nothing exposed to the Internet. The app's CI never touches the host: it changes a file in a repository, and the host fetches it. For a homelab app, that is already a lot.
 
-That does not make it GitOps in the OpenGitOps sense. Two principles are partly met, because Komodo's configuration lives outside Git. The fourth is not met, because the loop compares Git with Git, never with what is running. The right name for my setup is **continuous deployment pulled from Git**. Resource Syncs, `--remove-orphans` and a scheduled forced deployment would bring it closer to GitOps, still without Kubernetes.
+That does not make it GitOps in the OpenGitOps sense. Part of the configuration lives outside Git, and the loop compares Git with Git, never with what is running. The right name for my setup is **continuous deployment pulled from Git**. A few settings, described above, would bring it closer to GitOps, still without Kubernetes.
 
 To go further:
 
 - [The OpenGitOps principles 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md) and [the glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md)
-- [Komodo](https://komo.do) and [its source code, version 2.3.4](https://github.com/moghtech/komodo/tree/v2.3.4)
-- [Komodo procedures](https://github.com/moghtech/komodo/blob/v2.3.4/docsite/docs/automate/procedures.md)
+- [Komodo](https://komo.do/) and [its source code, version 2.3.4](https://github.com/moghtech/komodo/tree/v2.3.4)
 - [`docker compose up`](https://docs.docker.com/reference/cli/docker/compose/up/)
 - [My homelab, from Proxmox to Kubernetes](/en/blog/homelab/) and [kandidat, the app deployed here](/en/blog/kandidat/)
