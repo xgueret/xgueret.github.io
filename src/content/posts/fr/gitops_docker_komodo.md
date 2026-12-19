@@ -34,7 +34,7 @@ Le projet [OpenGitOps](https://opengitops.dev/), hébergé par la CNCF, définit
 
 Le [glossaire](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) ajoute deux exigences qui comptent pour la suite : le contenu de Git doit **suffire à recréer le système**, et l'agent doit réagir **à toute divergence**, qu'elle vienne d'un nouveau commit ou d'une modification faite à côté.
 
-Ces principes ne dépendent d'aucun outil. Dans la suite, je prends [Argo CD](https://argo-cd.readthedocs.io/) comme point de comparaison ; [Flux](https://fluxcd.io/) est un autre outil GitOps connu. Rien n'empêche d'appliquer ces principes à Docker Compose. Dans mon homelab, le GitOps côtoie d'autres formes d'automatisation, qu'il vaut mieux distinguer :
+Ces principes ne dépendent d'aucun outil : rien n'empêche de les appliquer à Docker Compose. Dans mon homelab, le GitOps côtoie d'autres formes d'automatisation, qu'il vaut mieux distinguer :
 
 | Notion | Chez moi |
 |---|---|
@@ -212,7 +212,7 @@ Komodo réagit donc à un **changement dans Git**, pas à un **écart sur l'hôt
 
 **Déduit du code, non testé : une modification à la main sur l'hôte.** Si j'édite le fichier Compose directement sur l'hôte, Komodo ne le voit pas. La modification reste en place jusqu'au prochain déploiement.
 
-Komodo affiche pourtant l'état des conteneurs dans son interface. Mais cette information sert à l'affichage et aux alertes, pas à la décision de redéployer, et aucune alerte n'était configurée quand j'ai mis la procédure en place. À titre de comparaison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) sait corriger ce genre d'écart, mais seulement si on active ses options `selfHeal` et `prune`, désactivées par défaut. Avec Argo CD aussi, la réconciliation continue doit donc être activée.
+Komodo affiche pourtant l'état des conteneurs dans son interface. Mais cette information sert à l'affichage et aux alertes, pas à la décision de redéployer, et aucune alerte n'était configurée quand j'ai mis la procédure en place. Respecter le quatrième principe passe par un réglage explicite, même dans un outil conçu pour le GitOps : [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) ne corrige ce genre d'écart que si on active ses options `selfHeal` et `prune`, désactivées par défaut.
 
 ### Ce que je pourrais ajouter
 

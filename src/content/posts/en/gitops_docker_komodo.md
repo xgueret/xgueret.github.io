@@ -34,7 +34,7 @@ The [OpenGitOps](https://opengitops.dev/) project, hosted by the CNCF, defines G
 
 The [glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) adds two requirements that matter here: the content of Git must be **enough to recreate the system**, and the agent must react to **any divergence**, whether it comes from a new commit or from a change made on the side.
 
-These principles do not depend on any tool. In what follows, I use [Argo CD](https://argo-cd.readthedocs.io/) as the point of comparison; [Flux](https://fluxcd.io/) is another well-known GitOps tool. Nothing prevents applying these principles to Docker Compose. In my homelab, GitOps sits next to other kinds of automation, which are worth telling apart:
+These principles do not depend on any tool: nothing prevents applying them to Docker Compose. In my homelab, GitOps sits next to other kinds of automation, which are worth telling apart:
 
 | Notion | In my homelab |
 |---|---|
@@ -212,7 +212,7 @@ So Komodo reacts to a **change in Git**, not to a **drift on the host**. And tha
 
 **Deduced from the code, not tested: a manual change on the host.** If I edit the Compose file directly on the host, Komodo does not see it. The change stays in place until the next deployment.
 
-Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. For comparison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) can correct this kind of drift, but only if you turn on its `selfHeal` and `prune` options, which are off by default. With Argo CD too, continuous reconciliation has to be turned on.
+Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. Meeting the fourth principle takes an explicit setting, even in a tool built for GitOps: [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) only corrects this kind of drift if you turn on its `selfHeal` and `prune` options, which are off by default.
 
 ### What I could add
 
