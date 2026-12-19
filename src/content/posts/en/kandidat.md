@@ -75,10 +75,6 @@ The server is written in Python with [APIFlask](https://apiflask.com/), a layer 
 
 Pages are rendered by the server, with hand-written CSS and JavaScript and no framework. The interface adapts to mobile and offers four color themes.
 
-### An MCP server, since removed
-
-Kandidat also had an [MCP](https://modelcontextprotocol.io/) (Model Context Protocol) server, which let you drive the application in natural language from Claude Code or from an agent. My Hermes agent used it for an [automated job watch](/en/blog/hermes_veille_emploi_kandidat/). Once no tool used it anymore, I removed it from the repository. The REST API is still there.
-
 ---
 
 ## The DevOps approach
@@ -126,7 +122,7 @@ The configuration of the GitLab and GitHub repositories, such as branch protecti
 
 I built Kandidat largely through vibecoding with Claude Code. I described the feature I wanted, Claude wrote the code, I tested it and asked for fixes. Most of the server was built that way: routes, services, data models, validation and the status path.
 
-It worked very well on the most repetitive parts: creating and editing applications and companies, validating data, converting the CV to Word, plugging in the language model providers. The MCP server had also been written largely by Claude Code.
+It worked very well on the most repetitive parts: creating and editing applications and companies, validating data, converting the CV to Word, plugging in the language model providers.
 
 On my side, I designed the product, chose the architecture, validated every technical choice and handled the DevOps part: the pipeline, then the deployment. What would have taken me weeks alone took a few days, with more tests and documentation than I would have written in the same time.
 
