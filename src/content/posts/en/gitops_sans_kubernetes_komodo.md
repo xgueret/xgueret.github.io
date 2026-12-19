@@ -19,11 +19,11 @@ imageAlt: "Illustration: on the left, a Git repository history and a file; on th
 draft: false
 toc: true
 ---
-A Git repository and an agent that reads it are not enough to call it GitOps. The agent also has to correct whatever drifts away from the repository.
+In my homelab, a virtual machine runs my Docker containers. I wanted to manage them with a GitOps approach, without setting up a Kubernetes cluster for it. So I put [Komodo](https://komo.do/) in place, an open source tool that deploys and monitors Docker containers. It deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository.
 
-[Komodo](https://komo.do/) is an open source tool that deploys and monitors Docker containers. In my homelab, it deploys my app [kandidat](/en/blog/kandidat/) from a Docker Compose file kept in a Git repository, with no Kubernetes. I describe how it is set up and how a deployment goes, then I hold the whole thing up against the four [OpenGitOps](https://opengitops.dev/) principles. The result: one principle met, two partly, one not at all.
+The open question is whether what I built really deserves the name GitOps. To answer it, I describe the setup and a real deployment, then I hold them up against the four [OpenGitOps](https://opengitops.dev/) principles. Of the four, one is met, two are partly met and the last one is not.
 
-## GitOps: four principles, not a tool
+## GitOps: the four principles
 
 The [OpenGitOps](https://opengitops.dev/) project, hosted by the CNCF, defines GitOps with four principles ([version 1.0.0](https://github.com/open-gitops/documents/blob/v1.0.0/PRINCIPLES.md)):
 
@@ -34,7 +34,7 @@ The [OpenGitOps](https://opengitops.dev/) project, hosted by the CNCF, defines G
 
 The [glossary](https://github.com/open-gitops/documents/blob/v1.0.0/GLOSSARY.md) adds two requirements that matter here: the content of Git must be **enough to recreate the system**, and the agent must react to **any divergence**, whether it comes from a new commit or from a change made on the side.
 
-None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedocs.io/) and [Flux](https://fluxcd.io/) are the best-known tools, but nothing prevents applying these principles to Docker Compose. It just takes not confusing GitOps with automation in general:
+None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedocs.io/) and [Flux](https://fluxcd.io/) are the best-known tools, but nothing prevents applying these principles to Docker Compose. In my homelab, GitOps sits next to other kinds of automation, which are worth telling apart:
 
 | Notion | In my homelab |
 |---|---|
@@ -46,9 +46,9 @@ None of the principles mentions Kubernetes. [Argo CD](https://argo-cd.readthedoc
 
 ## The setup in my homelab
 
-I wanted a GitOps approach for my Docker containers, without setting up a Kubernetes cluster for it. Komodo answers that need: it can deploy a Docker Compose project from a Git repository, and redeploy it when the repository changes. I did not compare it with other solutions before adopting it; this article does, after the fact, the evaluation I had not done.
+Komodo answers my need: it can deploy a Docker Compose project from a Git repository, and redeploy it when the repository changes. I did not compare it with other solutions before adopting it; this article does, after the fact, the evaluation I had not done.
 
-Everything sits on one virtual machine used as a Docker host. Komodo runs there as three containers: **Komodo Core** (the web UI and the scheduler), its **MongoDB** database, and **Komodo Periphery**, the agent that runs Docker commands. Komodo itself is installed by an **Ansible** role I run by hand, and the Git repository is created by **Terraform**.
+Komodo runs on that same virtual machine, as three containers: **Komodo Core** (the web UI and the scheduler), its **MongoDB** database, and **Komodo Periphery**, the agent that runs Docker commands. Komodo itself is installed by an **Ansible** role I run by hand, and the Git repository is created by **Terraform**.
 
 <figure class="tp-diagram">
 <svg viewBox="0 0 340 600" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
@@ -136,7 +136,7 @@ An update of kandidat goes like this:
 
 On the last deployment I checked, the container was recreated **eight minutes and twenty seconds** after the merge, and the database did not restart.
 
-Third-party images, like Postgres, take another path. They are pinned to a precise version, and a **Renovate** job opens a merge request every week when a new minor version comes out. It is never merged automatically: in this repository, merging means deploying.
+Third-party images, like Postgres, take another path. They are pinned to a precise version, and a **Renovate** job opens a merge request every week when a new minor version comes out. It is never merged automatically, because in this repository every merge triggers a deployment.
 
 ---
 
@@ -160,7 +160,7 @@ One caveat: for the observed deployment, I did not read the Komodo trace that wo
 
 ### Continuously Reconciled: not met
 
-This is the deciding point. I read the [code of the action in use](https://github.com/moghtech/komodo/blob/v2.3.4/bin/core/src/api/execute/stack.rs), in the Komodo version I run. It compares the Compose file in Git with the one Komodo deployed last time. If they match, it stops. What is actually running on the host never enters the comparison.
+I read the [code of the action in use](https://github.com/moghtech/komodo/blob/v2.3.4/bin/core/src/api/execute/stack.rs), in the Komodo version I run. It compares the Compose file in Git with the one Komodo deployed last time. If they match, it stops. What is actually running on the host never enters the comparison.
 
 So Komodo reacts to a **change in Git**, not to a **drift on the host**. And that is precisely what the fourth principle asks for.
 
@@ -212,7 +212,7 @@ So Komodo reacts to a **change in Git**, not to a **drift on the host**. And tha
 
 **Deduced from the code, not tested: a manual change on the host.** If I edit the Compose file directly on the host, Komodo does not see it. The change stays in place until the next deployment.
 
-Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. For comparison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) can correct this kind of drift, but only if you turn on its `selfHeal` and `prune` options, which are off by default. Even with Kubernetes, continuous reconciliation is a choice.
+Komodo does show the containers' state in its UI. But that information feeds the display and the alerts, not the decision to redeploy, and no alert was configured when I set up the procedure. For comparison, [Argo CD](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) can correct this kind of drift, but only if you turn on its `selfHeal` and `prune` options, which are off by default. With Kubernetes too, continuous reconciliation has to be turned on.
 
 ### What I could add
 
@@ -240,7 +240,7 @@ That way of working left a blind spot: I did not take the time to compare Komodo
 
 Komodo gives me a deployment pulled from Git, with no Kubernetes and nothing exposed to the Internet. The app's CI never touches the host: it changes a file in a repository, and the host fetches it. For a homelab app, that is already a lot.
 
-That does not make it GitOps in the OpenGitOps sense. Part of the configuration lives outside Git, and the loop compares Git with Git, never with what is running. The right name for my setup is **continuous deployment pulled from Git**. A few settings, described above, would bring it closer to GitOps, still without Kubernetes.
+In the OpenGitOps sense, though, my setup falls short: part of the configuration lives outside Git, and the loop compares Git with Git, never with what is running. I would rather describe it as **continuous deployment pulled from Git**. A few settings, described above, would bring it closer to GitOps, still without Kubernetes.
 
 To go further:
 
