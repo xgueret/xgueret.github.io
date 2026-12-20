@@ -148,9 +148,9 @@ Les conteneurs sont bien décrits dans le `compose.yaml`. Mais ce qui fait tourn
 
 ### Versionné et immuable : partiellement respecté
 
-Chaque changement du `compose.yaml` a son commit, et revenir en arrière, c'est un `git revert`. L'historique de la branche principale ne peut pas être réécrit.
+Chaque changement du `compose.yaml` a son commit, et revenir en arrière, c'est un `git revert`. La branche principale est protégée : personne ne peut y pousser directement, moi compris, elle ne change que par des merge requests, et son historique ne peut pas être réécrit.
 
-Trois limites, en revanche. Un mainteneur peut pousser directement sur la branche principale, sans merge request : en pratique tout passe par des merge requests, mais rien ne l'impose. L'image de kandidat est désignée par un tag, qui pourrait en théorie être réécrit dans le registre, alors que Postgres est figé par son empreinte. Et les réglages faits dans Komodo n'ont pas d'historique.
+Deux limites, en revanche. L'image de kandidat est désignée par un tag, qui pourrait en théorie être réécrit dans le registre, alors que Postgres est figé par son empreinte. Et les réglages faits dans Komodo n'ont pas d'historique.
 
 ### Tiré automatiquement : respecté
 
@@ -223,7 +223,7 @@ Rien de ce qui suit n'est en place.
 - **Forcer un redéploiement chaque nuit**, même sans changement dans Git, ce qui relancerait un service arrêté. Son effet sur des conteneurs inchangés reste à vérifier.
 - **Configurer une alerte** sur l'état des conteneurs : on gagne la détection, pas la correction.
 - **Désactiver le webhook** de la *Stack*, actif par défaut alors que rien ne l'utilise.
-- **Interdire le push direct** sur la branche principale, et **figer l'image de kandidat par son empreinte**, comme Postgres.
+- **Figer l'image de kandidat par son empreinte**, comme Postgres.
 - **Jouer les scénarios de dérive** que je n'ai jamais testés : arrêter un conteneur, modifier le fichier sur l'hôte, et regarder ce que fait Komodo au passage suivant. C'est aussi un bon exercice si vous avez une installation comparable.
 
 Je peux aussi accepter la limite. Pour un seul hôte, une application et une seule personne aux commandes, « un déploiement tiré depuis Git, plus une alerte » est peut-être le bon niveau.

@@ -148,9 +148,9 @@ The containers are described in `compose.yaml`. But what makes the loop run is i
 
 ### Versioned and Immutable: partly met
 
-Every change to `compose.yaml` has its commit, and going back is a `git revert`. The main branch's history cannot be rewritten.
+Every change to `compose.yaml` has its commit, and going back is a `git revert`. The main branch is protected: no one can push to it directly, me included, it only changes through merge requests, and its history cannot be rewritten.
 
-Three limits, though. A maintainer can push directly to the main branch, without a merge request: in practice everything goes through merge requests, but nothing enforces it. The kandidat image is referenced by a tag, which could in theory be overwritten in the registry, while Postgres is pinned by its digest. And the settings made in Komodo have no history.
+Two limits, though. The kandidat image is referenced by a tag, which could in theory be overwritten in the registry, while Postgres is pinned by its digest. And the settings made in Komodo have no history.
 
 ### Pulled Automatically: met
 
@@ -223,7 +223,7 @@ None of what follows is in place.
 - **Force a redeployment every night**, even with no change in Git, which would restart a stopped service. Its effect on unchanged containers still needs checking.
 - **Configure an alert** on the containers' state: that gains detection, not correction.
 - **Disable the *Stack*'s webhook**, on by default while nothing uses it.
-- **Forbid direct pushes** to the main branch, and **pin the kandidat image by its digest**, like Postgres.
+- **Pin the kandidat image by its digest**, like Postgres.
 - **Play the drift scenarios** I have never tested: stop a container, edit the file on the host, and watch what Komodo does on its next run. It is also a good exercise if you run a similar setup.
 
 I can also accept the limit. For one host, one app and one person in charge, "a deployment pulled from Git, plus an alert" may be the right level.
